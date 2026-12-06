@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Happy Birthday, Z! — Digital Zine</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Editorial Google Fonts: Cormorant Garamond + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- Three.js r128 (Primary CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        :root {
+            --teal-deep: #0D3B38;
+            --teal-main: #0F766E;
+            --teal-bright: #14B8A6;
+            --teal-mist: #F0FDFA;
+            --coral-accent: #E87A5D;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(circle at 20% 15%, #FFFFFF 0%, #F0FDFA 48%, #E2F7F3 100%);
+            color: var(--teal-deep);
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .font-serif-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        /* Subtle analog film grain overlay */
+        .film-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0.035;
+            background-image: radial-gradient(rgba(13, 59, 56, 0.8) 0.7px, transparent 0.7px);
+            background-size: 4px 4px;
+        }
+
+        /* Fullscreen Three.js Canvas Container */
+        #canvas-container {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            touch-action: pan-y;
+            cursor: grab;
+        }
+
+        #canvas-container:active {
+            cursor: grabbing;
+        }
+
+        #canvas-container canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Splash screen smooth fade */
+        .fade-out {
+            opacity: 0 !important;
+            pointer-events: none !important;
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Equalizer bars animation */
+        .eq-bar {
+            width: 2.5px;
+            background-color: var(--teal-main);
+            border-radius: 9999px;
+            animation: eqBounce 1.1s ease-in-out infinite;
+        }
+        .eq-bar:nth-child(2) {
+            animation-delay: 0.2s;
+            background-color: var(--coral-accent);
+        }
+        .eq-bar:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        .eq-paused .eq-bar {
+            animation-play-state: paused;
+            height: 4px !important;
+        }
+
+        @keyframes eqBounce {
+            0%, 100% { height: 5px; }
+            50% { height: 14px; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#CCFBF1] selection:text-[#0D3B38]">
+
+    <!-- Subtle Film Grain -->
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         SPLASH SCREEN (Unlocks Mobile Audio + Sets LANY Mood)
+    ========================================================== -->
+    <div id="splash-screen" class="fixed inset-0 z-40 flex flex-col items-center justify-center px-6 text-center bg-gradient-to-b from-white/95 via-[#F0FDFA]/95 to-[#E2F7F3]/95 backdrop-blur-md">
+        <!-- Soft Ambient Glow Orbs -->
+        <div class="absolute w-72 h-72 rounded-full bg-[#14B8A6]/15 blur-3xl -top-12 -left-12 pointer-events-none"></div>
+        <div class="absolute w-64 h-64 rounded-full bg-[#E87A5D]/15 blur-3xl -bottom-10 -right-10 pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col items-center max-w-sm">
+            <!-- Small Uppercase Tracking Subtitle -->
+            <p id="splash-subtitle" class="text-[10px] sm:text-xs tracking-[0.28em] uppercase text-[#0F766E]/80 font-medium mb-4">
+                ZAINA &middot; 2027
+            </p>
+
+            <!-- Editorial Serif Italic Title -->
+            <h1 id="splash-title" class="font-serif-editorial italic text-5xl sm:text-6xl font-medium text-[#0D3B38] tracking-tight mb-3">
+                Happy Birthday, Z!
+            </h1>
+
+            <!-- Minimal Coral Accent Line -->
+            <div class="w-10 h-[1.5px] bg-[#E87A5D]/80 rounded-full mb-8"></div>
+
+            <p class="text-xs sm:text-sm text-[#335C58]/90 font-light leading-relaxed mb-9 max-w-xs">
+                A small digital keepsake made for you. Best experienced with sound on.
+            </p>
+
+            <!-- Open Button -->
+            <button id="open-zine-btn"
+                    class="group relative inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-[#0F766E] text-white text-xs sm:text-sm tracking-[0.18em] uppercase font-medium shadow-lg shadow-[#0F766E]/20 hover:bg-[#0D5F59] active:scale-95 transition-all">
+                <span>Tap to Open</span>
+                <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+            </button>
+
+            <p class="mt-6 text-[10px] tracking-[0.18em] uppercase text-[#0F766E]/55">
+                Now Playing &middot; Prettiest Girl I&apos;ve Ever &mdash; LANY
+            </p>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         THREE.JS 3D ZINE STAGE
+    ========================================================== -->
+    <div id="canvas-container" aria-label="Interactive 3D Birthday Zine"></div>
+
+    <!-- =========================================================
+         TOP MINIMALIST HUD (Brand & Music Controls)
+    ========================================================== -->
+    <header id="top-hud" class="fixed top-0 left-0 right-0 z-20 flex items-center justify-between px-4 sm:px-7 py-4 opacity-0 transition-opacity duration-700 pointer-events-none">
+        <div class="pointer-events-auto flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white/75 backdrop-blur-md border border-[#0F766E]/10 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-[#E87A5D]"></span>
+            <span class="text-[11px] sm:text-xs tracking-[0.2em] uppercase font-medium text-[#0D3B38]">
+                ZINE &middot; 2027
+            </span>
+        </div>
+
+        <button id="music-toggle-btn"
+                aria-label="Toggle Background Music"
+                class="pointer-events-auto flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white/75 backdrop-blur-md border border-[#0F766E]/10 shadow-sm hover:bg-white active:scale-95 transition-all">
+            <div id="eq-indicator" class="flex items-end gap-[2.5px] h-3.5">
+                <span class="eq-bar h-2"></span>
+                <span class="eq-bar h-3"></span>
+                <span class="eq-bar h-1.5"></span>
+            </div>
+            <span id="hud-song-label" class="hidden sm:inline text-[11px] font-medium text-[#0F766E] max-w-[200px] truncate">
+                Prettiest Girl I&apos;ve Ever &mdash; LANY
+            </span>
+            <span id="music-icon" class="text-[#0F766E]">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                    <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+                    <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+                </svg>
+            </span>
+        </button>
+    </header>
+
+    <!-- =========================================================
+         DISCREET LOCAL PHOTO PREVIEW HELPER
+         (Only appears if one or more images fail to load)
+    ========================================================== -->
+    <div id="preview-helper" class="fixed top-16 sm:top-20 left-0 right-0 z-30 flex justify-center px-4 hidden pointer-events-none">
+        <button id="load-local-photos-btn"
+                class="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0FDFA]/90 backdrop-blur-md border border-[#0F766E]/20 text-[11px] font-medium text-[#0F766E] shadow-sm hover:bg-white active:scale-95 transition-all">
+            <svg class="w-3.5 h-3.5 text-[#E87A5D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Test with local photos</span>
+        </button>
+        <input id="local-photos-input" type="file" multiple accept="image/*" class="hidden" />
+    </div>
+
+    <!-- =========================================================
+         SUBTLE SWIPE HINT (Fades out after first flip)
+    ========================================================== -->
+    <div id="swipe-hint" class="fixed bottom-24 left-0 right-0 z-20 flex justify-center pointer-events-none opacity-0 transition-opacity duration-700">
+        <span class="px-3.5 py-1 rounded-full bg-white/65 backdrop-blur-sm text-[10px] tracking-[0.2em] uppercase text-[#0F766E]/75 border border-[#0F766E]/10">
+            Swipe or tap arrows to flip
+        </span>
+    </div>
+
+    <!-- =========================================================
+         BOTTOM MINIMALIST HUD (Navigation, Progress & Zoom)
+    ========================================================== -->
+    <footer id="bottom-hud" class="fixed bottom-4 sm:bottom-6 left-0 right-0 z-20 flex justify-center px-4 opacity-0 transition-opacity duration-700 pointer-events-none">
+        <div class="pointer-events-auto flex items-center gap-3 sm:gap-4 px-3.5 sm:px-5 py-2.5 rounded-full bg-white/80 backdrop-blur-md border border-[#0F766E]/10 shadow-lg shadow-[#0F766E]/10">
+            <!-- Previous Page -->
+            <button id="prev-btn"
+                    aria-label="Previous Page"
+                    class="p-2.5 rounded-full text-[#0F766E] hover:bg-[#F0FDFA] active:scale-90 disabled:opacity-30 disabled:pointer-events-none transition-all">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                </svg>
+            </button>
+
+            <!-- Page Counter + Progress Bar -->
+            <div class="flex flex-col items-center min-w-[84px] sm:min-w-[110px]">
+                <span id="page-counter" class="text-[11px] sm:text-xs font-medium tracking-[0.14em] uppercase text-[#0D3B38]">
+                    Cover
+                </span>
+                <div class="w-full h-[3px] bg-[#0F766E]/15 rounded-full overflow-hidden mt-1.5">
+                    <div id="progress-bar" class="h-full bg-[#14B8A6] rounded-full transition-all duration-500" style="width: 25%"></div>
+                </div>
+            </div>
+
+            <!-- Next Page -->
+            <button id="next-btn"
+                    aria-label="Next Page"
+                    class="p-2.5 rounded-full text-[#0F766E] hover:bg-[#F0FDFA] active:scale-90 disabled:opacity-30 disabled:pointer-events-none transition-all">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+            </button>
+
+            <div class="w-px h-5 bg-[#0F766E]/15"></div>
+
+            <!-- Zoom Toggle -->
+            <button id="zoom-btn"
+                    aria-label="Toggle Zoom"
+                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase text-[#0F766E] hover:bg-[#F0FDFA] active:scale-95 transition-all">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
+                </svg>
+                <span id="zoom-label">Zoom</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         IN-PAGE STATUS / ERROR MESSAGE BOX (No alert())
+    ========================================================== -->
+    <div id="status-box" class="fixed inset-0 z-50 hidden items-center justify-center p-6 bg-white/85 backdrop-blur-sm">
+        <div class="max-w-sm w-full rounded-2xl bg-white border border-[#0F766E]/15 shadow-xl p-6 text-center">
+            <p class="font-serif-editorial italic text-2xl text-[#0D3B38] mb-2">Loading 3D Engine</p>
+            <p id="status-message" class="text-xs text-[#335C58] leading-relaxed"></p>
+        </div>
+    </div>
+
+    <!-- HTML5 Audio Element (Loads CONFIG.musicUrl when provided) -->
+    <audio id="bg-audio" loop preload="auto" playsinline></audio>
+
+    <script>
+        /* =========================================================================
+           CONFIGURATION — READY FOR FREE GITHUB PAGES HOSTING
+           -------------------------------------------------------------------------
+           1. Put this index.html file, your "music.mp3", and all 8 photo files
+              in the same folder (or GitHub repository).
+           2. All filenames below already match your exact uploaded photos!
+           3. Edit any title or caption below whenever you want.
+        ========================================================================= */
+        const CONFIG = {
+            musicUrl: "music.mp3", // Put "Prettiest Girl I've Ever" by LANY here (falls back to dreamy synth if missing)
+            splashTitle: "Happy Birthday, Z!",
+            splashSubtitle: "ZAINA · 2027",
+            songLabel: "Prettiest Girl I've Ever — LANY",
+            pages: [
+                {
+                    // Page 1 (Front Cover) — Smart contain framing keeps the Spotify code at the bottom 100% visible
+                    layout: "cover",
+                    images: ["page1(coverpage).jpg"],
+                    eyebrow: "ZAINA · 2027",
+                    title: "Happy Birthday, Z!",
+                    caption: "Scan or turn the page"
+                },
+                {
+                    // Page 2 (Inside Left) — Single portrait editorial frame
+                    layout: "single",
+                    images: ["page2.jpg"],
+                    tag: "01",
+                    title: "In your element",
+                    caption: "One of my favorite frames of you."
+                },
+                {
+                    // Page 3 (Inside Right) — Two photos stacked vertically (top & bottom)
+                    layout: "double-vertical",
+                    images: ["page3.1.jpg", "page3.2.jpg"],
+                    tag: "02",
+                    caption: "Quiet moments, golden light."
+                },
+                {
+                    // Page 4 (Middle Left) — Single landscape editorial frame
+                    layout: "single",
+                    images: ["page4.jpg"],
+                    tag: "03",
+                    title: "Game face",
+                    caption: "Always locked in."
+                },
+                {
+                    // Page 5 (Middle Right) — Two photos stacked vertically (top & bottom)
+                    layout: "double-vertical",
+                    images: ["page5.1.jpg", "page5.jpg"],
+                    tag: "04",
+                    caption: "On the court & with the crew."
+                },
+                {
+                    // Page 6 (Back Cover) — Warm closing spread
+                    layout: "back",
+                    images: ["page6.jpg"],
+                    eyebrow: "2027",
+                    title: "Happy Birthday, Zaina",
+                    caption: "Here's to more rallies, good days, and memories ahead."
+                }
+            ]
+        };
+
+        /* =========================================================================
+           ROBUST THREE.JS LOADER WITH AUTOMATIC CDN FALLBACKS
+           Guarantees THREE is defined even if a CDN is slow or blocked.
+        ========================================================================= */
+        function loadScript(src) {
+            return new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                s.onload = () => resolve();
+                s.onerror = () => reject(new Error(`Failed to load ${src}`));
+                document.head.appendChild(s);
+            });
+        }
+
+        async function ensureThreeLoaded() {
+            if (typeof window.THREE !== 'undefined') return true;
+
+            const fallbackCDNs = [
+                'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
+                'https://unpkg.com/three@0.128.0/build/three.min.js'
+            ];
+
+            for (const url of fallbackCDNs) {
+                try {
+                    await loadScript(url);
+                    if (typeof window.THREE !== 'undefined') return true;
+                } catch (e) {
+                    console.warn(e.message);
+                }
+            }
+            return false;
+        }
+
+        /* =========================================================================
+           AUDIO ENGINE (HTML5 Audio + Dreamy LANY-Inspired Web Audio Synth Fallback)
+        ========================================================================= */
+        class AudioController {
+            constructor() {
+                this.audioEl = document.getElementById('bg-audio');
+                this.isPlaying = false;
+                this.usingSynth = false;
+                this.ctx = null;
+                this.masterGain = null;
+                this.synthInterval = null;
+                this.chordIndex = 0;
+
+                // Dreamy indie-pop / LANY-inspired lush chords (Fmaj9 -> G6 -> Em7 -> Am9)
+                this.chords = [
+                    [174.61, 220.00, 261.63, 329.63, 392.00],
+                    [196.00, 246.94, 293.66, 329.63, 392.00],
+                    [164.81, 196.00, 246.94, 293.66, 392.00],
+                    [220.00, 261.63, 329.63, 392.00, 493.88]
+                ];
+            }
+
+            async start() {
+                if (CONFIG.musicUrl && CONFIG.musicUrl.trim() !== "") {
+                    try {
+                        this.audioEl.src = CONFIG.musicUrl;
+                        this.audioEl.volume = 0;
+                        await this.audioEl.play();
+                        this.isPlaying = true;
+                        this.usingSynth = false;
+                        this.fadeAudioElement(0, 0.75, 1800);
+                        return;
+                    } catch (err) {
+                        console.warn("music.mp3 not found or blocked, using dreamy LANY-style synth fallback.");
+                    }
+                }
+                this.startSynth();
+            }
+
+            fadeAudioElement(from, to, duration) {
+                const startTime = performance.now();
+                const step = (now) => {
+                    const t = Math.min((now - startTime) / duration, 1);
+                    this.audioEl.volume = from + (to - from) * t;
+                    if (t < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            }
+
+            startSynth() {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!this.ctx) {
+                        this.ctx = new AudioCtx();
+                        this.masterGain = this.ctx.createGain();
+                        this.masterGain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
+
+                        this.filter = this.ctx.createBiquadFilter();
+                        this.filter.type = 'lowpass';
+                        this.filter.frequency.setValueAtTime(1150, this.ctx.currentTime);
+                        this.filter.Q.setValueAtTime(0.7, this.ctx.currentTime);
+
+                        this.filter.connect(this.masterGain);
+                        this.masterGain.connect(this.ctx.destination);
+                    }
+                    if (this.ctx.state === 'suspended') {
+                        this.ctx.resume();
+                    }
+
+                    this.usingSynth = true;
+                    this.isPlaying = true;
+                    this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
+                    this.masterGain.gain.linearRampToValueAtTime(0.22, this.ctx.currentTime + 2.0);
+
+                    this.playChord();
+                    if (this.synthInterval) clearInterval(this.synthInterval);
+                    this.synthInterval = setInterval(() => {
+                        if (this.isPlaying) this.playChord();
+                    }, 3600);
+                } catch (e) {
+                    console.warn("Web Audio unavailable:", e);
+                }
+            }
+
+            playChord() {
+                if (!this.ctx || !this.isPlaying) return;
+                const now = this.ctx.currentTime;
+                const notes = this.chords[this.chordIndex % this.chords.length];
+                this.chordIndex++;
+
+                notes.forEach((freq, idx) => {
+                    [-3, 3].forEach((detune) => {
+                        const osc = this.ctx.createOscillator();
+                        const noteGain = this.ctx.createGain();
+
+                        osc.type = idx === 0 ? 'sine' : 'triangle';
+                        osc.frequency.setValueAtTime(freq, now);
+                        osc.detune.setValueAtTime(detune, now);
+
+                        const attack = 0.65 + idx * 0.08;
+                        noteGain.gain.setValueAtTime(0.0001, now);
+                        noteGain.gain.linearRampToValueAtTime(0.09, now + attack);
+                        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 4.1);
+
+                        osc.connect(noteGain);
+                        noteGain.connect(this.filter);
+
+                        osc.start(now);
+                        osc.stop(now + 4.2);
+                    });
+                });
+            }
+
+            toggle() {
+                if (this.isPlaying) {
+                    this.isPlaying = false;
+                    if (this.usingSynth && this.masterGain) {
+                        this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
+                        this.masterGain.gain.linearRampToValueAtTime(0.0001, this.ctx.currentTime + 0.4);
+                    } else if (!this.usingSynth) {
+                        this.audioEl.pause();
+                    }
+                } else {
+                    this.isPlaying = true;
+                    if (this.usingSynth && this.masterGain) {
+                        if (this.ctx.state === 'suspended') this.ctx.resume();
+                        this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
+                        this.masterGain.gain.linearRampToValueAtTime(0.22, this.ctx.currentTime + 0.6);
+                        this.playChord();
+                    } else if (!this.usingSynth) {
+                        this.audioEl.play().catch(() => {});
+                    }
+                }
+                return this.isPlaying;
+            }
+        }
+
+        /* =========================================================================
+           HIGH-RESOLUTION EDITORIAL CANVAS TEXTURE GENERATOR (1024 x 1448)
+        ========================================================================= */
+        const PAGE_CANVAS_W = 1024;
+        const PAGE_CANVAS_H = 1448;
+
+        const loadedImages = {};     // filename.toLowerCase() -> HTMLImageElement
+        const missingImages = new Set();
+        const pageRenderers = [];    // array of { pageIndex, canvas, ctx, texture }
+
+        function updatePreviewHelperVisibility() {
+            const helper = document.getElementById('preview-helper');
+            if (!helper) return;
+            if (missingImages.size > 0) {
+                helper.classList.remove('hidden');
+            } else {
+                helper.classList.add('hidden');
+            }
+        }
+
+        // Center-cover crop so framed photos never stretch or distort
+        function drawImageCover(ctx, img, x, y, w, h) {
+            const imgRatio = img.width / img.height;
+            const boxRatio = w / h;
+            let sx = 0, sy = 0, sw = img.width, sh = img.height;
+
+            if (imgRatio > boxRatio) {
+                sw = img.height * boxRatio;
+                sx = (img.width - sw) / 2;
+            } else {
+                sh = img.width / boxRatio;
+                sy = (img.height - sh) / 2;
+            }
+            ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+        }
+
+        // Smart contain framing so the entire image (including Spotify code) is 100% visible
+        function drawImageContain(ctx, img, x, y, w, h) {
+            const imgRatio = img.width / img.height;
+            const boxRatio = w / h;
+            let dw = w, dh = h, dx = x, dy = y;
+
+            if (imgRatio > boxRatio) {
+                dh = w / imgRatio;
+                dy = y + (h - dh) / 2;
+            } else {
+                dw = h * imgRatio;
+                dx = x + (w - dw) / 2;
+            }
+            ctx.drawImage(img, dx, dy, dw, dh);
+            return { dx, dy, dw, dh };
+        }
+
+        // Clean minimalist teal/white editorial placeholder when an image hasn't loaded yet
+        function drawPhotoPlaceholder(ctx, x, y, w, h, filename, slotLabel) {
+            const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+            grad.addColorStop(0, '#F0FDFA');
+            grad.addColorStop(1, '#CCFBF1');
+            ctx.fillStyle = grad;
+            ctx.fillRect(x, y, w, h);
+
+            ctx.strokeStyle = 'rgba(15, 118, 110, 0.25)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([10, 8]);
+            ctx.strokeRect(x + 14, y + 14, w - 28, h - 28);
+            ctx.setLineDash([]);
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = 'rgba(15, 118, 110, 0.55)';
+            ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(slotLabel || 'PHOTO SLOT', x + w / 2, y + h / 2 - 22);
+
+            ctx.fillStyle = '#0F766E';
+            ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(filename, x + w / 2, y + h / 2 + 18);
+
+            ctx.fillStyle = '#E87A5D';
+            ctx.fillRect(x + w / 2 - 26, y + h / 2 + 42, 52, 3);
+        }
+
+        function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, align = 'left') {
+            ctx.textAlign = align;
+            const words = text.split(' ');
+            let line = '';
+            let currentY = y;
+
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && n > 0) {
+                    ctx.fillText(line.trim(), x, currentY);
+                    line = words[n] + ' ';
+                    currentY += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line.trim(), x, currentY);
+        }
+
+        function drawPaperBase(ctx, W, H, bgColor = '#FFFFFF') {
+            ctx.fillStyle = bgColor;
+            ctx.fillRect(0, 0, W, H);
+
+            ctx.strokeStyle = 'rgba(15, 118, 110, 0.09)';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(44, 44, W - 88, H - 88);
+        }
+
+        function renderPageCanvas(pageIndex) {
+            const entry = pageRenderers[pageIndex];
+            if (!entry) return;
+            const { ctx, texture } = entry;
+            const W = PAGE_CANVAS_W;
+            const H = PAGE_CANVAS_H;
+            const page = CONFIG.pages[pageIndex];
+
+            ctx.clearRect(0, 0, W, H);
+
+            if (page.layout === 'cover') {
+                // ---- PAGE 1: FRONT COVER (Keeps Spotify code 100% visible & uncropped) ----
+                drawPaperBase(ctx, W, H, '#FFFFFF');
+
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#0F766E';
+                ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(page.eyebrow || 'ZAINA · 2027', W / 2, 108);
+
+                ctx.fillStyle = '#0D3B38';
+                ctx.font = 'italic 500 78px "Cormorant Garamond", serif';
+                ctx.fillText(page.title || 'Happy Birthday, Z!', W / 2, 190);
+
+                ctx.fillStyle = '#E87A5D';
+                ctx.fillRect(W / 2 - 40, 218, 80, 3);
+
+                const fx = 86, fy = 260, fw = W - 172, fh = 1040;
+                ctx.fillStyle = '#F0FDFA';
+                ctx.fillRect(fx - 10, fy - 10, fw + 20, fh + 20);
+
+                const img = loadedImages[page.images[0].toLowerCase()];
+                if (img) {
+                    drawImageContain(ctx, img, fx, fy, fw, fh);
+                } else {
+                    drawPhotoPlaceholder(ctx, fx, fy, fw, fh, page.images[0], 'COVER PHOTO + SPOTIFY CODE');
+                }
+
+                ctx.textAlign = 'center';
+                ctx.fillStyle = 'rgba(15, 118, 110, 0.72)';
+                ctx.font = '400 22px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(page.caption || 'Scan or turn the page', W / 2, 1368);
+            }
+            else if (page.layout === 'single') {
+                // ---- SINGLE PHOTO EDITORIAL PAGE (Pages 2 & 4) ----
+                drawPaperBase(ctx, W, H, '#FFFFFF');
+
+                const isLeft = pageIndex % 2 === 1;
+                const margin = 88;
+
+                ctx.textAlign = isLeft ? 'left' : 'right';
+                ctx.fillStyle = 'rgba(15, 118, 110, 0.55)';
+                ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(page.tag || `0${pageIndex}`, isLeft ? margin : W - margin, 108);
+
+                const img = loadedImages[page.images[0].toLowerCase()];
+                const isLandscape = img ? (img.width > img.height * 1.05) : (pageIndex === 3);
+
+                if (isLandscape) {
+                    ctx.textAlign = 'left';
+                    ctx.fillStyle = '#0D3B38';
+                    ctx.font = 'italic 500 68px "Cormorant Garamond", serif';
+                    ctx.fillText(page.title || '', margin, 260);
+
+                    ctx.fillStyle = '#E87A5D';
+                    ctx.fillRect(margin, 290, 68, 3);
+
+                    const fx = margin, fy = 365, fw = W - margin * 2, fh = 600;
+                    ctx.fillStyle = '#F0FDFA';
+                    ctx.fillRect(fx - 12, fy - 12, fw + 24, fh + 24);
+
+                    if (img) {
+                        drawImageCover(ctx, img, fx, fy, fw, fh);
+                    } else {
+                        drawPhotoPlaceholder(ctx, fx, fy, fw, fh, page.images[0], 'LANDSCAPE PHOTO');
+                    }
+
+                    ctx.fillStyle = '#335C58';
+                    ctx.font = '300 28px "Plus Jakarta Sans", sans-serif';
+                    drawWrappedText(ctx, page.caption || '', margin, fy + fh + 92, fw, 44, 'left');
+                } else {
+                    const fx = margin, fy = 158, fw = W - margin * 2, fh = 960;
+                    ctx.fillStyle = '#F0FDFA';
+                    ctx.fillRect(fx - 12, fy - 12, fw + 24, fh + 24);
+
+                    if (img) {
+                        drawImageCover(ctx, img, fx, fy, fw, fh);
+                    } else {
+                        drawPhotoPlaceholder(ctx, fx, fy, fw, fh, page.images[0], 'PORTRAIT PHOTO');
+                    }
+
+                    ctx.fillStyle = '#14B8A6';
+                    ctx.fillRect(margin, fy + fh + 48, 56, 3);
+
+                    ctx.textAlign = 'left';
+                    ctx.fillStyle = '#0D3B38';
+                    ctx.font = 'italic 500 58px "Cormorant Garamond", serif';
+                    ctx.fillText(page.title || '', margin, fy + fh + 124);
+
+                    ctx.fillStyle = '#335C58';
+                    ctx.font = '300 26px "Plus Jakarta Sans", sans-serif';
+                    drawWrappedText(ctx, page.caption || '', margin, fy + fh + 178, fw, 40, 'left');
+                }
+            }
+            else if (page.layout === 'double-vertical') {
+                // ---- TWO PHOTOS STACKED VERTICALLY (Pages 3 & 5) ----
+                drawPaperBase(ctx, W, H, '#FCFFFE');
+
+                const margin = 88;
+                const fw = W - margin * 2;
+                const slotH = 515;
+                const gap = 38;
+                const topY = 152;
+                const bottomY = topY + slotH + gap;
+
+                ctx.textAlign = 'right';
+                ctx.fillStyle = 'rgba(15, 118, 110, 0.55)';
+                ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(page.tag || `0${pageIndex}`, W - margin, 108);
+
+                // Top Photo
+                ctx.fillStyle = '#F0FDFA';
+                ctx.fillRect(margin - 8, topY - 8, fw + 16, slotH + 16);
+                const topImg = loadedImages[page.images[0].toLowerCase()];
+                if (topImg) {
+                    drawImageCover(ctx, topImg, margin, topY, fw, slotH);
+                } else {
+                    drawPhotoPlaceholder(ctx, margin, topY, fw, slotH, page.images[0], 'TOP PHOTO');
+                }
+
+                // Bottom Photo
+                ctx.fillStyle = '#F0FDFA';
+                ctx.fillRect(margin - 8, bottomY - 8, fw + 16, slotH + 16);
+                const bottomImg = loadedImages[page.images[1].toLowerCase()];
+                if (bottomImg) {
+                    drawImageCover(ctx, bottomImg, margin, bottomY, fw, slotH);
+                } else {
+                    drawPhotoPlaceholder(ctx, margin, bottomY, fw, slotH, page.images[1], 'BOTTOM PHOTO');
+                }
+
+                ctx.fillStyle = '#E87A5D';
+                ctx.fillRect(margin, bottomY + slotH + 46, 54, 3);
+
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#0D3B38';
+                ctx.font = 'italic 500 38px "Cormorant Garamond", serif';
+                ctx.fillText(page.caption || '', margin, bottomY + slotH + 104);
+            }
+            else if (page.layout === 'back') {
+                // ---- PAGE 6: BACK COVER ----
+                const grad = ctx.createLinearGradient(0, 0, W, H);
+                grad.addColorStop(0, '#0F766E');
+                grad.addColorStop(1, '#0B3B37');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, W, H);
+
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(48, 48, W - 96, H - 96);
+
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#F4A28C';
+                ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(page.eyebrow || '2027', W / 2, 130);
+
+                const margin = 104;
+                const fw = W - margin * 2;
+                const fh = 640;
+                const fy = 185;
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+                ctx.fillRect(margin - 12, fy - 12, fw + 24, fh + 24);
+
+                const img = loadedImages[page.images[0].toLowerCase()];
+                if (img) {
+                    drawImageCover(ctx, img, margin, fy, fw, fh);
+                } else {
+                    drawPhotoPlaceholder(ctx, margin, fy, fw, fh, page.images[0], 'BACK COVER PHOTO');
+                }
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'italic 500 70px "Cormorant Garamond", serif';
+                ctx.fillText(page.title || 'Happy Birthday, Zaina', W / 2, fy + fh + 128);
+
+                ctx.fillStyle = '#E87A5D';
+                ctx.fillRect(W / 2 - 42, fy + fh + 162, 84, 3);
+
+                ctx.fillStyle = 'rgba(240, 253, 250, 0.88)';
+                ctx.font = '300 28px "Plus Jakarta Sans", sans-serif';
+                drawWrappedText(ctx, page.caption || '', W / 2, fy + fh + 230, W - 220, 44, 'center');
+            }
+
+            texture.needsUpdate = true;
+        }
+
+        function createPageTexture(pageIndex) {
+            const canvas = document.createElement('canvas');
+            canvas.width = PAGE_CANVAS_W;
+            canvas.height = PAGE_CANVAS_H;
+            const ctx = canvas.getContext('2d');
+
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.anisotropy = 8;
+            texture.encoding = THREE.sRGBEncoding;
+
+            pageRenderers[pageIndex] = { pageIndex, canvas, ctx, texture };
+            renderPageCanvas(pageIndex);
+
+            const page = CONFIG.pages[pageIndex];
+            page.images.forEach((filename) => {
+                const key = filename.toLowerCase();
+                if (loadedImages[key]) {
+                    renderPageCanvas(pageIndex);
+                    return;
+                }
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    loadedImages[key] = img;
+                    missingImages.delete(key);
+                    updatePreviewHelperVisibility();
+                    renderPageCanvas(pageIndex);
+                };
+                img.onerror = () => {
+                    missingImages.add(key);
+                    updatePreviewHelperVisibility();
+                };
+                img.src = filename;
+            });
+
+            return texture;
+        }
+
+        function handleLocalPhotoSelection(fileList) {
+            Array.from(fileList).forEach((file) => {
+                const key = file.name.trim().toLowerCase();
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        loadedImages[key] = img;
+                        missingImages.delete(key);
+                        updatePreviewHelperVisibility();
+                        CONFIG.pages.forEach((p, idx) => {
+                            if (p.images.some((name) => name.toLowerCase() === key)) {
+                                renderPageCanvas(idx);
+                            }
+                        });
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        /* =========================================================================
+           THREE.JS INTERACTIVE 3D ZINE SCENE
+        ========================================================================= */
+        let scene, camera, renderer;
+        let bookGroup, sheets = [];
+        let particles;
+
+        const PAGE_W = 2.15;
+        const PAGE_H = 3.04;
+        const PAGE_D = 0.014;
+
+        let currentState = 0;
+        const MAX_STATE = 3;
+        let isZoomed = false;
+        let hasInteracted = false;
+
+        let targetRotX = 0.05;
+        let targetRotY = -0.07;
+        let currentRotX = 0.05;
+        let currentRotY = -0.07;
+        let targetBookX = -PAGE_W / 2;
+        let targetCamZ = 6.2;
+
+        let pointerDown = false;
+        let startX = 0;
+        let startY = 0;
+
+        function initThreeScene() {
+            const container = document.getElementById('canvas-container');
+            scene = new THREE.Scene();
+
+            const aspect = window.innerWidth / window.innerHeight;
+            camera = new THREE.PerspectiveCamera(40, aspect, 0.1, 100);
+            updateCameraDistance();
+            camera.position.set(0, 0.05, targetCamZ);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            renderer.outputEncoding = THREE.sRGBEncoding;
+            container.appendChild(renderer.domElement);
+
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.82);
+            scene.add(ambientLight);
+
+            const dirLight = new THREE.DirectionalLight(0xfff9f5, 0.52);
+            dirLight.position.set(3.5, 5, 6);
+            dirLight.castShadow = true;
+            dirLight.shadow.mapSize.width = 1024;
+            dirLight.shadow.mapSize.height = 1024;
+            scene.add(dirLight);
+
+            const rimLight = new THREE.DirectionalLight(0x14b8a6, 0.24);
+            rimLight.position.set(-4, -2, 3);
+            scene.add(rimLight);
+
+            bookGroup = new THREE.Group();
+            scene.add(bookGroup);
+
+            const edgeMat = new THREE.MeshStandardMaterial({
+                color: 0xf4f7f6,
+                roughness: 0.85,
+                metalness: 0.02
+            });
+
+            for (let i = 0; i < 3; i++) {
+                const frontTex = createPageTexture(i * 2);
+                const backTex = createPageTexture(i * 2 + 1);
+
+                const frontMat = new THREE.MeshStandardMaterial({
+                    map: frontTex,
+                    roughness: 0.6,
+                    metalness: 0.02
+                });
+
+                const backMat = new THREE.MeshStandardMaterial({
+                    map: backTex,
+                    roughness: 0.6,
+                    metalness: 0.02
+                });
+
+                const materials = [edgeMat, edgeMat, edgeMat, edgeMat, frontMat, backMat];
+                const geom = new THREE.BoxGeometry(PAGE_W, PAGE_H, PAGE_D);
+                geom.translate(PAGE_W / 2, 0, 0);
+
+                const mesh = new THREE.Mesh(geom, materials);
+                mesh.castShadow = true;
+                mesh.receiveShadow = true;
+
+                const pivot = new THREE.Group();
+                pivot.add(mesh);
+                pivot.position.z = (2 - i) * (PAGE_D + 0.004);
+
+                bookGroup.add(pivot);
+                sheets.push({
+                    pivot,
+                    currentAngle: 0,
+                    targetAngle: 0,
+                    index: i
+                });
+            }
+
+            bookGroup.position.x = -PAGE_W / 2;
+
+            createBokehParticles();
+            window.addEventListener('resize', onWindowResize);
+            setupInteractions(container);
+        }
+
+        function createBokehParticles() {
+            const count = 55;
+            const positions = new Float32Array(count * 3);
+            const colors = new Float32Array(count * 3);
+
+            const palette = [
+                new THREE.Color('#14B8A6'),
+                new THREE.Color('#0F766E'),
+                new THREE.Color('#E87A5D'),
+                new THREE.Color('#FFFFFF')
+            ];
+
+            for (let i = 0; i < count; i++) {
+                positions[i * 3] = (Math.random() - 0.5) * 11;
+                positions[i * 3 + 1] = (Math.random() - 0.5) * 9;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 5 - 1.5;
+
+                const col = palette[Math.floor(Math.random() * palette.length)];
+                colors[i * 3] = col.r;
+                colors[i * 3 + 1] = col.g;
+                colors[i * 3 + 2] = col.b;
+            }
+
+            const geom = new THREE.BufferGeometry();
+            geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const pCanvas = document.createElement('canvas');
+            pCanvas.width = 64;
+            pCanvas.height = 64;
+            const pCtx = pCanvas.getContext('2d');
+            const g = pCtx.createRadialGradient(32, 32, 2, 32, 32, 30);
+            g.addColorStop(0, 'rgba(255,255,255,0.9)');
+            g.addColorStop(0.5, 'rgba(255,255,255,0.35)');
+            g.addColorStop(1, 'rgba(255,255,255,0)');
+            pCtx.fillStyle = g;
+            pCtx.fillRect(0, 0, 64, 64);
+
+            const pTex = new THREE.CanvasTexture(pCanvas);
+            const mat = new THREE.PointsMaterial({
+                size: 0.22,
+                map: pTex,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.55,
+                depthWrite: false,
+                blending: THREE.NormalBlending
+            });
+
+            particles = new THREE.Points(geom, mat);
+            scene.add(particles);
+        }
+
+        function updateCameraDistance() {
+            const isMobile = window.innerWidth < 640;
+            const isOpenSpread = currentState === 1 || currentState === 2;
+
+            if (isZoomed) {
+                targetCamZ = isMobile ? (isOpenSpread ? 6.4 : 4.6) : (isOpenSpread ? 4.4 : 3.9);
+            } else {
+                targetCamZ = isMobile ? (isOpenSpread ? 8.8 : 6.1) : (isOpenSpread ? 6.2 : 5.4);
+            }
+        }
+
+        function setState(newState) {
+            currentState = Math.max(0, Math.min(MAX_STATE, newState));
+
+            sheets.forEach((sheet, idx) => {
+                sheet.targetAngle = idx < currentState ? -Math.PI : 0;
+            });
+
+            if (currentState === 0) {
+                targetBookX = -PAGE_W / 2;
+            } else if (currentState === MAX_STATE) {
+                targetBookX = PAGE_W / 2;
+            } else {
+                targetBookX = 0;
+            }
+
+            updateCameraDistance();
+            updateHUD();
+
+            if (!hasInteracted && currentState > 0) {
+                hasInteracted = true;
+                const swipeHintEl = document.getElementById('swipe-hint');
+                if (swipeHintEl) swipeHintEl.classList.add('fade-out');
+            }
+        }
+
+        function updateHUD() {
+            const labels = ['Cover', '2 – 3', '4 – 5', 'Back'];
+            const progress = ((currentState + 1) / (MAX_STATE + 1)) * 100;
+
+            const pageCounter = document.getElementById('page-counter');
+            const progressBar = document.getElementById('progress-bar');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+
+            if (pageCounter) pageCounter.textContent = labels[currentState];
+            if (progressBar) progressBar.style.width = `${progress}%`;
+            if (prevBtn) prevBtn.disabled = currentState === 0;
+            if (nextBtn) nextBtn.disabled = currentState === MAX_STATE;
+        }
+
+        function onWindowResize() {
+            if (!camera || !renderer) return;
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            updateCameraDistance();
+        }
+
+        function setupInteractions(container) {
+            const onStart = (x, y) => {
+                pointerDown = true;
+                startX = x;
+                startY = y;
+            };
+
+            const onMove = (x, y) => {
+                const nx = (x / window.innerWidth) * 2 - 1;
+                const ny = (y / window.innerHeight) * 2 - 1;
+                targetRotY = nx * 0.2;
+                targetRotX = ny * 0.13;
+            };
+
+            const onEnd = (x, y) => {
+                if (!pointerDown) return;
+                pointerDown = false;
+                const dx = x - startX;
+                const dy = y - startY;
+
+                if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+                    if (dx < 0) setState(currentState + 1);
+                    else setState(currentState - 1);
+                }
+            };
+
+            container.addEventListener('mousedown', (e) => onStart(e.clientX, e.clientY));
+            window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+            window.addEventListener('mouseup', (e) => onEnd(e.clientX, e.clientY));
+
+            container.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+
+            container.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+
+            container.addEventListener('touchend', (e) => {
+                if (e.changedTouches.length === 1) onEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+            });
+
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') setState(currentState + 1);
+                if (e.key === 'ArrowLeft') setState(currentState - 1);
+            });
+        }
+
+        function animate(time) {
+            requestAnimationFrame(animate);
+            const t = time * 0.001;
+
+            sheets.forEach((sheet, i) => {
+                const diff = sheet.targetAngle - sheet.currentAngle;
+                sheet.currentAngle += diff * 0.11;
+                sheet.pivot.rotation.y = sheet.currentAngle;
+
+                const progress = Math.abs(sheet.currentAngle) / Math.PI;
+                const zRight = (2 - i) * (PAGE_D + 0.005);
+                const zLeft = i * (PAGE_D + 0.005);
+                const lift = Math.sin(progress * Math.PI) * 0.045;
+                sheet.pivot.position.z = zRight * (1 - progress) + zLeft * progress + lift;
+            });
+
+            bookGroup.position.x += (targetBookX - bookGroup.position.x) * 0.09;
+            bookGroup.position.y = Math.sin(t * 1.2) * 0.05;
+
+            currentRotX += (targetRotX - currentRotX) * 0.06;
+            currentRotY += (targetRotY - currentRotY) * 0.06;
+            bookGroup.rotation.x = currentRotX;
+            bookGroup.rotation.y = currentRotY;
+
+            camera.position.z += (targetCamZ - camera.position.z) * 0.08;
+
+            if (particles) {
+                particles.rotation.y = t * 0.03;
+                particles.position.y = Math.sin(t * 0.4) * 0.15;
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        /* =========================================================================
+           APP INITIALIZATION & UI WIRING
+        ========================================================================= */
+        window.onload = async function () {
+            const splashTitleEl = document.getElementById('splash-title');
+            const splashSubtitleEl = document.getElementById('splash-subtitle');
+            const hudSongLabelEl = document.getElementById('hud-song-label');
+
+            if (splashTitleEl) splashTitleEl.textContent = CONFIG.splashTitle;
+            if (splashSubtitleEl) splashSubtitleEl.textContent = CONFIG.splashSubtitle;
+            if (hudSongLabelEl) hudSongLabelEl.textContent = CONFIG.songLabel;
+
+            // Ensure Three.js is loaded before initializing the 3D scene
+            const threeReady = await ensureThreeLoaded();
+            if (!threeReady) {
+                const statusBox = document.getElementById('status-box');
+                const statusMsg = document.getElementById('status-message');
+                if (statusBox && statusMsg) {
+                    statusMsg.textContent = "Could not load Three.js from CDN. Please check your internet connection and refresh.";
+                    statusBox.classList.remove('hidden');
+                    statusBox.classList.add('flex');
+                }
+                return;
+            }
+
+            initThreeScene();
+            updateHUD();
+            requestAnimationFrame(animate);
+
+            const audio = new AudioController();
+            const splash = document.getElementById('splash-screen');
+            const openBtn = document.getElementById('open-zine-btn');
+            const topHud = document.getElementById('top-hud');
+            const bottomHud = document.getElementById('bottom-hud');
+            const swipeHint = document.getElementById('swipe-hint');
+            const musicBtn = document.getElementById('music-toggle-btn');
+            const eqIndicator = document.getElementById('eq-indicator');
+            const musicIcon = document.getElementById('music-icon');
+
+            // Local Photo Preview Helper Wiring
+            const loadLocalBtn = document.getElementById('load-local-photos-btn');
+            const localInput = document.getElementById('local-photos-input');
+            if (loadLocalBtn && localInput) {
+                loadLocalBtn.addEventListener('click', () => localInput.click());
+                localInput.addEventListener('change', (e) => {
+                    if (e.target.files && e.target.files.length > 0) {
+                        handleLocalPhotoSelection(e.target.files);
+                    }
+                });
+            }
+
+            // Splash Screen "Tap to Open"
+            if (openBtn) {
+                openBtn.addEventListener('click', () => {
+                    audio.start();
+                    if (splash) {
+                        splash.classList.add('fade-out');
+                        setTimeout(() => {
+                            splash.style.display = 'none';
+                        }, 950);
+                    }
+
+                    if (topHud) topHud.classList.remove('opacity-0');
+                    if (bottomHud) bottomHud.classList.remove('opacity-0');
+                    setTimeout(() => {
+                        if (!hasInteracted && swipeHint) swipeHint.classList.remove('opacity-0');
+                    }, 900);
+                });
+            }
+
+            // Music Play / Pause Toggle
+            if (musicBtn) {
+                musicBtn.addEventListener('click', () => {
+                    const playing = audio.toggle();
+                    if (playing) {
+                        if (eqIndicator) eqIndicator.classList.remove('eq-paused');
+                        if (musicIcon) musicIcon.innerHTML = `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>`;
+                    } else {
+                        if (eqIndicator) eqIndicator.classList.add('eq-paused');
+                        if (musicIcon) musicIcon.innerHTML = `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
+                    }
+                });
+            }
+
+            // Navigation Buttons
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            if (prevBtn) prevBtn.addEventListener('click', () => setState(currentState - 1));
+            if (nextBtn) nextBtn.addEventListener('click', () => setState(currentState + 1));
+
+            // Zoom Toggle Button
+            const zoomBtn = document.getElementById('zoom-btn');
+            const zoomLabel = document.getElementById('zoom-label');
+            if (zoomBtn) {
+                zoomBtn.addEventListener('click', () => {
+                    isZoomed = !isZoomed;
+                    updateCameraDistance();
+                    if (zoomLabel) zoomLabel.textContent = isZoomed ? 'Reset' : 'Zoom';
+                    zoomBtn.classList.toggle('bg-[#E6F4F1]', isZoomed);
+                });
+            }
+        };
+    </script>
+</body>
+</html>
