@@ -370,45 +370,47 @@
             musicUrl: "music.mp3",
             pages: [
                 {
-                    // Page 1 (Front Cover): Clean typographic cover
+                    // Page 1 (Front Cover): Clean typographic deep teal cover
                     type: "typo-cover",
                     images: [],
                     titleLine1: "Happy",
                     titleLine2: "Birthday, Z!"
                 },
                 {
-                    // Page 2 (Left side of Spread 1): Single portrait photo, no caption
+                    // Page 2 (Left side of Spread 1): Single portrait photo
                     type: "single-photo",
                     images: ["page2.jpg"],
                     pageNum: "02",
-                    caption: ""
+                    caption: "My favorite frame of you"
                 },
                 {
                     // Page 3 (Right side of Spread 1): Two stacked photos (up & down)
                     type: "double-photo",
                     images: ["page3.1.jpg", "page3.2.jpg"],
                     pageNum: "03",
-                    caption: "In between moments"
+                    caption: "In between those moments"
                 },
                 {
-                    // Page 4 (Left side of Spread 2): Single photo with "On the court"
+                    // Page 4 (Left side of Spread 2): Single photo
                     type: "single-photo",
                     images: ["page4.jpg"],
                     pageNum: "04",
-                    caption: "On the court"
+                    caption: "Game face"
                 },
                 {
-                    // Page 5 (Right side of Spread 2): Two stacked photos (up & down), no caption
+                    // Page 5 (Right side of Spread 2): Two stacked photos (up & down)
                     type: "double-photo",
                     images: ["page5.1.jpg", "page5.jpg"],
                     pageNum: "05",
-                    caption: ""
+                    caption: "...and the smile after"
                 },
                 {
-                    // Page 6 (Back Cover): Photo + only "2027"
+                    // Page 6 (Back Cover): Deep teal cover + photo + wish + subtle 2027 stamp
                     type: "back-cover",
                     images: ["page6.jpg"],
-                    title: "2027"
+                    wishLine1: "Wishing you all the good things.",
+                    wishLine2: "Here’s to your best year yet.",
+                    stamp: "2027"
                 }
             ]
         };
@@ -765,43 +767,76 @@
 
         function drawPaperBase(ctx, pageIndex) {
             const isRightPage = (pageIndex % 2 === 0); // 0, 2, 4 are right-hand faces; 1, 3, 5 are left-hand faces
+            const isOuterCover = (pageIndex === 0 || pageIndex === 5);
 
-            // Warm ivory cotton archival paper gradient
-            const grad = ctx.createLinearGradient(0, 0, PAGE_W, PAGE_H);
-            grad.addColorStop(0, '#FAF7F1');
-            grad.addColorStop(0.55, '#F6F2EA');
-            grad.addColorStop(1, '#F1ECE1');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, PAGE_W, PAGE_H);
-
-            // Overlay delicate tactile cotton grain
-            const pat = ctx.createPattern(getPaperGrainCanvas(), 'repeat');
-            if (pat) {
-                ctx.fillStyle = pat;
+            if (isOuterCover) {
+                // Rich LANY-inspired deep teal cardstock for front & back covers
+                const grad = ctx.createLinearGradient(0, 0, PAGE_W, PAGE_H);
+                grad.addColorStop(0, '#126862');
+                grad.addColorStop(0.55, '#0F5954');
+                grad.addColorStop(1, '#0B4642');
+                ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, PAGE_W, PAGE_H);
-            }
 
-            // Subtle warm paper edge vignette
-            ctx.strokeStyle = 'rgba(130, 118, 98, 0.14)';
-            ctx.lineWidth = 4;
-            ctx.strokeRect(2, 2, PAGE_W - 4, PAGE_H - 4);
+                // Subtle soft radial glow on the cover cardstock
+                const glow = ctx.createRadialGradient(PAGE_W * 0.5, PAGE_H * 0.38, 40, PAGE_W * 0.5, PAGE_H * 0.45, PAGE_W * 0.85);
+                glow.addColorStop(0, 'rgba(94, 234, 212, 0.12)');
+                glow.addColorStop(1, 'rgba(6, 40, 38, 0.18)');
+                ctx.fillStyle = glow;
+                ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+
+                // Overlay delicate tactile linen/cotton grain
+                const pat = ctx.createPattern(getPaperGrainCanvas(), 'repeat');
+                if (pat) {
+                    ctx.save();
+                    ctx.globalAlpha = 0.7;
+                    ctx.fillStyle = pat;
+                    ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+                    ctx.restore();
+                }
+
+                // Subtle edge border
+                ctx.strokeStyle = 'rgba(250, 247, 241, 0.14)';
+                ctx.lineWidth = 4;
+                ctx.strokeRect(2, 2, PAGE_W - 4, PAGE_H - 4);
+            } else {
+                // Warm ivory cotton archival paper gradient for inner pages
+                const grad = ctx.createLinearGradient(0, 0, PAGE_W, PAGE_H);
+                grad.addColorStop(0, '#FAF7F1');
+                grad.addColorStop(0.55, '#F6F2EA');
+                grad.addColorStop(1, '#F1ECE1');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+
+                // Overlay delicate tactile cotton grain
+                const pat = ctx.createPattern(getPaperGrainCanvas(), 'repeat');
+                if (pat) {
+                    ctx.fillStyle = pat;
+                    ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+                }
+
+                // Subtle warm paper edge vignette
+                ctx.strokeStyle = 'rgba(130, 118, 98, 0.14)';
+                ctx.lineWidth = 4;
+                ctx.strokeRect(2, 2, PAGE_W - 4, PAGE_H - 4);
+            }
 
             // Realistic notebook center binding crease & gutter shadow
             // Spine edge is LEFT for right-hand pages (0,2,4), and RIGHT for left-hand pages (1,3,5)
             const spineWidth = 108;
             if (isRightPage) {
                 const gutter = ctx.createLinearGradient(0, 0, spineWidth, 0);
-                gutter.addColorStop(0, 'rgba(52, 44, 34, 0.24)');
-                gutter.addColorStop(0.14, 'rgba(62, 52, 40, 0.11)');
-                gutter.addColorStop(0.45, 'rgba(72, 62, 48, 0.035)');
+                gutter.addColorStop(0, isOuterCover ? 'rgba(4, 24, 22, 0.42)' : 'rgba(52, 44, 34, 0.24)');
+                gutter.addColorStop(0.14, isOuterCover ? 'rgba(6, 30, 28, 0.20)' : 'rgba(62, 52, 40, 0.11)');
+                gutter.addColorStop(0.45, isOuterCover ? 'rgba(6, 30, 28, 0.06)' : 'rgba(72, 62, 48, 0.035)');
                 gutter.addColorStop(1, 'rgba(72, 62, 48, 0)');
                 ctx.fillStyle = gutter;
                 ctx.fillRect(0, 0, spineWidth, PAGE_H);
 
                 // Tactile crease groove + highlight
-                ctx.fillStyle = 'rgba(42, 36, 28, 0.18)';
+                ctx.fillStyle = isOuterCover ? 'rgba(4, 20, 18, 0.35)' : 'rgba(42, 36, 28, 0.18)';
                 ctx.fillRect(8, 0, 2, PAGE_H);
-                ctx.fillStyle = 'rgba(255, 253, 248, 0.55)';
+                ctx.fillStyle = isOuterCover ? 'rgba(250, 247, 241, 0.18)' : 'rgba(255, 253, 248, 0.55)';
                 ctx.fillRect(11, 0, 2, PAGE_H);
 
                 // Subtle saddle-stitch marks on inner spread pages
@@ -813,17 +848,17 @@
                 }
             } else {
                 const gutter = ctx.createLinearGradient(PAGE_W, 0, PAGE_W - spineWidth, 0);
-                gutter.addColorStop(0, 'rgba(52, 44, 34, 0.24)');
-                gutter.addColorStop(0.14, 'rgba(62, 52, 40, 0.11)');
-                gutter.addColorStop(0.45, 'rgba(72, 62, 48, 0.035)');
+                gutter.addColorStop(0, isOuterCover ? 'rgba(4, 24, 22, 0.42)' : 'rgba(52, 44, 34, 0.24)');
+                gutter.addColorStop(0.14, isOuterCover ? 'rgba(6, 30, 28, 0.20)' : 'rgba(62, 52, 40, 0.11)');
+                gutter.addColorStop(0.45, isOuterCover ? 'rgba(6, 30, 28, 0.06)' : 'rgba(72, 62, 48, 0.035)');
                 gutter.addColorStop(1, 'rgba(72, 62, 48, 0)');
                 ctx.fillStyle = gutter;
                 ctx.fillRect(PAGE_W - spineWidth, 0, spineWidth, PAGE_H);
 
                 // Tactile crease groove + highlight
-                ctx.fillStyle = 'rgba(42, 36, 28, 0.18)';
+                ctx.fillStyle = isOuterCover ? 'rgba(4, 20, 18, 0.35)' : 'rgba(42, 36, 28, 0.18)';
                 ctx.fillRect(PAGE_W - 10, 0, 2, PAGE_H);
-                ctx.fillStyle = 'rgba(255, 253, 248, 0.55)';
+                ctx.fillStyle = isOuterCover ? 'rgba(250, 247, 241, 0.18)' : 'rgba(255, 253, 248, 0.55)';
                 ctx.fillRect(PAGE_W - 13, 0, 2, PAGE_H);
 
                 if (pageIndex === 1 || pageIndex === 3) {
@@ -929,7 +964,7 @@
             drawPaperBase(ctx, pageIndex);
 
             if (page.type === 'typo-cover') {
-                // Page 1: Clean, romantic typographic cover — "Happy Birthday, Z!"
+                // Page 1: Clean, romantic deep teal cover — "Happy Birthday, Z!"
                 const pLineTop = easeOutQuint(Math.min(1, t / 0.42));
                 const pWord1 = easeOutQuint(Math.max(0, Math.min(1, (t - 0.14) / 0.46)));
                 const pWord2 = easeOutQuint(Math.max(0, Math.min(1, (t - 0.34) / 0.48)));
@@ -938,35 +973,35 @@
                 const cx = PAGE_W * 0.52; // Slight optical centering away from spine crease
                 const cy = PAGE_H * 0.49;
 
-                // Subtle editorial inner border
+                // Subtle editorial inner border in warm ivory
                 ctx.save();
-                ctx.strokeStyle = 'rgba(15, 118, 110, 0.14)';
+                ctx.strokeStyle = 'rgba(250, 247, 241, 0.22)';
                 ctx.lineWidth = 2;
                 ctx.strokeRect(86, 86, PAGE_W - 150, PAGE_H - 172);
                 ctx.restore();
 
-                // Top teal accent hairline
+                // Top soft mint-teal accent hairline
                 ctx.save();
                 ctx.globalAlpha = pLineTop;
-                ctx.fillStyle = '#14B8A6';
+                ctx.fillStyle = '#5EEAD4';
                 const topW = 76 * pLineTop;
                 ctx.fillRect(cx - topW / 2, cy - 165, topW, 3);
                 ctx.restore();
 
-                // "Happy" (Handwritten cursive cover font)
+                // "Happy" (Handwritten cursive cover font in crisp warm ivory)
                 ctx.save();
                 ctx.globalAlpha = pWord1;
-                ctx.fillStyle = '#0F766E';
+                ctx.fillStyle = '#FAF7F1';
                 ctx.font = '500 132px "Dancing Script", cursive';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillText(page.titleLine1, cx, cy - 52 + (1 - pWord1) * 34);
                 ctx.restore();
 
-                // "Birthday, Z!" (Same handwritten cursive font for consistency)
+                // "Birthday, Z!" (Same handwritten cursive font in crisp warm ivory)
                 ctx.save();
                 ctx.globalAlpha = pWord2;
-                ctx.fillStyle = '#0F766E';
+                ctx.fillStyle = '#FAF7F1';
                 ctx.font = '600 132px "Dancing Script", cursive';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
@@ -1062,28 +1097,54 @@
                     ctx.restore();
                 }
             } else if (page.type === 'back-cover') {
-                // Back cover: photo + only "Happy Birthday, Z"
+                // Back cover: deep teal cardstock + photo + two-line wish + subtle "2027" print stamp
                 const img = loadedImages[page.images[0].toLowerCase()];
                 const padX = 76;
-                const topY = 92;
+                const topY = 86;
                 const boxW = PAGE_W - padX * 2;
-                const boxH = PAGE_H - 315;
+                const boxH = PAGE_H - 365;
 
-                const photoT = Math.min(1, t / 0.74);
+                const photoT = Math.min(1, t / 0.72);
                 drawPhotoCover(ctx, img, padX, topY, boxW, boxH, photoT);
 
-                const capT = easeOutQuint(Math.max(0, Math.min(1, (t - 0.38) / 0.62)));
+                // Subtle warm ivory hairline around the photo on the dark teal cover
+                ctx.save();
+                ctx.globalAlpha = 0.28 * easeOutQuint(photoT);
+                ctx.strokeStyle = '#FAF7F1';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(padX, topY, boxW, boxH);
+                ctx.restore();
+
+                const capT = easeOutQuint(Math.max(0, Math.min(1, (t - 0.36) / 0.56)));
+                const stampT = easeOutQuint(Math.max(0, Math.min(1, (t - 0.58) / 0.42)));
+                const cx = PAGE_W * 0.48; // Optical center away from right-side spine crease
+
                 ctx.save();
                 ctx.globalAlpha = capT;
+                // Warm coral accent hairline
                 ctx.fillStyle = '#E87A5D';
-                ctx.fillRect(PAGE_W / 2 - 26 * capT, topY + boxH + 54, 52 * capT, 2.5);
+                ctx.fillRect(cx - 26 * capT, topY + boxH + 46, 52 * capT, 2.5);
 
-                ctx.fillStyle = '#0F766E';
-                ctx.font = 'italic 500 66px "Cormorant Garamond", Georgia, serif';
+                // Two-line birthday wish in warm ivory editorial italic
+                ctx.fillStyle = '#FAF7F1';
+                ctx.font = 'italic 500 44px "Cormorant Garamond", Georgia, serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(page.title, PAGE_W / 2, topY + boxH + 128 + (1 - capT) * 22);
+                ctx.fillText(page.wishLine1, cx, topY + boxH + 104 + (1 - capT) * 18);
+                ctx.fillText(page.wishLine2, cx, topY + boxH + 156 + (1 - capT) * 18);
                 ctx.restore();
+
+                // Tiny subtle "2027" print stamp
+                if (page.stamp) {
+                    ctx.save();
+                    ctx.globalAlpha = 0.52 * stampT;
+                    ctx.fillStyle = '#FAF7F1';
+                    ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(page.stamp.split('').join('   '), cx, PAGE_H - 52);
+                    ctx.restore();
+                }
             }
 
             texture.needsUpdate = true;
