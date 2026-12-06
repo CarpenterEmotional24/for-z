@@ -8,10 +8,10 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- LANY-Inspired Indie Editorial Fonts: Instrument Serif + Caveat (Airy Handwritten) + Plus Jakarta Sans -->
+    <!-- LANY-Inspired Indie Editorial Fonts: Instrument Serif + Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
     <!-- Three.js r128 (with automatic fallback in script if needed) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -56,13 +56,13 @@
             letter-spacing: 0.015em;
         }
 
-        /* Subtle LANY-inspired analog film grain overlay */
+        /* Subtle analog film grain overlay (behind 3D canvas so photos stay crisp & clean) */
         .film-grain {
             pointer-events: none;
             position: fixed;
             inset: 0;
-            z-index: 5;
-            opacity: 0.038;
+            z-index: 0;
+            opacity: 0.032;
             background-image: radial-gradient(rgba(13, 94, 87, 0.55) 0.5px, transparent 0.5px);
             background-size: 3px 3px;
         }
@@ -173,6 +173,22 @@
         }
 
         /* =========================================================
+           LIGHT MOTION GRAPHICS (SUBTLE DRIFT & CALLOUT ACCENTS)
+        ========================================================== */
+        @keyframes gentleDrift {
+            0%, 100% {
+                transform: translateX(-6px);
+            }
+            50% {
+                transform: translateX(6px);
+            }
+        }
+
+        .motion-rule {
+            animation: gentleDrift 4.8s ease-in-out infinite;
+        }
+
+        /* =========================================================
            ANIMATED TEAL SWIPE HINT ARROW
         ========================================================== */
         @keyframes arrowGlide {
@@ -245,7 +261,7 @@
             </h1>
 
             <!-- Expanding warm coral hairline -->
-            <div class="h-[1.5px] bg-[#D97257]/80 rounded-full my-6 line-grow" style="--d: 1750ms;"></div>
+            <div class="h-[1.5px] bg-[#D97257]/80 rounded-full my-6 line-grow motion-rule" style="--d: 1750ms;"></div>
 
             <!-- Quiet personal note with headphone icon -->
             <p class="text-sm sm:text-[15px] font-light text-[#0D5E57]/80 max-w-xs leading-relaxed fade-up-soft" style="--d: 2200ms;">
@@ -271,9 +287,18 @@
     </div>
 
     <!-- =========================================================
-         TOP MINIMALIST HUD (Song Title Visible on Mobile & Desktop)
+         TOP MINIMALIST HUD (Clean Title Callout + Song Pill)
     ========================================================== -->
-    <header id="top-hud" class="fixed top-0 left-0 right-0 z-20 flex items-center justify-center sm:justify-end px-4 sm:px-7 safe-top opacity-0 transition-opacity duration-1000 pointer-events-none">
+    <header id="top-hud" class="fixed top-0 left-0 right-0 z-20 flex flex-col sm:flex-row items-center justify-between gap-2 px-4 sm:px-7 safe-top opacity-0 transition-opacity duration-1000 pointer-events-none">
+        <!-- Minimalist Editorial Title Callout -->
+        <div class="hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[#EEF3F1]/65 backdrop-blur-md border border-[#0D5E57]/12 shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#D97257]"></span>
+            <span class="text-[10px] font-medium tracking-[0.2em] uppercase text-[#0D5E57]/85">
+                Keepsake &middot; For Z
+            </span>
+        </div>
+
+        <!-- Audio Toggle & Song Label -->
         <button id="music-toggle-btn"
                 aria-label="Toggle Background Music"
                 class="pointer-events-auto flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[#EEF3F1]/70 backdrop-blur-md border border-[#0D5E57]/15 shadow-sm hover:bg-[#EEF3F1]/90 active:scale-95 transition-all max-w-[90vw]">
@@ -367,11 +392,13 @@
             musicUrl: "music.mp3",
             pages: [
                 {
-                    // Page 1 (Front Cover): Soft seafoam-teal typographic cover
+                    // Page 1 (Front Cover): Clean editorial cover with subtle motion graphics
                     type: "typo-cover",
                     images: [],
+                    kicker: "EDITION · 01",
                     titleLine1: "Happy",
-                    titleLine2: "Birthday, Z!"
+                    titleLine2: "Birthday, Z!",
+                    subline: "A quiet little collection of moments"
                 },
                 {
                     // Page 2 (Left side of Spread 1): Single portrait photo
@@ -402,7 +429,7 @@
                     caption: "...and the smile after"
                 },
                 {
-                    // Page 6 (Back Cover): Soft seafoam-teal cover + photo + wish + subtle 2027 stamp
+                    // Page 6 (Back Cover): Muted sage-teal cover + photo + wish + subtle 2027 stamp
                     type: "back-cover",
                     images: ["page6.jpg"],
                     wishLine1: "Wishing you all the good things.",
@@ -784,7 +811,7 @@
         const PAGE_W = 1024;
         const PAGE_H = 1365; // 3:4 editorial portrait proportion
 
-        // Pre-bake a subtle organic cotton paper grain tile once
+        // Pre-bake a subtle organic cotton paper grain tile once (used only on paper/cover base, never over photos)
         let paperGrainPatternCanvas = null;
         function getPaperGrainCanvas() {
             if (paperGrainPatternCanvas) return paperGrainPatternCanvas;
@@ -799,7 +826,7 @@
                 d[i] = 155 + n;
                 d[i + 1] = 148 + n;
                 d[i + 2] = 135 + n;
-                d[i + 3] = 15; // Delicate cotton texture
+                d[i + 3] = 15;
             }
             gctx.putImageData(imgData, 0, 0);
             paperGrainPatternCanvas = c;
@@ -826,7 +853,7 @@
                 ctx.fillStyle = glow;
                 ctx.fillRect(0, 0, PAGE_W, PAGE_H);
 
-                // Overlay delicate tactile linen/cotton grain
+                // Overlay delicate tactile linen/cotton grain on cardstock
                 const pat = ctx.createPattern(getPaperGrainCanvas(), 'repeat');
                 if (pat) {
                     ctx.save();
@@ -849,7 +876,7 @@
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, PAGE_W, PAGE_H);
 
-                // Overlay delicate tactile cotton grain
+                // Overlay delicate tactile cotton grain on paper
                 const pat = ctx.createPattern(getPaperGrainCanvas(), 'repeat');
                 if (pat) {
                     ctx.fillStyle = pat;
@@ -863,7 +890,6 @@
             }
 
             // Realistic notebook center binding crease & gutter shadow
-            // Spine edge is LEFT for right-hand pages (0,2,4), and RIGHT for left-hand pages (1,3,5)
             const spineWidth = 108;
             if (isRightPage) {
                 const gutter = ctx.createLinearGradient(0, 0, spineWidth, 0);
@@ -913,8 +939,8 @@
 
         function drawPhotoCover(ctx, img, x, y, w, h, animT) {
             const p = easeOutQuint(animT);
-            const scale = 1.06 - 0.06 * p;
-            const yShift = (1 - p) * 22;
+            const scale = 1.04 - 0.04 * p;
+            const yShift = (1 - p) * 18;
 
             ctx.save();
             // Rounded editorial frame
@@ -938,6 +964,8 @@
 
             if (img && img.complete && img.naturalWidth > 0) {
                 ctx.globalAlpha = Math.min(1, p * 1.15);
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
                 const imgRatio = img.naturalWidth / img.naturalHeight;
                 const boxRatio = w / h;
                 let drawW, drawH;
@@ -980,7 +1008,7 @@
         /* =========================================================================
            PER-PAGE EDITORIAL REVEAL ANIMATION STATE
         ========================================================================= */
-        const PAGE_ANIM_DURATION = 2900; // Slow, intentional 2.9s reveal
+        const PAGE_ANIM_DURATION = 2600; // Smooth, intentional 2.6s reveal
         const pageAnimState = CONFIG.pages.map(() => ({
             startTime: null,
             progress: 0,
@@ -1005,64 +1033,87 @@
             drawPaperBase(ctx, pageIndex);
 
             if (page.type === 'typo-cover') {
-                // Page 1: Muted sage-teal cover — airy LANY handwritten "Happy Birthday, Z!"
-                const pLineTop = easeOutQuint(Math.min(1, t / 0.42));
-                const pWord1 = easeOutQuint(Math.max(0, Math.min(1, (t - 0.14) / 0.46)));
-                const pWord2 = easeOutQuint(Math.max(0, Math.min(1, (t - 0.34) / 0.48)));
-                const pLineBot = easeOutQuint(Math.max(0, Math.min(1, (t - 0.58) / 0.42)));
+                // Page 1: Clean, harmonious editorial cover with light motion graphics
+                const pKicker = easeOutQuint(Math.min(1, t / 0.35));
+                const pTitle1 = easeOutQuint(Math.max(0, Math.min(1, (t - 0.14) / 0.42)));
+                const pTitle2 = easeOutQuint(Math.max(0, Math.min(1, (t - 0.28) / 0.44)));
+                const pRule = easeOutQuint(Math.max(0, Math.min(1, (t - 0.48) / 0.34)));
+                const pSub = easeOutQuint(Math.max(0, Math.min(1, (t - 0.60) / 0.40)));
 
-                const cx = PAGE_W * 0.52; // Slight optical centering away from spine crease
+                const cx = PAGE_W * 0.525; // Optical center balanced away from left spine crease
                 const cy = PAGE_H * 0.49;
 
-                // Subtle editorial inner border in warm ivory
+                // Subtle motion-driven horizontal & vertical guide ticks
+                const motionOffset = Math.sin(performance.now() * 0.0012) * 8;
+
                 ctx.save();
-                ctx.strokeStyle = 'rgba(247, 243, 236, 0.30)';
-                ctx.lineWidth = 2;
-                ctx.strokeRect(86, 86, PAGE_W - 150, PAGE_H - 172);
+                ctx.strokeStyle = 'rgba(247, 243, 236, 0.20)';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(116, cy - 230);
+                ctx.lineTo(PAGE_W - 88, cy - 230);
+                ctx.moveTo(116, cy + 230);
+                ctx.lineTo(PAGE_W - 88, cy + 230);
+                ctx.stroke();
                 ctx.restore();
 
-                // Top soft warm ivory accent hairline
-                ctx.save();
-                ctx.globalAlpha = pLineTop * 0.85;
-                ctx.fillStyle = '#F7F3EC';
-                const topW = 68 * pLineTop;
-                ctx.fillRect(cx - topW / 2, cy - 165, topW, 2.5);
-                ctx.restore();
+                // Clean callout kicker at top
+                if (page.kicker) {
+                    ctx.save();
+                    ctx.globalAlpha = 0.72 * pKicker;
+                    ctx.fillStyle = '#F2BCA9';
+                    ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(page.kicker, cx + (1 - pKicker) * -18, cy - 178);
+                    ctx.restore();
+                }
 
-                // "Happy" (Airy LANY indie handwritten Caveat font in warm ivory)
+                // "Happy" — crisp Instrument Serif matching the zine's editorial voice
                 ctx.save();
-                ctx.globalAlpha = pWord1;
+                ctx.globalAlpha = pTitle1;
                 ctx.fillStyle = '#F7F3EC';
-                ctx.font = '400 138px "Caveat", cursive';
+                ctx.font = '400 132px "Instrument Serif", Georgia, serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(page.titleLine1, cx, cy - 54 + (1 - pWord1) * 34);
+                ctx.fillText(page.titleLine1, cx, cy - 58 + (1 - pTitle1) * 26);
                 ctx.restore();
 
-                // "Birthday, Z!" (Same airy Caveat handwritten font)
+                // "Birthday, Z!" — italic Instrument Serif for clean contrast
                 ctx.save();
-                ctx.globalAlpha = pWord2;
+                ctx.globalAlpha = pTitle2;
                 ctx.fillStyle = '#F7F3EC';
-                ctx.font = '500 138px "Caveat", cursive';
+                ctx.font = 'italic 400 132px "Instrument Serif", Georgia, serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(page.titleLine2, cx, cy + 72 + (1 - pWord2) * 34);
+                ctx.fillText(page.titleLine2, cx, cy + 62 + (1 - pTitle2) * 26);
                 ctx.restore();
 
-                // Bottom soft warm peach accent hairline
+                // Gentle drifting coral motion rule
                 ctx.save();
-                ctx.globalAlpha = pLineBot;
+                ctx.globalAlpha = 0.85 * pRule;
                 ctx.fillStyle = '#F2BCA9';
-                const botW = 60 * pLineBot;
-                ctx.fillRect(cx - botW / 2, cy + 182, botW, 2.5);
+                const ruleW = 76 * pRule;
+                ctx.fillRect(cx - ruleW / 2 + motionOffset * pRule, cy + 154, ruleW, 2.5);
                 ctx.restore();
+
+                // Clean subline callout
+                if (page.subline) {
+                    ctx.save();
+                    ctx.globalAlpha = 0.78 * pSub;
+                    ctx.fillStyle = '#F7F3EC';
+                    ctx.font = '300 26px "Plus Jakarta Sans", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(page.subline, cx, cy + 196 + (1 - pSub) * 14);
+                    ctx.restore();
+                }
             } else if (page.type === 'single-photo') {
                 const img = loadedImages[page.images[0].toLowerCase()];
                 const hasCaption = Boolean(page.caption && page.caption.trim().length > 0);
                 const padX = 78;
                 const topY = 78;
                 const boxW = PAGE_W - padX * 2;
-                // Generous bottom margin so caption and page number breathe cleanly
                 const boxH = hasCaption ? PAGE_H - 340 : PAGE_H - 195;
 
                 const photoT = Math.min(1, t / 0.78);
@@ -1073,10 +1124,8 @@
                     const photoBottom = topY + boxH;
                     ctx.save();
                     ctx.globalAlpha = capT;
-                    // Soft coral accent tick
                     ctx.fillStyle = '#D97E65';
                     ctx.fillRect(PAGE_W / 2 - 20 * capT, photoBottom + 48, 40 * capT, 2);
-                    // LANY-style tall airy italic editorial caption
                     ctx.fillStyle = '#0D5E57';
                     ctx.font = 'italic 400 50px "Instrument Serif", Georgia, serif';
                     ctx.textAlign = 'center';
@@ -1085,7 +1134,6 @@
                     ctx.restore();
                 }
 
-                // Minimalist page number with clean separation below caption
                 if (page.pageNum) {
                     const numT = easeOutCubic(Math.min(1, t / 0.6));
                     ctx.save();
@@ -1098,7 +1146,6 @@
                     ctx.restore();
                 }
             } else if (page.type === 'double-photo') {
-                // Two stacked photos (up and down) with generous caption & page number spacing
                 const img1 = loadedImages[page.images[0].toLowerCase()];
                 const img2 = loadedImages[page.images[1].toLowerCase()];
                 const hasCaption = Boolean(page.caption && page.caption.trim().length > 0);
@@ -1142,7 +1189,6 @@
                     ctx.restore();
                 }
             } else if (page.type === 'back-cover') {
-                // Back cover: muted sage-teal cardstock + photo + two-line wish + subtle "2027" print stamp
                 const img = loadedImages[page.images[0].toLowerCase()];
                 const padX = 78;
                 const topY = 76;
@@ -1152,7 +1198,6 @@
                 const photoT = Math.min(1, t / 0.72);
                 drawPhotoCover(ctx, img, padX, topY, boxW, boxH, photoT);
 
-                // Subtle warm ivory hairline around the photo
                 ctx.save();
                 ctx.globalAlpha = 0.32 * easeOutQuint(photoT);
                 ctx.strokeStyle = '#F7F3EC';
@@ -1162,16 +1207,14 @@
 
                 const capT = easeOutQuint(Math.max(0, Math.min(1, (t - 0.36) / 0.56)));
                 const stampT = easeOutQuint(Math.max(0, Math.min(1, (t - 0.58) / 0.42)));
-                const cx = PAGE_W * 0.48; // Optical center away from right-side spine crease
+                const cx = PAGE_W * 0.48;
                 const photoBottom = topY + boxH;
 
                 ctx.save();
                 ctx.globalAlpha = capT;
-                // Soft warm peach accent hairline
                 ctx.fillStyle = '#F2BCA9';
                 ctx.fillRect(cx - 24 * capT, photoBottom + 46, 48 * capT, 2);
 
-                // Two-line birthday wish in airy LANY Instrument Serif italic
                 ctx.fillStyle = '#F7F3EC';
                 ctx.font = 'italic 400 48px "Instrument Serif", Georgia, serif';
                 ctx.textAlign = 'center';
@@ -1180,7 +1223,6 @@
                 ctx.fillText(page.wishLine2, cx, photoBottom + 162 + (1 - capT) * 16);
                 ctx.restore();
 
-                // Tiny subtle "2027" print stamp with generous separation
                 if (page.stamp) {
                     ctx.save();
                     ctx.globalAlpha = 0.58 * stampT;
@@ -1269,7 +1311,6 @@
             const bctx = c.getContext('2d');
 
             if (softStyle === 'lens-disc') {
-                // Soft out-of-focus cinematic camera lens bokeh disc (ultra-feathered, low glare)
                 const grad = bctx.createRadialGradient(64, 64, 0, 64, 64, 62);
                 grad.addColorStop(0, `rgba(${colorRgb}, 0.20)`);
                 grad.addColorStop(0.48, `rgba(${colorRgb}, 0.16)`);
@@ -1279,7 +1320,6 @@
                 bctx.fillStyle = grad;
                 bctx.fillRect(0, 0, 128, 128);
             } else {
-                // Pure dreamy gaussian light bloom (softened center)
                 const grad = bctx.createRadialGradient(64, 64, 0, 64, 64, 64);
                 grad.addColorStop(0, `rgba(246, 242, 234, 0.34)`);
                 grad.addColorStop(0.24, `rgba(${colorRgb}, 0.22)`);
@@ -1376,7 +1416,6 @@
                 const mesh = new THREE.Mesh(geo, [
                     edgeMat, edgeMat, edgeMat, edgeMat, frontMat, backMat
                 ]);
-                // Shift geometry so left edge sits right on the pivot spine (x = 0)
                 mesh.position.set(SHEET_W / 2, 0, 0);
 
                 const pivot = new THREE.Group();
@@ -1394,13 +1433,10 @@
 
             // Gentle, lower-brightness 3D depth-layered cinematic bokeh lights
             const bokehLayers = [
-                // Deep far background large out-of-focus light blooms
                 { count: 16, rgb: '240, 236, 228', size: 2.35, opacity: 0.24, speed: 0.032, zMin: -5.5, zMax: -9.5, style: 'deep-bokeh' },
                 { count: 14, rgb: '132, 188, 180', size: 2.10, opacity: 0.24, speed: 0.028, zMin: -4.5, zMax: -8.5, style: 'deep-bokeh' },
                 { count: 12, rgb: '222, 174, 158', size: 1.85, opacity: 0.22, speed: 0.026, zMin: -4.0, zMax: -8.0, style: 'lens-disc' },
-                // Mid-ground soft lens bokeh orbs
                 { count: 18, rgb: '242, 238, 230', size: 1.05, opacity: 0.26, speed: 0.042, zMin: -1.8, zMax: -4.5, style: 'lens-disc' },
-                // Delicate twilight shimmer motes
                 { count: 20, rgb: '242, 238, 230', size: 0.36, opacity: 0.28, speed: 0.052, zMin: -1.2, zMax: -3.5, style: 'deep-bokeh' }
             ];
 
@@ -1456,7 +1492,6 @@
             const contentW = isSpread ? SHEET_W * 2.04 : SHEET_W * 1.06;
             const contentH = SHEET_H * 1.06;
 
-            // Extra breathing room for top/bottom HUD on iPhone portrait screens
             const fillW = aspect < 0.75 ? 0.90 : 0.84;
             const fillH = aspect < 0.75 ? 0.70 : 0.76;
 
@@ -1466,7 +1501,6 @@
             baseCamZ = Math.max(distH, distW);
             targetCamZ = baseCamZ / zoomFactor;
 
-            // Keep book centered whether showing single cover or 2-page spread
             if (currentState === 0) {
                 targetBookX = -SHEET_W / 2;
             } else if (currentState === TOTAL_STATES - 1) {
@@ -1500,17 +1534,14 @@
                 if (swipeHint) swipeHint.style.opacity = '0';
             }
 
-            // Reset zoom smoothly when turning a page
             zoomFactor = 1.0;
             targetCamX = 0;
             targetCamY = 0;
 
-            // Update each sheet's target flip angle
             sheets.forEach((sheet, idx) => {
                 sheet.targetAngle = idx < currentState ? -Math.PI : 0;
             });
 
-            // Trigger slow editorial reveal for newly visible page(s)
             if (currentState === 0) {
                 triggerPageAnimation(0);
             } else if (currentState === 1) {
@@ -1562,7 +1593,6 @@
                 targetCamY = Math.max(-maxPanY, Math.min(maxPanY, targetCamY));
             }
 
-            // Mouse interactions
             container.addEventListener('mousedown', (e) => {
                 isPointerDown = true;
                 startX = lastX = e.clientX;
@@ -1598,7 +1628,6 @@
                 }
             });
 
-            // Touch interactions (Swipe + Pinch-to-Zoom + Pan when zoomed)
             container.addEventListener('touchstart', (e) => {
                 if (e.touches.length === 2) {
                     const dx = e.touches[0].clientX - e.touches[1].clientX;
@@ -1657,14 +1686,12 @@
                 }
             }, { passive: true });
 
-            // Keyboard arrow support
             window.addEventListener('keydown', (e) => {
                 if (!zineOpened) return;
                 if (e.key === 'ArrowRight') setState(currentState + 1);
                 if (e.key === 'ArrowLeft') setState(currentState - 1);
             });
 
-            // Resize listener
             window.addEventListener('resize', () => {
                 if (!camera || !renderer) return;
                 const w = window.innerWidth;
@@ -1683,10 +1710,8 @@
             requestAnimationFrame(animate);
             const t = now * 0.001;
 
-            // Smooth adaptive pastel background
             stepAdaptiveBackground(now);
 
-            // Step any active per-page editorial reveal animations
             pageAnimState.forEach((anim, idx) => {
                 if (!anim.active || anim.startTime === null) return;
                 const elapsed = now - anim.startTime;
@@ -1698,13 +1723,16 @@
                 }
             });
 
-            // Smooth slow page turns + realistic z-stacking order
+            // Keep gentle motion rule alive on cover after reveal finishes
+            if (currentState === 0 && !pageAnimState[0].active && zineOpened) {
+                renderPageCanvas(0, 1);
+            }
+
             const numSheets = sheets.length;
             sheets.forEach((sheet, idx) => {
                 sheet.currentAngle += (sheet.targetAngle - sheet.currentAngle) * 0.055;
                 sheet.pivot.rotation.y = sheet.currentAngle;
 
-                // Subtle arc lift during mid-flip so pages never clip through each other
                 const flipProgress = Math.abs(sheet.currentAngle) / Math.PI;
                 const closedZ = (numSheets - 1 - idx) * (SHEET_THICKNESS + 0.004);
                 const openZ = idx * (SHEET_THICKNESS + 0.004);
@@ -1713,7 +1741,6 @@
                 sheet.pivot.position.z = baseZ + arcLift;
             });
 
-            // Smooth book centering, gentle romantic levitation, and subtle parallax tilt
             if (bookGroup) {
                 bookGroup.position.x += (targetBookX - bookGroup.position.x) * 0.055;
                 const floatY = zineOpened ? Math.sin(t * 0.85) * 0.032 : 0;
@@ -1725,14 +1752,12 @@
                 bookGroup.rotation.x += (targetRotX - bookGroup.rotation.x) * 0.05;
             }
 
-            // Smooth camera zoom and pan glide
             if (camera) {
                 camera.position.z += (targetCamZ - camera.position.z) * 0.065;
                 camera.position.x += (targetCamX - camera.position.x) * 0.08;
                 camera.position.y += (targetCamY - camera.position.y) * 0.08;
             }
 
-            // Slow, dreamy 3D bokeh drifting gently with a soft twilight pulse
             particleGroups.forEach((group, gIdx) => {
                 const posAttr = group.points.geometry.attributes.position;
                 const arr = posAttr.array;
@@ -1758,16 +1783,14 @@
         ========================================================================= */
         window.onload = async function () {
             try {
-                // Sync song label from CONFIG
                 const hudSong = document.getElementById('hud-song-label');
                 if (hudSong) hudSong.textContent = CONFIG.songLabel;
 
-                // Ensure LANY-inspired Instrument Serif and Caveat fonts are loaded before drawing 3D page typography
                 if (document.fonts) {
                     try {
                         await Promise.all([
-                            document.fonts.load('400 138px "Caveat"'),
-                            document.fonts.load('500 138px "Caveat"'),
+                            document.fonts.load('400 132px "Instrument Serif"'),
+                            document.fonts.load('italic 400 132px "Instrument Serif"'),
                             document.fonts.load('italic 400 50px "Instrument Serif"'),
                             document.fonts.ready
                         ]);
@@ -1781,7 +1804,6 @@
                 setupInteractions();
                 requestAnimationFrame(animate);
 
-                // Wire up controls
                 const openBtn = document.getElementById('open-zine-btn');
                 const splash = document.getElementById('splash-screen');
                 const topHud = document.getElementById('top-hud');
@@ -1797,18 +1819,14 @@
                         zineOpened = true;
                         targetBookY = 0;
 
-                        // Unlock & start music on user gesture
                         startMusic();
 
-                        // Dissolve splash slowly
                         if (splash) splash.classList.add('fade-out');
 
-                        // Reveal cover typography in sync with the 3D zine rising
                         setTimeout(() => {
                             triggerPageAnimation(0);
                         }, 450);
 
-                        // Fade in minimalist HUD & animated teal swipe arrow
                         setTimeout(() => {
                             if (topHud) topHud.style.opacity = '1';
                             if (bottomHud) bottomHud.style.opacity = '1';
