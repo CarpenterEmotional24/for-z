@@ -8,10 +8,10 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Editorial Fonts: Cormorant Garamond + Plus Jakarta Sans + Dancing Script (Handwritten Cover) -->
+    <!-- LANY-Inspired Indie Editorial Fonts: Instrument Serif + Caveat (Airy Handwritten) + Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
     <!-- Three.js r128 (with automatic fallback in script if needed) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -21,11 +21,11 @@
             --teal-deep: #0F766E;
             --teal-mid: #14B8A6;
             --coral-accent: #E87A5D;
-            --bg-c1: #F7FCFB;
-            --bg-c2: #D9F2EC;
-            --bg-c3: #B5E4DA;
-            --bg-glow: rgba(232, 122, 93, 0.22);
-            --bg-teal-glow: rgba(20, 184, 166, 0.28);
+            --bg-c1: #FAFDFC;
+            --bg-c2: #E4F5F2;
+            --bg-c3: #CEEBE6;
+            --bg-glow: rgba(244, 180, 166, 0.28);
+            --bg-teal-glow: rgba(142, 214, 204, 0.34);
         }
 
         * {
@@ -52,7 +52,8 @@
         }
 
         .font-editorial {
-            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-family: 'Instrument Serif', Georgia, serif;
+            letter-spacing: 0.015em;
         }
 
         /* Subtle LANY-inspired analog film grain overlay */
@@ -265,28 +266,25 @@
 
             <!-- Now Playing Label -->
             <p id="splash-song-label" class="mt-7 text-[10px] tracking-[0.18em] uppercase text-[#0F766E]/55 fade-up-soft" style="--d: 4200ms;">
-                Now Playing &middot; Prettiest Girl I&apos;ve Ever Seen &mdash; LANY
+                Now Playing &middot; Prettiest Thing I&apos;ve Ever Seen &mdash; LANY
             </p>
         </div>
     </div>
 
     <!-- =========================================================
-         TOP MINIMALIST HUD (Music Toggle Only)
+         TOP MINIMALIST HUD (Song Title Visible on Mobile & Desktop)
     ========================================================== -->
-    <header id="top-hud" class="fixed top-0 left-0 right-0 z-20 flex items-center justify-end px-4 sm:px-7 safe-top opacity-0 transition-opacity duration-1000 pointer-events-none">
+    <header id="top-hud" class="fixed top-0 left-0 right-0 z-20 flex items-center justify-center sm:justify-end px-4 sm:px-7 safe-top opacity-0 transition-opacity duration-1000 pointer-events-none">
         <button id="music-toggle-btn"
                 aria-label="Toggle Background Music"
-                class="pointer-events-auto flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white/75 backdrop-blur-md border border-[#0F766E]/12 shadow-sm hover:bg-white active:scale-95 transition-all">
-            <div id="eq-indicator" class="flex items-end gap-[2.5px] h-3.5">
+                class="pointer-events-auto flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white/75 backdrop-blur-md border border-[#0F766E]/12 shadow-sm hover:bg-white active:scale-95 transition-all max-w-[90vw]">
+            <div id="eq-indicator" class="flex items-end gap-[2.5px] h-3.5 shrink-0">
                 <span class="eq-bar h-2"></span>
                 <span class="eq-bar h-3"></span>
                 <span class="eq-bar h-1.5"></span>
             </div>
-            <span id="hud-song-label" class="hidden sm:inline text-[11px] font-medium text-[#0F766E] max-w-[260px] truncate">
-                Prettiest Girl I&apos;ve Ever Seen &mdash; LANY
-            </span>
-            <span id="hud-song-short" class="sm:hidden text-[11px] font-medium text-[#0F766E]">
-                Sound
+            <span id="hud-song-label" class="text-[11px] font-medium text-[#0F766E] max-w-[74vw] sm:max-w-[280px] truncate">
+                Prettiest Thing I&apos;ve Ever Seen &mdash; LANY
             </span>
         </button>
     </header>
@@ -366,11 +364,11 @@
         ========================================================================= */
         const CONFIG = {
             splashTitle: "Happy Birthday, Z!",
-            songLabel: "Prettiest Girl I've Ever Seen — LANY",
+            songLabel: "Prettiest Thing I've Ever Seen — LANY",
             musicUrl: "music.mp3",
             pages: [
                 {
-                    // Page 1 (Front Cover): Clean typographic deep teal cover
+                    // Page 1 (Front Cover): Soft seafoam-teal typographic cover
                     type: "typo-cover",
                     images: [],
                     titleLine1: "Happy",
@@ -405,7 +403,7 @@
                     caption: "...and the smile after"
                 },
                 {
-                    // Page 6 (Back Cover): Deep teal cover + photo + wish + subtle 2027 stamp
+                    // Page 6 (Back Cover): Soft seafoam-teal cover + photo + wish + subtle 2027 stamp
                     type: "back-cover",
                     images: ["page6.jpg"],
                     wishLine1: "Wishing you all the good things.",
@@ -615,25 +613,77 @@
         }
 
         /* =========================================================================
-           ADAPTIVE AMBIENT BACKGROUND (SAMPLES OPENED PHOTOS)
+           ADAPTIVE PASTEL AMBIENT BACKGROUND (ALWAYS LUMINOUS, NEVER MUDDY BROWN)
         ========================================================================= */
         const loadedImages = {};     // filename.toLowerCase() -> HTMLImageElement
         const imageColorCache = {};  // filename.toLowerCase() -> { r, g, b }
         const pageRenderers = [];    // { pageIndex, canvas, ctx, texture }
 
-        // Curated soft fallback moods per spread (used on cover or while images load)
+        // Curated dreamy LANY pastel moods per spread
         const FALLBACK_SPREAD_COLORS = [
-            { r: 20, g: 168, b: 152 },  // State 0 (Cover): Signature LANY teal
-            { r: 176, g: 112, b: 92 },  // State 1 (Pages 2–3): Warm cabin terracotta & garden sage
-            { r: 46, g: 148, b: 162 },  // State 2 (Pages 4–5): Court teal & cool blue
-            { r: 148, g: 98, b: 86 }    // State 3 (Back cover): Warm dusk lantern & crimson
+            { r: 164, g: 222, b: 214 },  // State 0 (Cover): Soft LANY mint-teal pastel
+            { r: 244, g: 204, b: 196 },  // State 1 (Pages 2–3): Soft blush peach pastel
+            { r: 176, g: 218, b: 234 },  // State 2 (Pages 4–5): Pastel coastal sky blue
+            { r: 236, g: 202, b: 214 }   // State 3 (Back cover): Dreamy sunset rose-lavender
         ];
 
         const ambientBg = {
-            current: { r: 20, g: 168, b: 152 },
-            target: { r: 20, g: 168, b: 152 },
+            current: { r: 164, g: 222, b: 214 },
+            target: { r: 164, g: 222, b: 214 },
             lastCssUpdate: 0
         };
+
+        function rgbToHsl(r, g, b) {
+            r /= 255; g /= 255; b /= 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b);
+            let h = 0, s = 0;
+            const l = (max + min) / 2;
+            if (max !== min) {
+                const d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch (max) {
+                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                    case g: h = (b - r) / d + 2; break;
+                    case b: h = (r - g) / d + 4; break;
+                }
+                h *= 60;
+            }
+            return { h, s, l };
+        }
+
+        function hslToRgb(h, s, l) {
+            const c = (1 - Math.abs(2 * l - 1)) * s;
+            const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+            const m = l - c / 2;
+            let r = 0, g = 0, b = 0;
+            if (h < 60) { r = c; g = x; }
+            else if (h < 120) { r = x; g = c; }
+            else if (h < 180) { g = c; b = x; }
+            else if (h < 240) { g = x; b = c; }
+            else if (h < 300) { r = x; b = c; }
+            else { r = c; b = x; }
+            return {
+                r: Math.round((r + m) * 255),
+                g: Math.round((g + m) * 255),
+                b: Math.round((b + m) * 255)
+            };
+        }
+
+        function toDreamyPastel(r, g, b) {
+            let { h, s } = rgbToHsl(r, g, b);
+            // Guard against muddy brown / olive / khaki hues by nudging them to soft peach-rose or sage-mint
+            if (h >= 22 && h < 58) {
+                h = 14; // Warm blush peach instead of brown
+            } else if (h >= 58 && h < 110) {
+                h = 158; // Soft seafoam mint instead of olive
+            } else if (s < 0.08) {
+                h = 172; // Neutral photos fall back to soft LANY mist-teal
+            }
+            // Lift into luminous, clean pastel territory
+            const pastelS = Math.max(0.36, Math.min(0.54, s * 0.85 + 0.22));
+            const pastelL = 0.86;
+            return hslToRgb(h, pastelS, pastelL);
+        }
 
         function extractPhotoColor(img) {
             try {
@@ -652,8 +702,9 @@
                     const lum = (max + min) / 2;
                     const sat = max === 0 ? 0 : (max - min) / max;
 
-                    if (lum < 22 || lum > 242) continue;
-                    const weight = 0.35 + sat * 2.2;
+                    // Focus on clean mid-bright vibrant tones so dark shadows don't muddy the hue
+                    if (lum < 48 || lum > 238 || sat < 0.14) continue;
+                    const weight = 0.4 + sat * sat * 3.0;
                     rSum += r * weight;
                     gSum += g * weight;
                     bSum += b * weight;
@@ -661,17 +712,7 @@
                 }
 
                 if (weightSum === 0) return null;
-                let r = rSum / weightSum;
-                let g = gSum / weightSum;
-                let b = bSum / weightSum;
-
-                // Gently boost saturation so the ambient glow feels alive
-                const avg = (r + g + b) / 3;
-                const boost = 1.28;
-                r = Math.max(0, Math.min(255, avg + (r - avg) * boost));
-                g = Math.max(0, Math.min(255, avg + (g - avg) * boost));
-                b = Math.max(0, Math.min(255, avg + (b - avg) * boost));
-                return { r, g, b };
+                return toDreamyPastel(rSum / weightSum, gSum / weightSum, bSum / weightSum);
             } catch (e) {
                 return null;
             }
@@ -706,7 +747,8 @@
                     g: acc.g + c.g / sampled.length,
                     b: acc.b + c.b / sampled.length
                 }), { r: 0, g: 0, b: 0 });
-                ambientBg.target = avg;
+                // Re-pass through pastel guard so blending two photos never turns muddy
+                ambientBg.target = toDreamyPastel(avg.r, avg.g, avg.b);
             } else {
                 const fb = FALLBACK_SPREAD_COLORS[stateIndex] || FALLBACK_SPREAD_COLORS[0];
                 ambientBg.target = { ...fb };
@@ -714,10 +756,10 @@
         }
 
         function stepAdaptiveBackground(now) {
-            // Slow, intentional color glide while preserving the rich LANY gradient
-            ambientBg.current.r += (ambientBg.target.r - ambientBg.current.r) * 0.022;
-            ambientBg.current.g += (ambientBg.target.g - ambientBg.current.g) * 0.022;
-            ambientBg.current.b += (ambientBg.target.b - ambientBg.current.b) * 0.022;
+            // Slow, dreamy pastel glide
+            ambientBg.current.r += (ambientBg.target.r - ambientBg.current.r) * 0.02;
+            ambientBg.current.g += (ambientBg.target.g - ambientBg.current.g) * 0.02;
+            ambientBg.current.b += (ambientBg.target.b - ambientBg.current.b) * 0.02;
 
             if (now - ambientBg.lastCssUpdate > 32) {
                 ambientBg.lastCssUpdate = now;
@@ -726,10 +768,10 @@
                 const g = Math.round(ambientBg.current.g);
                 const b = Math.round(ambientBg.current.b);
 
-                root.style.setProperty('--bg-c1', mixRgb([247, 252, 251], ambientBg.current, 0.16));
-                root.style.setProperty('--bg-c2', mixRgb([217, 242, 236], ambientBg.current, 0.34));
-                root.style.setProperty('--bg-c3', mixRgb([181, 228, 218], ambientBg.current, 0.48));
-                root.style.setProperty('--bg-teal-glow', `rgba(${r}, ${g}, ${b}, 0.28)`);
+                root.style.setProperty('--bg-c1', mixRgb([252, 253, 252], ambientBg.current, 0.22));
+                root.style.setProperty('--bg-c2', mixRgb([244, 249, 248], ambientBg.current, 0.56));
+                root.style.setProperty('--bg-c3', mixRgb([232, 242, 240], ambientBg.current, 0.78));
+                root.style.setProperty('--bg-teal-glow', `rgba(${r}, ${g}, ${b}, 0.42)`);
 
                 if (rimLight) {
                     rimLight.color.setRGB(r / 255, g / 255, b / 255);
@@ -770,18 +812,18 @@
             const isOuterCover = (pageIndex === 0 || pageIndex === 5);
 
             if (isOuterCover) {
-                // Rich LANY-inspired deep teal cardstock for front & back covers
+                // Soft, muted seafoam-teal cardstock for front & back covers (gentle & dreamy)
                 const grad = ctx.createLinearGradient(0, 0, PAGE_W, PAGE_H);
-                grad.addColorStop(0, '#126862');
-                grad.addColorStop(0.55, '#0F5954');
-                grad.addColorStop(1, '#0B4642');
+                grad.addColorStop(0, '#96C5BE');
+                grad.addColorStop(0.55, '#82B5AE');
+                grad.addColorStop(1, '#71A69F');
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, PAGE_W, PAGE_H);
 
-                // Subtle soft radial glow on the cover cardstock
-                const glow = ctx.createRadialGradient(PAGE_W * 0.5, PAGE_H * 0.38, 40, PAGE_W * 0.5, PAGE_H * 0.45, PAGE_W * 0.85);
-                glow.addColorStop(0, 'rgba(94, 234, 212, 0.12)');
-                glow.addColorStop(1, 'rgba(6, 40, 38, 0.18)');
+                // Soft luminous radial veil on the cover cardstock
+                const glow = ctx.createRadialGradient(PAGE_W * 0.5, PAGE_H * 0.36, 40, PAGE_W * 0.5, PAGE_H * 0.46, PAGE_W * 0.85);
+                glow.addColorStop(0, 'rgba(255, 253, 248, 0.22)');
+                glow.addColorStop(1, 'rgba(42, 88, 82, 0.08)');
                 ctx.fillStyle = glow;
                 ctx.fillRect(0, 0, PAGE_W, PAGE_H);
 
@@ -789,14 +831,14 @@
                 const pat = ctx.createPattern(getPaperGrainCanvas(), 'repeat');
                 if (pat) {
                     ctx.save();
-                    ctx.globalAlpha = 0.7;
+                    ctx.globalAlpha = 0.6;
                     ctx.fillStyle = pat;
                     ctx.fillRect(0, 0, PAGE_W, PAGE_H);
                     ctx.restore();
                 }
 
                 // Subtle edge border
-                ctx.strokeStyle = 'rgba(250, 247, 241, 0.14)';
+                ctx.strokeStyle = 'rgba(255, 253, 248, 0.24)';
                 ctx.lineWidth = 4;
                 ctx.strokeRect(2, 2, PAGE_W - 4, PAGE_H - 4);
             } else {
@@ -826,17 +868,17 @@
             const spineWidth = 108;
             if (isRightPage) {
                 const gutter = ctx.createLinearGradient(0, 0, spineWidth, 0);
-                gutter.addColorStop(0, isOuterCover ? 'rgba(4, 24, 22, 0.42)' : 'rgba(52, 44, 34, 0.24)');
-                gutter.addColorStop(0.14, isOuterCover ? 'rgba(6, 30, 28, 0.20)' : 'rgba(62, 52, 40, 0.11)');
-                gutter.addColorStop(0.45, isOuterCover ? 'rgba(6, 30, 28, 0.06)' : 'rgba(72, 62, 48, 0.035)');
+                gutter.addColorStop(0, isOuterCover ? 'rgba(34, 68, 64, 0.22)' : 'rgba(52, 44, 34, 0.24)');
+                gutter.addColorStop(0.14, isOuterCover ? 'rgba(34, 68, 64, 0.11)' : 'rgba(62, 52, 40, 0.11)');
+                gutter.addColorStop(0.45, isOuterCover ? 'rgba(34, 68, 64, 0.035)' : 'rgba(72, 62, 48, 0.035)');
                 gutter.addColorStop(1, 'rgba(72, 62, 48, 0)');
                 ctx.fillStyle = gutter;
                 ctx.fillRect(0, 0, spineWidth, PAGE_H);
 
                 // Tactile crease groove + highlight
-                ctx.fillStyle = isOuterCover ? 'rgba(4, 20, 18, 0.35)' : 'rgba(42, 36, 28, 0.18)';
+                ctx.fillStyle = isOuterCover ? 'rgba(34, 68, 64, 0.20)' : 'rgba(42, 36, 28, 0.18)';
                 ctx.fillRect(8, 0, 2, PAGE_H);
-                ctx.fillStyle = isOuterCover ? 'rgba(250, 247, 241, 0.18)' : 'rgba(255, 253, 248, 0.55)';
+                ctx.fillStyle = isOuterCover ? 'rgba(255, 253, 248, 0.34)' : 'rgba(255, 253, 248, 0.55)';
                 ctx.fillRect(11, 0, 2, PAGE_H);
 
                 // Subtle saddle-stitch marks on inner spread pages
@@ -848,17 +890,17 @@
                 }
             } else {
                 const gutter = ctx.createLinearGradient(PAGE_W, 0, PAGE_W - spineWidth, 0);
-                gutter.addColorStop(0, isOuterCover ? 'rgba(4, 24, 22, 0.42)' : 'rgba(52, 44, 34, 0.24)');
-                gutter.addColorStop(0.14, isOuterCover ? 'rgba(6, 30, 28, 0.20)' : 'rgba(62, 52, 40, 0.11)');
-                gutter.addColorStop(0.45, isOuterCover ? 'rgba(6, 30, 28, 0.06)' : 'rgba(72, 62, 48, 0.035)');
+                gutter.addColorStop(0, isOuterCover ? 'rgba(34, 68, 64, 0.22)' : 'rgba(52, 44, 34, 0.24)');
+                gutter.addColorStop(0.14, isOuterCover ? 'rgba(34, 68, 64, 0.11)' : 'rgba(62, 52, 40, 0.11)');
+                gutter.addColorStop(0.45, isOuterCover ? 'rgba(34, 68, 64, 0.035)' : 'rgba(72, 62, 48, 0.035)');
                 gutter.addColorStop(1, 'rgba(72, 62, 48, 0)');
                 ctx.fillStyle = gutter;
                 ctx.fillRect(PAGE_W - spineWidth, 0, spineWidth, PAGE_H);
 
                 // Tactile crease groove + highlight
-                ctx.fillStyle = isOuterCover ? 'rgba(4, 20, 18, 0.35)' : 'rgba(42, 36, 28, 0.18)';
+                ctx.fillStyle = isOuterCover ? 'rgba(34, 68, 64, 0.20)' : 'rgba(42, 36, 28, 0.18)';
                 ctx.fillRect(PAGE_W - 10, 0, 2, PAGE_H);
-                ctx.fillStyle = isOuterCover ? 'rgba(250, 247, 241, 0.18)' : 'rgba(255, 253, 248, 0.55)';
+                ctx.fillStyle = isOuterCover ? 'rgba(255, 253, 248, 0.34)' : 'rgba(255, 253, 248, 0.55)';
                 ctx.fillRect(PAGE_W - 13, 0, 2, PAGE_H);
 
                 if (pageIndex === 1 || pageIndex === 3) {
@@ -964,7 +1006,7 @@
             drawPaperBase(ctx, pageIndex);
 
             if (page.type === 'typo-cover') {
-                // Page 1: Clean, romantic deep teal cover — "Happy Birthday, Z!"
+                // Page 1: Soft seafoam-teal cover — airy LANY handwritten "Happy Birthday, Z!"
                 const pLineTop = easeOutQuint(Math.min(1, t / 0.42));
                 const pWord1 = easeOutQuint(Math.max(0, Math.min(1, (t - 0.14) / 0.46)));
                 const pWord2 = easeOutQuint(Math.max(0, Math.min(1, (t - 0.34) / 0.48)));
@@ -975,93 +1017,96 @@
 
                 // Subtle editorial inner border in warm ivory
                 ctx.save();
-                ctx.strokeStyle = 'rgba(250, 247, 241, 0.22)';
+                ctx.strokeStyle = 'rgba(255, 253, 248, 0.32)';
                 ctx.lineWidth = 2;
                 ctx.strokeRect(86, 86, PAGE_W - 150, PAGE_H - 172);
                 ctx.restore();
 
-                // Top soft mint-teal accent hairline
+                // Top soft ivory-mint accent hairline
                 ctx.save();
-                ctx.globalAlpha = pLineTop;
-                ctx.fillStyle = '#5EEAD4';
-                const topW = 76 * pLineTop;
-                ctx.fillRect(cx - topW / 2, cy - 165, topW, 3);
+                ctx.globalAlpha = pLineTop * 0.85;
+                ctx.fillStyle = '#FDFBF7';
+                const topW = 68 * pLineTop;
+                ctx.fillRect(cx - topW / 2, cy - 165, topW, 2.5);
                 ctx.restore();
 
-                // "Happy" (Handwritten cursive cover font in crisp warm ivory)
+                // "Happy" (Airy LANY indie handwritten Caveat font in warm ivory)
                 ctx.save();
                 ctx.globalAlpha = pWord1;
-                ctx.fillStyle = '#FAF7F1';
-                ctx.font = '500 132px "Dancing Script", cursive';
+                ctx.fillStyle = '#FDFBF7';
+                ctx.font = '400 138px "Caveat", cursive';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(page.titleLine1, cx, cy - 52 + (1 - pWord1) * 34);
+                ctx.fillText(page.titleLine1, cx, cy - 54 + (1 - pWord1) * 34);
                 ctx.restore();
 
-                // "Birthday, Z!" (Same handwritten cursive font in crisp warm ivory)
+                // "Birthday, Z!" (Same airy Caveat handwritten font)
                 ctx.save();
                 ctx.globalAlpha = pWord2;
-                ctx.fillStyle = '#FAF7F1';
-                ctx.font = '600 132px "Dancing Script", cursive';
+                ctx.fillStyle = '#FDFBF7';
+                ctx.font = '500 138px "Caveat", cursive';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(page.titleLine2, cx, cy + 78 + (1 - pWord2) * 34);
+                ctx.fillText(page.titleLine2, cx, cy + 72 + (1 - pWord2) * 34);
                 ctx.restore();
 
-                // Bottom warm coral accent hairline
+                // Bottom soft warm peach accent hairline
                 ctx.save();
                 ctx.globalAlpha = pLineBot;
-                ctx.fillStyle = '#E87A5D';
-                const botW = 64 * pLineBot;
-                ctx.fillRect(cx - botW / 2, cy + 184, botW, 3);
+                ctx.fillStyle = '#F6C2B2';
+                const botW = 60 * pLineBot;
+                ctx.fillRect(cx - botW / 2, cy + 182, botW, 2.5);
                 ctx.restore();
             } else if (page.type === 'single-photo') {
                 const img = loadedImages[page.images[0].toLowerCase()];
                 const hasCaption = Boolean(page.caption && page.caption.trim().length > 0);
-                const padX = 76;
-                const topY = 90;
+                const padX = 78;
+                const topY = 78;
                 const boxW = PAGE_W - padX * 2;
-                const boxH = hasCaption ? PAGE_H - 275 : PAGE_H - 195;
+                // Generous bottom margin so caption and page number breathe cleanly
+                const boxH = hasCaption ? PAGE_H - 340 : PAGE_H - 195;
 
                 const photoT = Math.min(1, t / 0.78);
                 drawPhotoCover(ctx, img, padX, topY, boxW, boxH, photoT);
 
                 if (hasCaption) {
                     const capT = easeOutQuint(Math.max(0, Math.min(1, (t - 0.42) / 0.58)));
+                    const photoBottom = topY + boxH;
                     ctx.save();
                     ctx.globalAlpha = capT;
-                    // Coral accent tick
-                    ctx.fillStyle = '#E87A5D';
-                    ctx.fillRect(PAGE_W / 2 - 22 * capT, topY + boxH + 46, 44 * capT, 2.5);
-                    // Caption text
+                    // Soft coral accent tick
+                    ctx.fillStyle = '#E88B72';
+                    ctx.fillRect(PAGE_W / 2 - 20 * capT, photoBottom + 48, 40 * capT, 2);
+                    // LANY-style tall airy italic editorial caption
                     ctx.fillStyle = '#0F766E';
-                    ctx.font = 'italic 500 46px "Cormorant Garamond", Georgia, serif';
+                    ctx.font = 'italic 400 50px "Instrument Serif", Georgia, serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
-                    ctx.fillText(page.caption, PAGE_W / 2, topY + boxH + 102 + (1 - capT) * 18);
+                    ctx.fillText(page.caption, PAGE_W / 2, photoBottom + 112 + (1 - capT) * 16);
                     ctx.restore();
                 }
 
-                // Minimalist page number
+                // Minimalist page number with clean separation below caption
                 if (page.pageNum) {
                     const numT = easeOutCubic(Math.min(1, t / 0.6));
                     ctx.save();
-                    ctx.globalAlpha = 0.45 * numT;
+                    ctx.globalAlpha = 0.42 * numT;
                     ctx.fillStyle = '#0F766E';
-                    ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+                    ctx.font = '400 20px "Plus Jakarta Sans", sans-serif';
                     ctx.textAlign = 'center';
-                    ctx.fillText(page.pageNum, PAGE_W / 2, PAGE_H - 46);
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(page.pageNum, PAGE_W / 2, PAGE_H - 48);
                     ctx.restore();
                 }
             } else if (page.type === 'double-photo') {
-                // Two stacked photos (up and down) with balanced editorial margins
+                // Two stacked photos (up and down) with generous caption & page number spacing
                 const img1 = loadedImages[page.images[0].toLowerCase()];
                 const img2 = loadedImages[page.images[1].toLowerCase()];
                 const hasCaption = Boolean(page.caption && page.caption.trim().length > 0);
-                const padX = 76;
-                const topY = 82;
-                const gap = 30;
-                const bottomSpace = hasCaption ? 172 : 104;
+                const padX = 78;
+                const topY = 68;
+                const gap = 26;
+                const bottomSpace = hasCaption ? 256 : 112;
                 const boxW = PAGE_W - padX * 2;
                 const boxH = (PAGE_H - topY - bottomSpace - gap) / 2;
 
@@ -1073,44 +1118,45 @@
 
                 if (hasCaption) {
                     const capT = easeOutQuint(Math.max(0, Math.min(1, (t - 0.45) / 0.55)));
-                    const capY = topY + boxH * 2 + gap;
+                    const photosBottom = topY + boxH * 2 + gap;
                     ctx.save();
                     ctx.globalAlpha = capT;
-                    ctx.fillStyle = '#E87A5D';
-                    ctx.fillRect(PAGE_W / 2 - 20 * capT, capY + 28, 40 * capT, 2.5);
+                    ctx.fillStyle = '#E88B72';
+                    ctx.fillRect(PAGE_W / 2 - 20 * capT, photosBottom + 44, 40 * capT, 2);
                     ctx.fillStyle = '#0F766E';
-                    ctx.font = 'italic 500 42px "Cormorant Garamond", Georgia, serif';
+                    ctx.font = 'italic 400 48px "Instrument Serif", Georgia, serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
-                    ctx.fillText(page.caption, PAGE_W / 2, capY + 74 + (1 - capT) * 16);
+                    ctx.fillText(page.caption, PAGE_W / 2, photosBottom + 104 + (1 - capT) * 16);
                     ctx.restore();
                 }
 
                 if (page.pageNum) {
                     const numT = easeOutCubic(Math.min(1, t / 0.6));
                     ctx.save();
-                    ctx.globalAlpha = 0.45 * numT;
+                    ctx.globalAlpha = 0.42 * numT;
                     ctx.fillStyle = '#0F766E';
-                    ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+                    ctx.font = '400 20px "Plus Jakarta Sans", sans-serif';
                     ctx.textAlign = 'center';
-                    ctx.fillText(page.pageNum, PAGE_W / 2, PAGE_H - 46);
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(page.pageNum, PAGE_W / 2, PAGE_H - 48);
                     ctx.restore();
                 }
             } else if (page.type === 'back-cover') {
-                // Back cover: deep teal cardstock + photo + two-line wish + subtle "2027" print stamp
+                // Back cover: soft seafoam-teal cardstock + photo + two-line wish + subtle "2027" print stamp
                 const img = loadedImages[page.images[0].toLowerCase()];
-                const padX = 76;
-                const topY = 86;
+                const padX = 78;
+                const topY = 76;
                 const boxW = PAGE_W - padX * 2;
-                const boxH = PAGE_H - 365;
+                const boxH = PAGE_H - 404;
 
                 const photoT = Math.min(1, t / 0.72);
                 drawPhotoCover(ctx, img, padX, topY, boxW, boxH, photoT);
 
-                // Subtle warm ivory hairline around the photo on the dark teal cover
+                // Subtle warm ivory hairline around the photo
                 ctx.save();
-                ctx.globalAlpha = 0.28 * easeOutQuint(photoT);
-                ctx.strokeStyle = '#FAF7F1';
+                ctx.globalAlpha = 0.35 * easeOutQuint(photoT);
+                ctx.strokeStyle = '#FDFBF7';
                 ctx.lineWidth = 2;
                 ctx.strokeRect(padX, topY, boxW, boxH);
                 ctx.restore();
@@ -1118,31 +1164,32 @@
                 const capT = easeOutQuint(Math.max(0, Math.min(1, (t - 0.36) / 0.56)));
                 const stampT = easeOutQuint(Math.max(0, Math.min(1, (t - 0.58) / 0.42)));
                 const cx = PAGE_W * 0.48; // Optical center away from right-side spine crease
+                const photoBottom = topY + boxH;
 
                 ctx.save();
                 ctx.globalAlpha = capT;
-                // Warm coral accent hairline
-                ctx.fillStyle = '#E87A5D';
-                ctx.fillRect(cx - 26 * capT, topY + boxH + 46, 52 * capT, 2.5);
+                // Soft warm peach accent hairline
+                ctx.fillStyle = '#F6C2B2';
+                ctx.fillRect(cx - 24 * capT, photoBottom + 46, 48 * capT, 2);
 
-                // Two-line birthday wish in warm ivory editorial italic
-                ctx.fillStyle = '#FAF7F1';
-                ctx.font = 'italic 500 44px "Cormorant Garamond", Georgia, serif';
+                // Two-line birthday wish in airy LANY Instrument Serif italic
+                ctx.fillStyle = '#FDFBF7';
+                ctx.font = 'italic 400 48px "Instrument Serif", Georgia, serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(page.wishLine1, cx, topY + boxH + 104 + (1 - capT) * 18);
-                ctx.fillText(page.wishLine2, cx, topY + boxH + 156 + (1 - capT) * 18);
+                ctx.fillText(page.wishLine1, cx, photoBottom + 108 + (1 - capT) * 16);
+                ctx.fillText(page.wishLine2, cx, photoBottom + 162 + (1 - capT) * 16);
                 ctx.restore();
 
-                // Tiny subtle "2027" print stamp
+                // Tiny subtle "2027" print stamp with generous separation
                 if (page.stamp) {
                     ctx.save();
-                    ctx.globalAlpha = 0.52 * stampT;
-                    ctx.fillStyle = '#FAF7F1';
-                    ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
+                    ctx.globalAlpha = 0.58 * stampT;
+                    ctx.fillStyle = '#FDFBF7';
+                    ctx.font = '400 19px "Plus Jakarta Sans", sans-serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
-                    ctx.fillText(page.stamp.split('').join('   '), cx, PAGE_H - 52);
+                    ctx.fillText(page.stamp.split('').join('   '), cx, PAGE_H - 50);
                     ctx.restore();
                 }
             }
@@ -1155,109 +1202,96 @@
             canvas.width = PAGE_W;
             canvas.height = PAGE_H;
             const ctx = canvas.getContext('2d');
-
             const texture = new THREE.CanvasTexture(canvas);
-            texture.anisotropy = 8;
+            texture.anisotropy = renderer ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 4;
             texture.minFilter = THREE.LinearFilter;
             texture.magFilter = THREE.LinearFilter;
 
             pageRenderers[pageIndex] = { pageIndex, canvas, ctx, texture };
-            renderPageCanvas(pageIndex, 0);
-
-            // Preload configured images for this page
-            const page = CONFIG.pages[pageIndex];
-            if (page && page.images) {
-                page.images.forEach((filename) => {
-                    const key = filename.toLowerCase();
-                    if (loadedImages[key]) return;
-                    const img = new Image();
-                    img.crossOrigin = 'anonymous';
-                    img.onload = () => {
-                        loadedImages[key] = img;
-                        const extracted = extractPhotoColor(img);
-                        if (extracted) {
-                            imageColorCache[key] = extracted;
-                            updateAdaptiveBackgroundTarget(currentState);
-                        }
-                        renderPageCanvas(pageIndex, pageAnimState[pageIndex].progress);
-                    };
-                    img.onerror = () => {
-                        // Gracefully keep clean placeholder if file not yet uploaded
-                    };
-                    img.src = filename;
-                });
-            }
-
+            renderPageCanvas(pageIndex, pageIndex === 0 ? 0 : 1);
             return texture;
         }
 
+        function loadAllImages() {
+            CONFIG.pages.forEach((page, pIdx) => {
+                if (!page.images || page.images.length === 0) return;
+                page.images.forEach((fname) => {
+                    const key = fname.toLowerCase();
+                    if (loadedImages[key]) return;
+                    const img = new Image();
+                    img.crossOrigin = "anonymous";
+                    img.onload = () => {
+                        loadedImages[key] = img;
+                        const col = extractPhotoColor(img);
+                        if (col) {
+                            imageColorCache[key] = col;
+                            updateAdaptiveBackgroundTarget(currentState);
+                        }
+                        renderPageCanvas(pIdx, pageAnimState[pIdx].active ? pageAnimState[pIdx].progress : 1);
+                    };
+                    img.onerror = () => {
+                        // Keep clean placeholder if image is not present locally
+                    };
+                    img.src = fname;
+                });
+            });
+        }
+
         /* =========================================================================
-           THREE.JS INTERACTIVE 3D ZINE SCENE
+           THREE.JS 3D ZINE SCENE & CINEMATIC BOKEH
         ========================================================================= */
         const SHEET_W = 2.4;
         const SHEET_H = 3.2;
-        const SHEET_THICKNESS = 0.018;
-        const TOTAL_STATES = 4; // 0: Cover, 1: Pages 2–3, 2: Pages 4–5, 3: Back Cover
+        const SHEET_THICKNESS = 0.014;
+        const TOTAL_STATES = 4; // 0: Cover, 1: Spread 2-3, 2: Spread 4-5, 3: Back Cover
 
-        let scene = null;
-        let camera = null;
-        let renderer = null;
-        let rimLight = null;
-        let bookGroup = null;
+        let scene, camera, renderer, rimLight, bookGroup;
         let sheets = [];
         let particleGroups = [];
 
         let currentState = 0;
         let zineOpened = false;
         let hasFlippedOnce = false;
+
         let zoomFactor = 1.0;
-        let baseCamZ = 7.5;
-        let targetCamZ = 7.5;
+        let baseCamZ = 6.2;
+        let targetCamZ = 6.2;
         let targetCamX = 0;
-        let targetCamY = 0.04;
+        let targetCamY = 0;
         let targetBookX = -SHEET_W / 2;
-        let targetBookY = -0.7;
+        let targetBookY = -0.55;
         let parallaxX = 0;
         let parallaxY = 0;
 
-        function createBokehTexture(colorHex, softStyle = 'orb') {
+        function createBokehTexture(colorRgb, softStyle = 'deep-bokeh') {
             const c = document.createElement('canvas');
             c.width = 128;
             c.height = 128;
             const bctx = c.getContext('2d');
 
-            if (softStyle === 'bubble') {
-                // Dreamy translucent glass-like bubble with soft outer halo & delicate sheen
-                const halo = bctx.createRadialGradient(64, 64, 8, 64, 64, 60);
-                halo.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
-                halo.addColorStop(0.55, colorHex);
-                halo.addColorStop(0.82, 'rgba(255, 255, 255, 0.32)');
-                halo.addColorStop(0.92, colorHex);
-                halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                bctx.fillStyle = halo;
-                bctx.fillRect(0, 0, 128, 128);
-
-                // Soft crescent specular highlight inside the bubble
-                const highlight = bctx.createRadialGradient(46, 44, 2, 48, 46, 20);
-                highlight.addColorStop(0, 'rgba(255, 255, 255, 0.65)');
-                highlight.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                bctx.fillStyle = highlight;
-                bctx.beginPath();
-                bctx.arc(48, 46, 20, 0, Math.PI * 2);
-                bctx.fill();
-            } else {
-                // Ultra-soft out-of-focus dreamy bokeh orb
+            if (softStyle === 'lens-disc') {
+                // Soft out-of-focus cinematic camera lens bokeh disc (ultra-feathered, never flat 2D)
                 const grad = bctx.createRadialGradient(64, 64, 0, 64, 64, 62);
-                grad.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
-                grad.addColorStop(0.28, colorHex);
-                grad.addColorStop(0.68, colorHex.replace(/[\d.]+\)$/, '0.18)'));
-                grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                grad.addColorStop(0, `rgba(${colorRgb}, 0.28)`);
+                grad.addColorStop(0.48, `rgba(${colorRgb}, 0.24)`);
+                grad.addColorStop(0.72, `rgba(${colorRgb}, 0.16)`);
+                grad.addColorStop(0.88, `rgba(${colorRgb}, 0.05)`);
+                grad.addColorStop(1, `rgba(${colorRgb}, 0)`);
+                bctx.fillStyle = grad;
+                bctx.fillRect(0, 0, 128, 128);
+            } else {
+                // Pure dreamy gaussian light bloom
+                const grad = bctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+                grad.addColorStop(0, `rgba(255, 255, 255, 0.52)`);
+                grad.addColorStop(0.24, `rgba(${colorRgb}, 0.34)`);
+                grad.addColorStop(0.58, `rgba(${colorRgb}, 0.12)`);
+                grad.addColorStop(0.85, `rgba(${colorRgb}, 0.03)`);
+                grad.addColorStop(1, `rgba(${colorRgb}, 0)`);
                 bctx.fillStyle = grad;
                 bctx.fillRect(0, 0, 128, 128);
             }
 
-            const tex = new THREE.CanvasTexture(c);
-            return tex;
+            return new THREE.CanvasTexture(c);
         }
 
         function initThreeScene() {
@@ -1270,55 +1304,62 @@
 
             scene = new THREE.Scene();
 
-            const w = container.clientWidth || window.innerWidth;
-            const h = container.clientHeight || window.innerHeight;
-            camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 100);
-            camera.position.set(0, 0.04, 7.5);
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 100);
+            camera.position.set(0, 0, baseCamZ);
 
             renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
             renderer.setSize(w, h);
             renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-            renderer.shadowMap.enabled = true;
-            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            renderer.outputEncoding = THREE.sRGBEncoding;
+            container.innerHTML = '';
             container.appendChild(renderer.domElement);
 
-            // Soft, warm editorial studio lighting
-            const ambientLight = new THREE.AmbientLight(0xfffcf7, 0.78);
-            scene.add(ambientLight);
+            // Soft editorial lighting
+            const ambient = new THREE.AmbientLight(0xFFFDF8, 0.88);
+            scene.add(ambient);
 
-            const keyLight = new THREE.DirectionalLight(0xfffaf0, 0.42);
-            keyLight.position.set(3.5, 5.5, 6.5);
-            keyLight.castShadow = true;
-            keyLight.shadow.mapSize.width = 1024;
-            keyLight.shadow.mapSize.height = 1024;
+            const keyLight = new THREE.DirectionalLight(0xFFF9F0, 0.42);
+            keyLight.position.set(3.2, 4.5, 6.0);
             scene.add(keyLight);
 
-            rimLight = new THREE.DirectionalLight(0x14b8a6, 0.24);
-            rimLight.position.set(-4, -2, 3);
+            rimLight = new THREE.DirectionalLight(0xA4DED6, 0.28);
+            rimLight.position.set(-4.0, -2.0, 3.0);
             scene.add(rimLight);
 
-            // Main Book Group
+            // Book group centered smoothly according to open/closed state
             bookGroup = new THREE.Group();
-            bookGroup.position.set(-SHEET_W / 2, -0.7, 0);
+            bookGroup.position.set(-SHEET_W / 2, targetBookY, 0);
             scene.add(bookGroup);
 
-            // Subtle realistic 3D notebook spine hinge
-            const spineGeo = new THREE.CylinderGeometry(0.036, 0.036, SHEET_H + 0.01, 16);
+            // Subtle 3D spine cylinder at the binding hinge
+            const spineGeo = new THREE.CylinderGeometry(0.028, 0.028, SHEET_H, 16);
             const spineMat = new THREE.MeshStandardMaterial({
-                color: 0xe6dfd3,
-                roughness: 0.92,
+                color: 0x7BAEA7,
+                roughness: 0.85,
                 metalness: 0.02
             });
             const spineMesh = new THREE.Mesh(spineGeo, spineMat);
-            spineMesh.position.set(0, 0, -0.02);
+            spineMesh.position.set(0, 0, -0.005);
             bookGroup.add(spineMesh);
 
-            // Build 3 physical double-sided sheets (6 pages total)
-            const edgeMat = new THREE.MeshStandardMaterial({ color: 0xeae3d6, roughness: 0.94 });
+            // Paper edge material
+            const edgeMat = new THREE.MeshStandardMaterial({
+                color: 0xECE6DA,
+                roughness: 0.92,
+                metalness: 0.0
+            });
 
-            for (let i = 0; i < 3; i++) {
-                const frontTex = createPageTexture(i * 2);
-                const backTex = createPageTexture(i * 2 + 1);
+            // Create 3 physical 3D sheets (6 printable faces)
+            sheets = [];
+            const numSheets = CONFIG.pages.length / 2;
+            for (let i = 0; i < numSheets; i++) {
+                const frontIdx = i * 2;
+                const backIdx = i * 2 + 1;
+
+                const frontTex = createPageTexture(frontIdx);
+                const backTex = createPageTexture(backIdx);
 
                 const frontMat = new THREE.MeshStandardMaterial({
                     map: frontTex,
@@ -1332,41 +1373,36 @@
                     metalness: 0.01
                 });
 
-                // BoxGeometry face order: +x, -x, +y, -y, +z (front), -z (back)
                 const geo = new THREE.BoxGeometry(SHEET_W, SHEET_H, SHEET_THICKNESS);
-                // Shift geometry so the left edge rests on x = 0 (the spine hinge)
-                geo.translate(SHEET_W / 2, 0, 0);
-
                 const mesh = new THREE.Mesh(geo, [
-                    edgeMat,
-                    edgeMat,
-                    edgeMat,
-                    edgeMat,
-                    frontMat,
-                    backMat
+                    edgeMat, edgeMat, edgeMat, edgeMat, frontMat, backMat
                 ]);
-                mesh.castShadow = true;
-                mesh.receiveShadow = true;
+                // Shift geometry so left edge sits right on the pivot spine (x = 0)
+                mesh.position.set(SHEET_W / 2, 0, 0);
 
                 const pivot = new THREE.Group();
-                const initialZ = (2 - i) * (SHEET_THICKNESS + 0.004);
-                pivot.position.z = initialZ;
+                pivot.position.set(0, 0, (numSheets - 1 - i) * (SHEET_THICKNESS + 0.004));
                 pivot.add(mesh);
                 bookGroup.add(pivot);
 
                 sheets.push({
+                    index: i,
                     pivot,
-                    targetRotY: 0,
-                    currentRotY: 0,
-                    targetZ: initialZ
+                    currentAngle: 0,
+                    targetAngle: 0
                 });
             }
-            // Dreamy floating LANY bokeh orbs & soft translucent bubbles (teal, coral, and pearl white)
+
+            // Dreamy 3D depth-layered cinematic bokeh lights (slow, soft, atmospheric)
             const bokehLayers = [
-                { count: 24, color: 'rgba(20, 184, 166, 0.34)', size: 0.78, opacity: 0.55, speed: 0.11, style: 'orb' },
-                { count: 18, color: 'rgba(232, 122, 93, 0.30)', size: 0.68, opacity: 0.48, speed: 0.09, style: 'orb' },
-                { count: 26, color: 'rgba(255, 255, 255, 0.42)', size: 0.52, opacity: 0.62, speed: 0.13, style: 'bubble' },
-                { count: 22, color: 'rgba(20, 184, 166, 0.28)', size: 0.38, opacity: 0.58, speed: 0.16, style: 'bubble' }
+                // Deep far background large out-of-focus light blooms
+                { count: 16, rgb: '255, 255, 255', size: 2.35, opacity: 0.42, speed: 0.032, zMin: -5.5, zMax: -9.5, style: 'deep-bokeh' },
+                { count: 14, rgb: '142, 214, 204', size: 2.10, opacity: 0.38, speed: 0.028, zMin: -4.5, zMax: -8.5, style: 'deep-bokeh' },
+                { count: 12, rgb: '246, 194, 178', size: 1.85, opacity: 0.34, speed: 0.026, zMin: -4.0, zMax: -8.0, style: 'lens-disc' },
+                // Mid-ground soft lens bokeh orbs
+                { count: 18, rgb: '255, 253, 248', size: 1.05, opacity: 0.45, speed: 0.042, zMin: -1.8, zMax: -4.5, style: 'lens-disc' },
+                // Delicate twilight shimmer motes
+                { count: 20, rgb: '255, 255, 255', size: 0.36, opacity: 0.48, speed: 0.052, zMin: -1.2, zMax: -3.5, style: 'deep-bokeh' }
             ];
 
             particleGroups = [];
@@ -1377,21 +1413,24 @@
                 const pPhases = new Float32Array(layer.count);
 
                 for (let i = 0; i < layer.count; i++) {
-                    pPos[i * 3] = (Math.random() - 0.5) * 14;
-                    pPos[i * 3 + 1] = (Math.random() - 0.5) * 10.5;
-                    pPos[i * 3 + 2] = -1.4 - Math.random() * 5.8;
-                    pSpeeds[i] = layer.speed * (0.65 + Math.random() * 0.75);
+                    const zDepth = layer.zMin + Math.random() * (layer.zMax - layer.zMin);
+                    const spread = 12 + Math.abs(zDepth) * 1.1;
+                    pPos[i * 3] = (Math.random() - 0.5) * spread;
+                    pPos[i * 3 + 1] = (Math.random() - 0.5) * (spread * 0.72);
+                    pPos[i * 3 + 2] = zDepth;
+                    pSpeeds[i] = layer.speed * (0.7 + Math.random() * 0.6);
                     pPhases[i] = Math.random() * Math.PI * 2;
                 }
 
                 pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
                 const pMat = new THREE.PointsMaterial({
-                    map: createBokehTexture(layer.color, layer.style),
+                    map: createBokehTexture(layer.rgb, layer.style),
                     size: layer.size,
+                    sizeAttenuation: true,
                     transparent: true,
                     opacity: layer.opacity,
                     depthWrite: false,
-                    blending: THREE.NormalBlending
+                    blending: THREE.AdditiveBlending
                 });
 
                 const points = new THREE.Points(pGeo, pMat);
@@ -1399,43 +1438,56 @@
                 particleGroups.push({ points, speeds: pSpeeds, phases: pPhases, baseOpacity: layer.opacity });
             });
 
+            loadAllImages();
             updateCameraDistance();
             updateHUD();
         }
 
         /* =========================================================================
-           EXACT IPHONE / MOBILE VIEWPORT FRUSTUM FRAMING
+           EXACT IPHONE & DESKTOP VIEWPORT FRAMING + PAGE TURNING
         ========================================================================= */
         function updateCameraDistance() {
             if (!camera) return;
-            const w = window.innerWidth;
-            const h = window.innerHeight;
-            const aspect = w / h;
-
-            const isSpread = (currentState === 1 || currentState === 2);
-            const contentW = isSpread ? SHEET_W * 2.04 : SHEET_W * 1.04;
-            const contentH = SHEET_H * 1.04;
-
-            // Generous padding so top/bottom HUDs never overlap the zine on iPhone
-            const vPadding = w < 640 ? 1.42 : 1.32;
-            const hPadding = w < 640 ? 1.12 : 1.18;
-
+            const aspect = window.innerWidth / window.innerHeight;
             const vFovRad = THREE.MathUtils.degToRad(camera.fov);
-            const distH = (contentH * vPadding) / (2 * Math.tan(vFovRad / 2));
-            const hFovRad = 2 * Math.atan(Math.tan(vFovRad / 2) * aspect);
-            const distW = (contentW * hPadding) / (2 * Math.tan(hFovRad / 2));
+            const tanHalfV = Math.tan(vFovRad / 2);
+            const tanHalfH = tanHalfV * aspect;
+
+            const isSpread = (currentState > 0 && currentState < TOTAL_STATES - 1);
+            const contentW = isSpread ? SHEET_W * 2.04 : SHEET_W * 1.06;
+            const contentH = SHEET_H * 1.06;
+
+            // Extra breathing room for top/bottom HUD on iPhone portrait screens
+            const fillW = aspect < 0.75 ? 0.90 : 0.84;
+            const fillH = aspect < 0.75 ? 0.70 : 0.76;
+
+            const distH = (contentH / 2) / (tanHalfV * fillH);
+            const distW = (contentW / 2) / (tanHalfH * fillW);
 
             baseCamZ = Math.max(distH, distW);
             targetCamZ = baseCamZ / zoomFactor;
 
-            // Keep book optically centered whether showing Cover, Spread, or Back Cover
+            // Keep book centered whether showing single cover or 2-page spread
             if (currentState === 0) {
                 targetBookX = -SHEET_W / 2;
-            } else if (currentState === 3) {
+            } else if (currentState === TOTAL_STATES - 1) {
                 targetBookX = SHEET_W / 2;
             } else {
                 targetBookX = 0;
             }
+        }
+
+        function updateHUD() {
+            const indicator = document.getElementById('page-indicator');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const zoomLabel = document.getElementById('zoom-label');
+
+            const labels = ['Cover', '02 — 03', '04 — 05', 'Back'];
+            if (indicator) indicator.textContent = labels[currentState] || '';
+            if (prevBtn) prevBtn.disabled = currentState === 0;
+            if (nextBtn) nextBtn.disabled = currentState === TOTAL_STATES - 1;
+            if (zoomLabel) zoomLabel.textContent = zoomFactor > 1.05 ? 'Reset' : 'Zoom';
         }
 
         function setState(newState) {
@@ -1443,96 +1495,66 @@
             if (clamped === currentState) return;
             currentState = clamped;
 
-            // Hide the swipe hint gently once she flips her first page
             if (!hasFlippedOnce && currentState > 0) {
                 hasFlippedOnce = true;
-                const hint = document.getElementById('swipe-hint');
-                if (hint) hint.style.opacity = '0';
+                const swipeHint = document.getElementById('swipe-hint');
+                if (swipeHint) swipeHint.style.opacity = '0';
             }
 
-            // Update 3D sheet rotations and stacking Z order
+            // Reset zoom smoothly when turning a page
+            zoomFactor = 1.0;
+            targetCamX = 0;
+            targetCamY = 0;
+
+            // Update each sheet's target flip angle
             sheets.forEach((sheet, idx) => {
-                if (idx < currentState) {
-                    sheet.targetRotY = -Math.PI;
-                    sheet.targetZ = idx * (SHEET_THICKNESS + 0.004);
-                } else {
-                    sheet.targetRotY = 0;
-                    sheet.targetZ = (2 - idx) * (SHEET_THICKNESS + 0.004);
-                }
+                sheet.targetAngle = idx < currentState ? -Math.PI : 0;
             });
 
-            // Trigger slow editorial reveal animations on newly visible pages
+            // Trigger slow editorial reveal for newly visible page(s)
             if (currentState === 0) {
                 triggerPageAnimation(0);
             } else if (currentState === 1) {
                 triggerPageAnimation(1);
-                triggerPageAnimation(2);
+                setTimeout(() => triggerPageAnimation(2), 260);
             } else if (currentState === 2) {
                 triggerPageAnimation(3);
-                triggerPageAnimation(4);
+                setTimeout(() => triggerPageAnimation(4), 260);
             } else if (currentState === 3) {
                 triggerPageAnimation(5);
             }
-
-            // Reset zoom & pan cleanly when turning to a new page
-            zoomFactor = 1.0;
-            targetCamX = 0;
-            targetCamY = 0.04;
-            updateZoomUI();
 
             updateAdaptiveBackgroundTarget(currentState);
             updateCameraDistance();
             updateHUD();
         }
 
-        function updateHUD() {
-            const indicator = document.getElementById('page-indicator');
-            const prevBtn = document.getElementById('prev-btn');
-            const nextBtn = document.getElementById('next-btn');
-
-            const labels = ["Cover", "02 — 03", "04 — 05", "Back"];
-            if (indicator) indicator.textContent = labels[currentState] || "";
-            if (prevBtn) prevBtn.disabled = (currentState === 0);
-            if (nextBtn) nextBtn.disabled = (currentState === TOTAL_STATES - 1);
-        }
-
-        function updateZoomUI() {
-            const label = document.getElementById('zoom-label');
-            const btn = document.getElementById('zoom-btn');
-            const isZoomed = zoomFactor > 1.15;
-            if (label) label.textContent = isZoomed ? "Reset" : "Zoom";
-            if (btn) {
-                btn.classList.toggle('bg-[#0F766E]', isZoomed);
-                btn.classList.toggle('text-white', isZoomed);
-                btn.classList.toggle('text-[#0F766E]', !isZoomed);
-            }
-        }
-
         function toggleZoom() {
-            if (zoomFactor > 1.15) {
+            if (zoomFactor > 1.05) {
                 zoomFactor = 1.0;
                 targetCamX = 0;
-                targetCamY = 0.04;
+                targetCamY = 0;
             } else {
                 zoomFactor = 1.75;
             }
-            targetCamZ = baseCamZ / zoomFactor;
-            updateZoomUI();
+            updateCameraDistance();
+            updateHUD();
         }
 
         /* =========================================================================
-           TOUCH, PINCH-TO-ZOOM, SWIPE & MOUSE INTERACTIONS
+           TOUCH, PINCH-TO-ZOOM, SWIPE, PAN & KEYBOARD INTERACTIONS
         ========================================================================= */
         function setupInteractions() {
-            const el = document.getElementById('canvas-container');
-            if (!el) return;
+            const container = document.getElementById('canvas-container');
+            if (!container) return;
 
             let isPointerDown = false;
-            let startX = 0, startY = 0;
-            let lastX = 0, lastY = 0;
+            let startX = 0;
+            let startY = 0;
+            let lastX = 0;
+            let lastY = 0;
             let pinchStartDist = 0;
             let pinchStartZoom = 1.0;
-            let wasPinching = false;
 
             function clampPan() {
                 const maxPanX = (zoomFactor - 1) * 1.9;
@@ -1541,85 +1563,24 @@
                 targetCamY = Math.max(-maxPanY, Math.min(maxPanY, targetCamY));
             }
 
-            // Touch events (iPhone swipe + pinch-to-zoom + zoomed pan)
-            el.addEventListener('touchstart', (e) => {
-                if (!zineOpened) return;
-                if (e.touches.length === 2) {
-                    wasPinching = true;
-                    const dx = e.touches[0].clientX - e.touches[1].clientX;
-                    const dy = e.touches[0].clientY - e.touches[1].clientY;
-                    pinchStartDist = Math.hypot(dx, dy);
-                    pinchStartZoom = zoomFactor;
-                } else if (e.touches.length === 1) {
-                    wasPinching = false;
-                    isPointerDown = true;
-                    startX = lastX = e.touches[0].clientX;
-                    startY = lastY = e.touches[0].clientY;
-                }
-            }, { passive: true });
-
-            el.addEventListener('touchmove', (e) => {
-                if (!zineOpened) return;
-                if (e.touches.length === 2 && pinchStartDist > 0) {
-                    const dx = e.touches[0].clientX - e.touches[1].clientX;
-                    const dy = e.touches[0].clientY - e.touches[1].clientY;
-                    const dist = Math.hypot(dx, dy);
-                    zoomFactor = Math.max(1.0, Math.min(2.2, pinchStartZoom * (dist / pinchStartDist)));
-                    targetCamZ = baseCamZ / zoomFactor;
-                    if (zoomFactor <= 1.05) {
-                        targetCamX = 0;
-                        targetCamY = 0.04;
-                    } else {
-                        clampPan();
-                    }
-                    updateZoomUI();
-                } else if (e.touches.length === 1 && isPointerDown && !wasPinching) {
-                    const cx = e.touches[0].clientX;
-                    const cy = e.touches[0].clientY;
-                    if (zoomFactor > 1.12) {
-                        const panSpeed = 0.0055 / zoomFactor * baseCamZ * 0.25;
-                        targetCamX -= (cx - lastX) * panSpeed;
-                        targetCamY += (cy - lastY) * panSpeed;
-                        clampPan();
-                    }
-                    lastX = cx;
-                    lastY = cy;
-                }
-            }, { passive: true });
-
-            el.addEventListener('touchend', (e) => {
-                if (!zineOpened) return;
-                if (e.touches.length === 0) {
-                    if (!wasPinching && isPointerDown && zoomFactor <= 1.12) {
-                        const dx = lastX - startX;
-                        const dy = lastY - startY;
-                        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.1) {
-                            if (dx < 0) setState(currentState + 1);
-                            else setState(currentState - 1);
-                        }
-                    }
-                    isPointerDown = false;
-                    pinchStartDist = 0;
-                    if (e.touches.length === 0) wasPinching = false;
-                }
-            }, { passive: true });
-
-            // Mouse drag (swipe when unzoomed, pan when zoomed) + gentle parallax
-            el.addEventListener('mousedown', (e) => {
-                if (!zineOpened) return;
+            // Mouse interactions
+            container.addEventListener('mousedown', (e) => {
                 isPointerDown = true;
                 startX = lastX = e.clientX;
                 startY = lastY = e.clientY;
             });
 
             window.addEventListener('mousemove', (e) => {
-                parallaxX = (e.clientX / window.innerWidth - 0.5) * 2;
-                parallaxY = (e.clientY / window.innerHeight - 0.5) * 2;
+                const nx = (e.clientX / window.innerWidth) * 2 - 1;
+                const ny = (e.clientY / window.innerHeight) * 2 - 1;
+                parallaxX = nx * 0.065;
+                parallaxY = ny * 0.045;
 
-                if (isPointerDown && zineOpened && zoomFactor > 1.12) {
-                    const panSpeed = 0.004;
-                    targetCamX -= (e.clientX - lastX) * panSpeed;
-                    targetCamY += (e.clientY - lastY) * panSpeed;
+                if (isPointerDown && zoomFactor > 1.05) {
+                    const dx = (e.clientX - lastX) / window.innerWidth;
+                    const dy = (e.clientY - lastY) / window.innerHeight;
+                    targetCamX -= dx * 3.8;
+                    targetCamY += dy * 3.8;
                     clampPan();
                     lastX = e.clientX;
                     lastY = e.clientY;
@@ -1627,16 +1588,75 @@
             });
 
             window.addEventListener('mouseup', (e) => {
-                if (!isPointerDown || !zineOpened) return;
+                if (!isPointerDown) return;
                 isPointerDown = false;
-                if (zoomFactor <= 1.12) {
+                if (zoomFactor <= 1.05) {
                     const dx = e.clientX - startX;
-                    if (Math.abs(dx) > 48) {
+                    if (Math.abs(dx) > 45) {
                         if (dx < 0) setState(currentState + 1);
                         else setState(currentState - 1);
                     }
                 }
             });
+
+            // Touch interactions (Swipe + Pinch-to-Zoom + Pan when zoomed)
+            container.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 2) {
+                    const dx = e.touches[0].clientX - e.touches[1].clientX;
+                    const dy = e.touches[0].clientY - e.touches[1].clientY;
+                    pinchStartDist = Math.hypot(dx, dy);
+                    pinchStartZoom = zoomFactor;
+                    isPointerDown = false;
+                } else if (e.touches.length === 1) {
+                    isPointerDown = true;
+                    startX = lastX = e.touches[0].clientX;
+                    startY = lastY = e.touches[0].clientY;
+                }
+            }, { passive: true });
+
+            container.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 2 && pinchStartDist > 0) {
+                    const dx = e.touches[0].clientX - e.touches[1].clientX;
+                    const dy = e.touches[0].clientY - e.touches[1].clientY;
+                    const dist = Math.hypot(dx, dy);
+                    zoomFactor = Math.max(1.0, Math.min(2.6, pinchStartZoom * (dist / pinchStartDist)));
+                    if (zoomFactor <= 1.03) {
+                        targetCamX = 0;
+                        targetCamY = 0;
+                    }
+                    clampPan();
+                    updateCameraDistance();
+                    updateHUD();
+                } else if (e.touches.length === 1 && isPointerDown) {
+                    const tx = e.touches[0].clientX;
+                    const ty = e.touches[0].clientY;
+                    if (zoomFactor > 1.05) {
+                        const dx = (tx - lastX) / window.innerWidth;
+                        const dy = (ty - lastY) / window.innerHeight;
+                        targetCamX -= dx * 4.2;
+                        targetCamY += dy * 4.2;
+                        clampPan();
+                    }
+                    lastX = tx;
+                    lastY = ty;
+                }
+            }, { passive: true });
+
+            container.addEventListener('touchend', (e) => {
+                if (e.touches.length < 2) {
+                    pinchStartDist = 0;
+                }
+                if (isPointerDown && e.changedTouches.length > 0) {
+                    isPointerDown = false;
+                    if (zoomFactor <= 1.05) {
+                        const dx = e.changedTouches[0].clientX - startX;
+                        if (Math.abs(dx) > 40) {
+                            if (dx < 0) setState(currentState + 1);
+                            else setState(currentState - 1);
+                        }
+                    }
+                }
+            }, { passive: true });
 
             // Keyboard arrow support
             window.addEventListener('keydown', (e) => {
@@ -1645,9 +1665,9 @@
                 if (e.key === 'ArrowLeft') setState(currentState - 1);
             });
 
-            // Responsive resize
+            // Resize listener
             window.addEventListener('resize', () => {
-                if (!renderer || !camera) return;
+                if (!camera || !renderer) return;
                 const w = window.innerWidth;
                 const h = window.innerHeight;
                 camera.aspect = w / h;
@@ -1658,76 +1678,80 @@
         }
 
         /* =========================================================================
-           MAIN ANIMATION LOOP (SLOW, INTENTIONAL APPLE-LIKE INTERPOLATION)
+           MAIN ANIMATION LOOP
         ========================================================================= */
-        function animate(time) {
+        function animate(now) {
             requestAnimationFrame(animate);
-            if (!renderer || !scene || !camera) return;
+            const t = now * 0.001;
 
-            const t = time * 0.001;
-            const now = performance.now();
-
-            // Smooth adaptive background + rim light glide
+            // Smooth adaptive pastel background
             stepAdaptiveBackground(now);
 
-            // Step any actively animating editorial page reveals
-            for (let i = 0; i < pageAnimState.length; i++) {
-                const st = pageAnimState[i];
-                if (st.active && st.startTime !== null) {
-                    const raw = (now - st.startTime) / PAGE_ANIM_DURATION;
-                    if (raw >= 1) {
-                        st.progress = 1;
-                        st.active = false;
-                        renderPageCanvas(i, 1);
-                    } else {
-                        st.progress = raw;
-                        renderPageCanvas(i, raw);
-                    }
+            // Step any active per-page editorial reveal animations
+            pageAnimState.forEach((anim, idx) => {
+                if (!anim.active || anim.startTime === null) return;
+                const elapsed = now - anim.startTime;
+                const progress = Math.min(1, elapsed / PAGE_ANIM_DURATION);
+                anim.progress = progress;
+                renderPageCanvas(idx, progress);
+                if (progress >= 1) {
+                    anim.active = false;
                 }
-            }
-
-            // Smooth 3D sheet page turns (slow & romantic)
-            sheets.forEach((sheet) => {
-                sheet.currentRotY += (sheet.targetRotY - sheet.currentRotY) * 0.055;
-                sheet.pivot.rotation.y = sheet.currentRotY;
-                sheet.pivot.position.z += (sheet.targetZ - sheet.pivot.position.z) * 0.07;
             });
 
-            // Smooth book centering, gentle levitation, and subtle parallax tilt
-            if (bookGroup) {
-                const floatY = zineOpened ? Math.sin(t * 0.9) * 0.032 : 0;
-                bookGroup.position.x += (targetBookX - bookGroup.position.x) * 0.045;
-                bookGroup.position.y += ((targetBookY + floatY) - bookGroup.position.y) * 0.04;
+            // Smooth slow page turns + realistic z-stacking order
+            const numSheets = sheets.length;
+            sheets.forEach((sheet, idx) => {
+                sheet.currentAngle += (sheet.targetAngle - sheet.currentAngle) * 0.055;
+                sheet.pivot.rotation.y = sheet.currentAngle;
 
-                const tiltScale = zoomFactor > 1.15 ? 0.015 : 0.065;
-                const targetRotY = parallaxX * tiltScale;
-                const targetRotX = parallaxY * tiltScale * 0.65;
-                bookGroup.rotation.y += (targetRotY - bookGroup.rotation.y) * 0.04;
-                bookGroup.rotation.x += (targetRotX - bookGroup.rotation.x) * 0.04;
+                // Subtle arc lift during mid-flip so pages never clip through each other
+                const flipProgress = Math.abs(sheet.currentAngle) / Math.PI;
+                const closedZ = (numSheets - 1 - idx) * (SHEET_THICKNESS + 0.004);
+                const openZ = idx * (SHEET_THICKNESS + 0.004);
+                const baseZ = closedZ * (1 - flipProgress) + openZ * flipProgress;
+                const arcLift = Math.sin(flipProgress * Math.PI) * 0.055;
+                sheet.pivot.position.z = baseZ + arcLift;
+            });
+
+            // Smooth book centering, gentle romantic levitation, and subtle parallax tilt
+            if (bookGroup) {
+                bookGroup.position.x += (targetBookX - bookGroup.position.x) * 0.055;
+                const floatY = zineOpened ? Math.sin(t * 0.85) * 0.032 : 0;
+                bookGroup.position.y += ((targetBookY + floatY) - bookGroup.position.y) * 0.045;
+
+                const targetRotY = zoomFactor > 1.05 ? 0 : parallaxX;
+                const targetRotX = zoomFactor > 1.05 ? 0 : parallaxY;
+                bookGroup.rotation.y += (targetRotY - bookGroup.rotation.y) * 0.05;
+                bookGroup.rotation.x += (targetRotX - bookGroup.rotation.x) * 0.05;
             }
 
-            // Smooth camera zoom & pan glide
-            camera.position.x += (targetCamX - camera.position.x) * 0.06;
-            camera.position.y += (targetCamY - camera.position.y) * 0.06;
-            camera.position.z += (targetCamZ - camera.position.z) * 0.055;
+            // Smooth camera zoom and pan glide
+            if (camera) {
+                camera.position.z += (targetCamZ - camera.position.z) * 0.065;
+                camera.position.x += (targetCamX - camera.position.x) * 0.08;
+                camera.position.y += (targetCamY - camera.position.y) * 0.08;
+            }
 
-            // Dreamy floating bubbles & bokeh orbs drifting slowly with a gentle wave sway
+            // Slow, dreamy 3D bokeh drifting gently with a soft twilight pulse
             particleGroups.forEach((group, gIdx) => {
                 const posAttr = group.points.geometry.attributes.position;
                 const arr = posAttr.array;
                 for (let i = 0; i < group.speeds.length; i++) {
                     const ix = i * 3;
-                    arr[ix + 1] += group.speeds[i] * 0.0065;
-                    arr[ix] += Math.sin(t * 0.35 + group.phases[i]) * 0.0024;
-                    if (arr[ix + 1] > 5.4) {
-                        arr[ix + 1] = -5.4;
+                    arr[ix + 1] += group.speeds[i] * 0.0032;
+                    arr[ix] += Math.sin(t * 0.18 + group.phases[i]) * 0.0014;
+                    if (arr[ix + 1] > 6.8) {
+                        arr[ix + 1] = -6.8;
                     }
                 }
                 posAttr.needsUpdate = true;
-                group.points.material.opacity = group.baseOpacity * (0.72 + 0.28 * Math.sin(t * 0.55 + gIdx * 1.3));
+                group.points.material.opacity = group.baseOpacity * (0.74 + 0.26 * Math.sin(t * 0.32 + gIdx * 1.4));
             });
 
-            renderer.render(scene, camera);
+            if (renderer && scene && camera) {
+                renderer.render(scene, camera);
+            }
         }
 
         /* =========================================================================
@@ -1739,12 +1763,13 @@
                 const hudSong = document.getElementById('hud-song-label');
                 if (hudSong) hudSong.textContent = CONFIG.songLabel;
 
-                // Ensure Cormorant Garamond and Dancing Script are loaded before drawing 3D page typography
+                // Ensure LANY-inspired Instrument Serif and Caveat fonts are loaded before drawing 3D page typography
                 if (document.fonts) {
                     try {
                         await Promise.all([
-                            document.fonts.load('500 132px "Dancing Script"'),
-                            document.fonts.load('600 132px "Dancing Script"'),
+                            document.fonts.load('400 138px "Caveat"'),
+                            document.fonts.load('500 138px "Caveat"'),
+                            document.fonts.load('italic 400 50px "Instrument Serif"'),
                             document.fonts.ready
                         ]);
                     } catch (fontErr) {
