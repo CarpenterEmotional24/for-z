@@ -1133,6 +1133,32 @@
         /* =========================================================================
            THREE.JS INTERACTIVE 3D ZINE SCENE
         ========================================================================= */
+        const SHEET_W = 2.4;
+        const SHEET_H = 3.2;
+        const SHEET_THICKNESS = 0.018;
+        const TOTAL_STATES = 4; // 0: Cover, 1: Pages 2–3, 2: Pages 4–5, 3: Back Cover
+
+        let scene = null;
+        let camera = null;
+        let renderer = null;
+        let rimLight = null;
+        let bookGroup = null;
+        let sheets = [];
+        let particleGroups = [];
+
+        let currentState = 0;
+        let zineOpened = false;
+        let hasFlippedOnce = false;
+        let zoomFactor = 1.0;
+        let baseCamZ = 7.5;
+        let targetCamZ = 7.5;
+        let targetCamX = 0;
+        let targetCamY = 0.04;
+        let targetBookX = -SHEET_W / 2;
+        let targetBookY = -0.7;
+        let parallaxX = 0;
+        let parallaxY = 0;
+
         function createBokehTexture(colorHex, softStyle = 'orb') {
             const c = document.createElement('canvas');
             c.width = 128;
@@ -1620,6 +1646,10 @@
             }
 
             // Smooth camera zoom & pan glide
+            camera.position.x += (targetCamX - camera.position.x) * 0.06;
+            camera.position.y += (targetCamY - camera.position.y) * 0.06;
+            camera.position.z += (targetCamZ - camera.position.z) * 0.055;
+
             // Dreamy floating bubbles & bokeh orbs drifting slowly with a gentle wave sway
             particleGroups.forEach((group, gIdx) => {
                 const posAttr = group.points.geometry.attributes.position;
@@ -1650,11 +1680,15 @@
 
                 // Ensure Cormorant Garamond and Dancing Script are loaded before drawing 3D page typography
                 if (document.fonts) {
-                    await Promise.all([
-                        document.fonts.load('500 132px "Dancing Script"'),
-                        document.fonts.load('600 132px "Dancing Script"'),
-                        document.fonts.ready
-                    ]);
+                    try {
+                        await Promise.all([
+                            document.fonts.load('500 132px "Dancing Script"'),
+                            document.fonts.load('600 132px "Dancing Script"'),
+                            document.fonts.ready
+                        ]);
+                    } catch (fontErr) {
+                        // Continue gracefully if web fonts take too long or are blocked
+                    }
                 }
 
                 await ensureThreeLoaded();
