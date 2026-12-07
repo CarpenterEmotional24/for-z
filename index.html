@@ -2260,11 +2260,10 @@
             return new THREE.CanvasTexture(c);
         }
 
-        function spawnFireworkBurst(originX, originY, originZ, paletteHex) {
+        function spawnFireworkBurst(originX, originY, originZ, paletteHex, count = 64, sizeScale = 1.0) {
             if (!scene) return;
             if (!sharedSparkTex) sharedSparkTex = createSparkTexture();
 
-            const count = 48;
             const geo = new THREE.BufferGeometry();
             const positions = new Float32Array(count * 3);
             const colors = new Float32Array(count * 3);
@@ -2279,10 +2278,10 @@
 
                 const theta = Math.random() * Math.PI * 2;
                 const phi = Math.acos(2 * Math.random() - 1);
-                const speed = 1.2 + Math.random() * 1.7;
+                const speed = (1.1 + Math.random() * 1.9) * sizeScale;
 
                 velocities[i * 3] = Math.sin(phi) * Math.cos(theta) * speed;
-                velocities[i * 3 + 1] = Math.sin(phi) * Math.sin(theta) * speed + 0.3;
+                velocities[i * 3 + 1] = Math.sin(phi) * Math.sin(theta) * speed + 0.35;
                 velocities[i * 3 + 2] = Math.cos(phi) * speed * 0.4;
 
                 const hex = paletteHex[i % paletteHex.length];
@@ -2296,11 +2295,12 @@
             geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
             const mat = new THREE.PointsMaterial({
-                size: 0.24,
+                size: 0.25 * sizeScale,
                 map: sharedSparkTex,
                 vertexColors: true,
                 transparent: true,
                 opacity: 1,
+                blending: THREE.AdditiveBlending,
                 depthWrite: false
             });
 
@@ -2311,7 +2311,7 @@
                 points,
                 velocities,
                 age: 0,
-                maxAge: 2.1 + Math.random() * 0.35
+                maxAge: 2.2 + Math.random() * 0.45
             });
         }
 
@@ -2319,19 +2319,26 @@
             fireworkTimers.forEach((id) => clearTimeout(id));
             fireworkTimers = [];
 
-            const paletteA = [0xD97257, 0x149689, 0xE6B87D, 0x76B8AE];
-            const paletteB = [0x0D5E57, 0xE28E76, 0xD8B478, 0x8CC7BE];
+            const paletteCoral = [0xD97257, 0xF3A683, 0xFFE5B4, 0xE77F67];
+            const paletteTeal = [0x149689, 0x76B8AE, 0xFFF3D6, 0x3DC1D3];
+            const paletteGold = [0xF5CD79, 0xF7D794, 0xFFFFFF, 0xD97257];
+            const paletteMix = [0xD97257, 0x149689, 0xF5CD79, 0x8CC7BE, 0xFFEAA7];
 
             const sequence = [
-                { delay: 340, x: -2.4, y: 1.4, z: -0.4, colors: paletteA },
-                { delay: 760, x: 2.4, y: 1.5, z: -0.4, colors: paletteB },
-                { delay: 1220, x: 0.0, y: 1.9, z: -0.6, colors: paletteA }
+                { delay: 240,  x: -2.45, y: 1.35, z: -0.35, colors: paletteCoral, count: 68, scale: 1.02 },
+                { delay: 560,  x:  2.45, y: 1.45, z: -0.35, colors: paletteTeal,  count: 68, scale: 1.02 },
+                { delay: 920,  x:  0.00, y: 1.85, z: -0.50, colors: paletteGold,  count: 78, scale: 1.12 },
+                { delay: 1320, x: -1.65, y: 1.75, z: -0.45, colors: paletteMix,   count: 58, scale: 0.92 },
+                { delay: 1680, x:  1.70, y: 1.70, z: -0.45, colors: paletteCoral, count: 58, scale: 0.92 },
+                { delay: 2080, x: -2.60, y: 0.65, z: -0.30, colors: paletteGold,  count: 52, scale: 0.85 },
+                { delay: 2460, x:  2.60, y: 0.70, z: -0.30, colors: paletteTeal,  count: 52, scale: 0.85 },
+                { delay: 2900, x:  0.00, y: 1.95, z: -0.55, colors: paletteMix,   count: 84, scale: 1.18 }
             ];
 
             sequence.forEach((b) => {
                 const tId = setTimeout(() => {
                     if (currentState === 1) {
-                        spawnFireworkBurst(b.x, b.y, b.z, b.colors);
+                        spawnFireworkBurst(b.x, b.y, b.z, b.colors, b.count, b.scale);
                     }
                 }, b.delay);
                 fireworkTimers.push(tId);
@@ -2412,23 +2419,36 @@
             return new THREE.CanvasTexture(c);
         }
 
-        function createPaperFleckTexture(colorRgb) {
+        function createBokehBubbleTexture(colorRgb) {
             const c = document.createElement('canvas');
-            c.width = 64;
-            c.height = 64;
+            c.width = 128;
+            c.height = 128;
             const bctx = c.getContext('2d');
-            bctx.save();
-            bctx.translate(32, 32);
-            bctx.rotate(0.35);
-            bctx.fillStyle = `rgba(${colorRgb}, 0.55)`;
+            const cx = 64, cy = 64, r = 56;
+
+            // Soft luminous radial out-of-focus bokeh orb with delicate rim ring
+            const grad = bctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+            grad.addColorStop(0.0, `rgba(255, 255, 255, 0.55)`);
+            grad.addColorStop(0.28, `rgba(${colorRgb}, 0.34)`);
+            grad.addColorStop(0.72, `rgba(${colorRgb}, 0.22)`);
+            grad.addColorStop(0.88, `rgba(${colorRgb}, 0.44)`);
+            grad.addColorStop(0.95, `rgba(255, 252, 244, 0.36)`);
+            grad.addColorStop(1.0, `rgba(${colorRgb}, 0.0)`);
+
+            bctx.fillStyle = grad;
             bctx.beginPath();
-            bctx.moveTo(-14, -10);
-            bctx.lineTo(15, -12);
-            bctx.lineTo(12, 13);
-            bctx.lineTo(-16, 10);
-            bctx.closePath();
+            bctx.arc(cx, cy, r, 0, Math.PI * 2);
             bctx.fill();
-            bctx.restore();
+
+            // Subtle specular highlight crescent for dreamy optical bokeh feel
+            const highlightGrad = bctx.createRadialGradient(cx - 16, cy - 16, 1, cx - 16, cy - 16, 18);
+            highlightGrad.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
+            highlightGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            bctx.fillStyle = highlightGrad;
+            bctx.beginPath();
+            bctx.arc(cx - 16, cy - 16, 18, 0, Math.PI * 2);
+            bctx.fill();
+
             return new THREE.CanvasTexture(c);
         }
 
@@ -2535,15 +2555,15 @@
                     targetAngle: 0
                 });
             }
-
-            const fleckLayers = [
-                { count: 14, rgb: '126, 184, 176', size: 0.24, opacity: 0.42, speed: 0.028, zMin: -2.5, zMax: -5.5 },
-                { count: 12, rgb: '217, 134, 112', size: 0.22, opacity: 0.38, speed: 0.024, zMin: -2.2, zMax: -5.0 },
-                { count: 12, rgb: '226, 214, 184', size: 0.26, opacity: 0.45, speed: 0.020, zMin: -2.0, zMax: -4.5 }
+            const bokehLayers = [
+                { count: 16, rgb: '126, 198, 188', size: 0.58, opacity: 0.52, speed: 0.026, zMin: -2.4, zMax: -5.4 },
+                { count: 14, rgb: '228, 146, 122', size: 0.52, opacity: 0.46, speed: 0.022, zMin: -2.0, zMax: -4.8 },
+                { count: 16, rgb: '250, 236, 200', size: 0.68, opacity: 0.58, speed: 0.018, zMin: -2.8, zMax: -6.0 },
+                { count: 12, rgb: '242, 206, 138', size: 0.44, opacity: 0.48, speed: 0.030, zMin: -1.8, zMax: -4.2 }
             ];
 
             particleGroups = [];
-            fleckLayers.forEach((layer) => {
+            bokehLayers.forEach((layer) => {
                 const pGeo = new THREE.BufferGeometry();
                 const pPos = new Float32Array(layer.count * 3);
                 const pSpeeds = new Float32Array(layer.count);
@@ -2551,7 +2571,7 @@
 
                 for (let i = 0; i < layer.count; i++) {
                     const zDepth = layer.zMin + Math.random() * (layer.zMax - layer.zMin);
-                    const spread = 10 + Math.abs(zDepth) * 1.1;
+                    const spread = 10 + Math.abs(zDepth) * 1.15;
                     pPos[i * 3] = (Math.random() - 0.5) * spread;
                     pPos[i * 3 + 1] = (Math.random() - 0.5) * (spread * 0.72);
                     pPos[i * 3 + 2] = zDepth;
@@ -2561,7 +2581,7 @@
 
                 pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
                 const pMat = new THREE.PointsMaterial({
-                    map: createPaperFleckTexture(layer.rgb),
+                    map: createBokehBubbleTexture(layer.rgb),
                     size: layer.size,
                     sizeAttenuation: true,
                     transparent: true,
