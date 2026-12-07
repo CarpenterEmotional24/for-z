@@ -8,10 +8,10 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- LANY-Inspired Indie Editorial Fonts: Instrument Serif + Plus Jakarta Sans -->
+    <!-- Editorial Serif + Clean Sans + Hand-drawn Marker Accent Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
     <!-- Three.js r128 (with automatic fallback in script if needed) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -21,11 +21,12 @@
             --teal-deep: #0D5E57;
             --teal-mid: #149689;
             --coral-accent: #D97257;
-            --bg-c1: #DCE8E5;
-            --bg-c2: #C7DBD6;
-            --bg-c3: #B1CBC5;
-            --bg-glow: rgba(218, 154, 138, 0.20);
-            --bg-teal-glow: rgba(120, 178, 170, 0.26);
+            --paper-grid-bg: #F4F1EA;
+            --bg-c1: #F5F2EB;
+            --bg-c2: #EBE6DC;
+            --bg-c3: #E0DAD0;
+            --bg-glow: rgba(217, 114, 87, 0.14);
+            --bg-teal-glow: rgba(20, 150, 137, 0.16);
         }
 
         * {
@@ -41,10 +42,24 @@
             height: 100dvh;
             overflow: hidden;
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            background:
-                radial-gradient(circle at 16% 18%, var(--bg-teal-glow) 0%, transparent 48%),
-                radial-gradient(circle at 86% 82%, var(--bg-glow) 0%, transparent 50%),
-                radial-gradient(circle at 28% 24%, var(--bg-c1) 0%, var(--bg-c2) 52%, var(--bg-c3) 100%);
+            /* Textured Off-White Architectural Grid Paper Backdrop */
+            background-color: var(--paper-grid-bg);
+            background-image:
+                radial-gradient(circle at 18% 20%, var(--bg-teal-glow) 0%, transparent 52%),
+                radial-gradient(circle at 84% 80%, var(--bg-glow) 0%, transparent 52%),
+                linear-gradient(to right, rgba(13, 94, 87, 0.085) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(13, 94, 87, 0.085) 1px, transparent 1px),
+                linear-gradient(to right, rgba(13, 94, 87, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(13, 94, 87, 0.035) 1px, transparent 1px),
+                radial-gradient(circle at 30% 24%, var(--bg-c1) 0%, var(--bg-c2) 58%, var(--bg-c3) 100%);
+            background-size:
+                100% 100%,
+                100% 100%,
+                80px 80px,
+                80px 80px,
+                16px 16px,
+                16px 16px,
+                100% 100%;
             color: var(--teal-deep);
             user-select: none;
             -webkit-user-select: none;
@@ -56,15 +71,22 @@
             letter-spacing: 0.015em;
         }
 
-        /* Subtle analog film grain overlay (behind 3D canvas so photos stay crisp & clean) */
-        .film-grain {
+        .font-marker {
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Tactile paper fiber grain overlay */
+        .paper-texture-overlay {
             pointer-events: none;
             position: fixed;
             inset: 0;
             z-index: 0;
-            opacity: 0.032;
-            background-image: radial-gradient(rgba(13, 94, 87, 0.55) 0.5px, transparent 0.5px);
-            background-size: 3px 3px;
+            opacity: 0.055;
+            background-image:
+                radial-gradient(rgba(68, 58, 44, 0.65) 0.55px, transparent 0.55px),
+                radial-gradient(rgba(13, 94, 87, 0.45) 0.45px, transparent 0.45px);
+            background-size: 5px 5px, 9px 9px;
+            background-position: 0 0, 2px 3px;
         }
 
         /* 3D Canvas Container */
@@ -89,7 +111,7 @@
         }
 
         /* =========================================================
-           APPLE-STYLE SLOW, ROMANTIC SPLASH TYPOGRAPHY
+           MIXED-MEDIA COLLAGE SPLASH SCREEN (ON GRID PAPER)
         ========================================================== */
         #splash-screen {
             position: fixed;
@@ -100,26 +122,70 @@
             align-items: center;
             justify-content: center;
             padding: 2rem 1.5rem;
-            background:
-                radial-gradient(circle at 18% 20%, rgba(15, 118, 110, 0.16) 0%, transparent 48%),
-                radial-gradient(circle at 84% 80%, rgba(217, 114, 87, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 30% 24%, #DFECE9 0%, #C6DCD7 54%, #ACCBC4 100%);
-            transition: opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1), transform 1.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.6s;
+            background-color: #F4F1EA;
+            background-image:
+                radial-gradient(circle at 18% 20%, rgba(15, 118, 110, 0.14) 0%, transparent 50%),
+                radial-gradient(circle at 84% 80%, rgba(217, 114, 87, 0.14) 0%, transparent 50%),
+                linear-gradient(to right, rgba(13, 94, 87, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(13, 94, 87, 0.08) 1px, transparent 1px),
+                linear-gradient(to right, rgba(13, 94, 87, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(13, 94, 87, 0.035) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+            transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1), transform 1.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.5s;
         }
 
         #splash-screen.fade-out {
             opacity: 0;
-            transform: scale(1.035);
+            transform: scale(1.03);
             visibility: hidden;
             pointer-events: none;
+        }
+
+        /* Torn Paper Card on Splash */
+        .collage-splash-card {
+            position: relative;
+            background: #FAF8F3;
+            padding: 2.75rem 2.25rem 2.4rem;
+            border-radius: 3px;
+            box-shadow:
+                0 18px 38px -12px rgba(38, 34, 28, 0.22),
+                0 4px 10px -2px rgba(38, 34, 28, 0.10),
+                inset 0 0 0 1px rgba(120, 108, 88, 0.16);
+            transform: rotate(-0.8deg);
+        }
+
+        /* Masking tape strip on Splash Card */
+        .splash-tape-top {
+            position: absolute;
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2.5deg);
+            width: 112px;
+            height: 26px;
+            background: rgba(235, 224, 198, 0.78);
+            border-left: 1px dashed rgba(130, 115, 90, 0.28);
+            border-right: 1px dashed rgba(130, 115, 90, 0.28);
+            box-shadow: 0 2px 5px rgba(40, 35, 25, 0.12);
+            backdrop-filter: blur(1px);
+        }
+
+        .splash-tape-corner {
+            position: absolute;
+            bottom: -10px;
+            right: -18px;
+            transform: rotate(-28deg);
+            width: 78px;
+            height: 22px;
+            background: rgba(164, 206, 199, 0.62);
+            box-shadow: 0 2px 4px rgba(40, 35, 25, 0.10);
         }
 
         .kinetic-word {
             display: inline-block;
             opacity: 0;
             transform: translateY(22px) scale(0.985);
-            filter: blur(10px);
-            animation: wordReveal 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            filter: blur(8px);
+            animation: wordReveal 2.0s cubic-bezier(0.16, 1, 0.3, 1) forwards;
             animation-delay: var(--d, 0ms);
         }
 
@@ -127,7 +193,7 @@
             0% {
                 opacity: 0;
                 transform: translateY(22px) scale(0.985);
-                filter: blur(10px);
+                filter: blur(8px);
             }
             100% {
                 opacity: 1;
@@ -144,14 +210,8 @@
         }
 
         @keyframes lineExpand {
-            0% {
-                width: 0;
-                opacity: 0;
-            }
-            100% {
-                width: 56px;
-                opacity: 1;
-            }
+            0% { width: 0; opacity: 0; }
+            100% { width: 64px; opacity: 1; }
         }
 
         .fade-up-soft {
@@ -162,44 +222,16 @@
         }
 
         @keyframes softFadeUp {
-            0% {
-                opacity: 0;
-                transform: translateY(14px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* =========================================================
-           LIGHT MOTION GRAPHICS (SUBTLE DRIFT & CALLOUT ACCENTS)
-        ========================================================== */
-        @keyframes gentleDrift {
-            0%, 100% {
-                transform: translateX(-6px);
-            }
-            50% {
-                transform: translateX(6px);
-            }
-        }
-
-        .motion-rule {
-            animation: gentleDrift 4.8s ease-in-out infinite;
+            0% { opacity: 0; transform: translateY(14px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
         /* =========================================================
            ANIMATED TEAL SWIPE HINT ARROW
         ========================================================== */
         @keyframes arrowGlide {
-            0%, 100% {
-                transform: translateX(0);
-                opacity: 0.65;
-            }
-            50% {
-                transform: translateX(8px);
-                opacity: 1;
-            }
+            0%, 100% { transform: translateX(0); opacity: 0.7; }
+            50% { transform: translateX(8px); opacity: 1; }
         }
 
         .animate-arrow-glide {
@@ -231,7 +263,6 @@
             opacity: 0.45;
         }
 
-        /* Safe area padding for iPhone notch / home bar */
         .safe-top {
             padding-top: max(1rem, env(safe-area-inset-top));
         }
@@ -243,65 +274,76 @@
 </head>
 <body>
 
-    <!-- Subtle analog grain -->
-    <div class="film-grain" aria-hidden="true"></div>
+    <!-- Tactile Paper Grain Overlay -->
+    <div class="paper-texture-overlay" aria-hidden="true"></div>
 
     <!-- 3D Three.js Canvas Container -->
     <div id="canvas-container"></div>
 
     <!-- =========================================================
-         ROMANTIC KINETIC TYPOGRAPHY SPLASH SCREEN
+         COLLAGE CUTOUT SPLASH SCREEN
     ========================================================== -->
     <div id="splash-screen" role="dialog" aria-label="Birthday Zine Opening">
         <div class="max-w-md w-full text-center flex flex-col items-center">
-            <!-- Staggered Apple-style editorial title -->
-            <h1 class="font-editorial text-5xl sm:text-6xl font-medium tracking-tight text-[#0D5E57] leading-[1.08]">
-                <span class="kinetic-word" style="--d: 400ms;">For</span>
-                <span class="kinetic-word italic ml-2" style="--d: 1050ms;">Z</span>
-            </h1>
+            <div class="collage-splash-card w-full max-w-sm flex flex-col items-center">
+                <div class="splash-tape-top" aria-hidden="true"></div>
+                <div class="splash-tape-corner" aria-hidden="true"></div>
 
-            <!-- Expanding warm coral hairline -->
-            <div class="h-[1.5px] bg-[#D97257]/80 rounded-full my-6 line-grow motion-rule" style="--d: 1750ms;"></div>
+                <!-- Hand-drawn registration tag -->
+                <span class="font-marker text-lg text-[#D97257] tracking-wide mb-1 fade-up-soft" style="--d: 250ms;">
+                    cut-out keepsake &middot; no. 01
+                </span>
 
-            <!-- Quiet personal note with headphone icon -->
-            <p class="text-sm sm:text-[15px] font-light text-[#0D5E57]/80 max-w-xs leading-relaxed fade-up-soft" style="--d: 2200ms;">
-                A simple digital keepsake made for you. Best experienced with sound on
-                <svg class="inline-block w-4 h-4 ml-1 -mt-0.5 text-[#0D5E57]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Headphones">
-                    <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-                    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
-                </svg>
-            </p>
+                <!-- Staggered Editorial Title with Pastel Highlighter Stroke -->
+                <div class="relative inline-block">
+                    <span class="absolute -inset-x-3 bottom-2 h-4 bg-[#8CC7BE]/35 -rotate-1 rounded-sm fade-up-soft" style="--d: 850ms;" aria-hidden="true"></span>
+                    <h1 class="relative font-editorial text-5xl sm:text-6xl font-medium tracking-tight text-[#0D5E57] leading-[1.08]">
+                        <span class="kinetic-word" style="--d: 400ms;">For</span>
+                        <span class="kinetic-word italic ml-2" style="--d: 1050ms;">Z</span>
+                    </h1>
+                </div>
 
-            <!-- Tap to Open button (unlocks mobile audio) -->
-            <button id="open-zine-btn"
-                    class="mt-9 px-8 py-3.5 rounded-full bg-[#0D5E57] text-[#F2EFE9] text-xs sm:text-sm font-medium tracking-[0.2em] uppercase shadow-lg shadow-[#0D5E57]/20 hover:bg-[#0A4D47] active:scale-95 transition-all duration-300 fade-up-soft"
-                    style="--d: 2750ms;">
-                Tap to Open
-            </button>
+                <!-- Hand-drawn coral rule -->
+                <div class="h-[2px] bg-[#D97257]/85 rounded-full my-5 line-grow" style="--d: 1650ms;"></div>
+
+                <!-- Quiet personal note with headphone icon -->
+                <p class="text-sm sm:text-[15px] font-light text-[#0D5E57]/85 max-w-xs leading-relaxed fade-up-soft" style="--d: 2100ms;">
+                    A handmade digital collage made for you. Best experienced with sound on
+                    <svg class="inline-block w-4 h-4 ml-1 -mt-0.5 text-[#0D5E57]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Headphones">
+                        <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                        <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+                    </svg>
+                </p>
+
+                <!-- Tap to Open button -->
+                <button id="open-zine-btn"
+                        class="mt-8 px-8 py-3.5 rounded-full bg-[#0D5E57] text-[#F7F4EC] text-xs sm:text-sm font-medium tracking-[0.2em] uppercase shadow-lg shadow-[#0D5E57]/20 hover:bg-[#0A4D47] active:scale-95 transition-all duration-300 fade-up-soft"
+                        style="--d: 2600ms;">
+                    Tap to Open
+                </button>
+            </div>
 
             <!-- Now Playing Label -->
-            <p id="splash-song-label" class="mt-7 text-[10px] tracking-[0.18em] uppercase text-[#0D5E57]/60 fade-up-soft" style="--d: 3150ms;">
+            <p id="splash-song-label" class="mt-7 text-[10px] tracking-[0.18em] uppercase text-[#0D5E57]/65 fade-up-soft" style="--d: 3000ms;">
                 Now Playing &middot; Prettiest Thing I&apos;ve Ever Seen &mdash; LANY
             </p>
         </div>
     </div>
 
     <!-- =========================================================
-         TOP MINIMALIST HUD (Clean Title Callout + Song Pill)
+         TOP MINIMALIST HUD (Paper Tag Aesthetic)
     ========================================================== -->
     <header id="top-hud" class="fixed top-0 left-0 right-0 z-20 flex flex-col sm:flex-row items-center justify-between gap-2 px-4 sm:px-7 safe-top opacity-0 transition-opacity duration-1000 pointer-events-none">
-        <!-- Minimalist Editorial Title Callout -->
-        <div class="hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[#EEF3F1]/65 backdrop-blur-md border border-[#0D5E57]/12 shadow-sm">
+        <div class="hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[#FAF8F2]/85 backdrop-blur-md border border-[#0D5E57]/15 shadow-sm">
             <span class="w-1.5 h-1.5 rounded-full bg-[#D97257]"></span>
             <span class="text-[10px] font-medium tracking-[0.2em] uppercase text-[#0D5E57]/85">
-                Keepsake &middot; For Z
+                Editorial Collage &middot; For Z
             </span>
         </div>
 
-        <!-- Audio Toggle & Song Label -->
         <button id="music-toggle-btn"
                 aria-label="Toggle Background Music"
-                class="pointer-events-auto flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[#EEF3F1]/70 backdrop-blur-md border border-[#0D5E57]/15 shadow-sm hover:bg-[#EEF3F1]/90 active:scale-95 transition-all max-w-[90vw]">
+                class="pointer-events-auto flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[#FAF8F2]/85 backdrop-blur-md border border-[#0D5E57]/18 shadow-sm hover:bg-[#FAF8F2] active:scale-95 transition-all max-w-[90vw]">
             <div id="eq-indicator" class="flex items-end gap-[2.5px] h-3.5 shrink-0">
                 <span class="eq-bar h-2"></span>
                 <span class="eq-bar h-3"></span>
@@ -314,10 +356,10 @@
     </header>
 
     <!-- =========================================================
-         ANIMATED TEAL SWIPE HINT (Fades once she flips a page)
+         ANIMATED TEAL SWIPE HINT
     ========================================================== -->
     <div id="swipe-hint" class="fixed bottom-24 left-0 right-0 z-20 flex justify-center pointer-events-none opacity-0 transition-opacity duration-1000">
-        <div class="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#EEF3F1]/65 backdrop-blur-md border border-[#0D5E57]/20 shadow-sm">
+        <div class="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#FAF8F2]/85 backdrop-blur-md border border-[#0D5E57]/20 shadow-sm">
             <span class="text-[11px] font-medium tracking-[0.16em] uppercase text-[#0D5E57]">
                 Swipe to flip
             </span>
@@ -332,8 +374,7 @@
          BOTTOM NAVIGATION & ZOOM CONTROLS
     ========================================================== -->
     <nav id="bottom-hud" class="fixed bottom-0 left-0 right-0 z-20 flex flex-col items-center px-4 safe-bottom opacity-0 transition-opacity duration-1000 pointer-events-none">
-        <div class="pointer-events-auto flex items-center gap-2 sm:gap-3 px-3 py-2 rounded-full bg-[#EEF3F1]/70 backdrop-blur-md border border-[#0D5E57]/15 shadow-md shadow-[#0D5E57]/10">
-            <!-- Previous Page -->
+        <div class="pointer-events-auto flex items-center gap-2 sm:gap-3 px-3 py-2 rounded-full bg-[#FAF8F2]/85 backdrop-blur-md border border-[#0D5E57]/18 shadow-md shadow-[#0D5E57]/10">
             <button id="prev-btn"
                     aria-label="Previous Page"
                     class="w-10 h-10 rounded-full flex items-center justify-center text-[#0D5E57] hover:bg-[#0D5E57]/10 active:scale-90 transition-all disabled:opacity-30 disabled:pointer-events-none">
@@ -342,14 +383,12 @@
                 </svg>
             </button>
 
-            <!-- Page Counter Pill -->
             <div class="px-2.5 text-center min-w-[82px]">
                 <span id="page-indicator" class="text-[11px] font-medium tracking-[0.14em] uppercase text-[#0D5E57]">
                     Cover
                 </span>
             </div>
 
-            <!-- Next Page -->
             <button id="next-btn"
                     aria-label="Next Page"
                     class="w-10 h-10 rounded-full flex items-center justify-center text-[#0D5E57] hover:bg-[#0D5E57]/10 active:scale-90 transition-all disabled:opacity-30 disabled:pointer-events-none">
@@ -358,10 +397,8 @@
                 </svg>
             </button>
 
-            <!-- Divider -->
             <div class="w-[1px] h-5 bg-[#0D5E57]/15 mx-0.5"></div>
 
-            <!-- Zoom Toggle (Pinch-to-zoom also supported) -->
             <button id="zoom-btn"
                     aria-label="Toggle Zoom"
                     class="px-3.5 h-10 rounded-full flex items-center gap-1.5 text-[11px] font-medium tracking-[0.12em] uppercase text-[#0D5E57] hover:bg-[#0D5E57]/10 active:scale-95 transition-all">
@@ -376,10 +413,8 @@
         </div>
     </nav>
 
-    <!-- Non-blocking toast message for errors or status -->
     <div id="toast-msg" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#0D5E57] text-[#F2EFE9] text-xs tracking-wide shadow-lg opacity-0 pointer-events-none transition-opacity duration-500"></div>
 
-    <!-- Background Audio Element -->
     <audio id="bg-audio" loop preload="auto" playsinline></audio>
 
     <script>
@@ -392,64 +427,64 @@
             musicUrl: "music.mp3",
             pages: [
                 {
-                    // Page 0 (Front Cover): Big Letter "Z" with Edition 01 & subline
                     type: "typo-cover",
                     images: [],
                     kicker: "EDITION · 01",
                     monogram: "Z",
-                    subline: "A little collection of moments"
+                    subline: "A little collection of moments",
+                    markerNote: "open me →"
                 },
                 {
-                    // Page 1 (Left side of Opening Spread): Happy Birthday, Z!
                     type: "birthday-left",
                     images: [],
                     pageNum: "01",
                     titleLine1: "Happy",
                     titleLine2: "Birthday, Z!",
-                    subline: "Celebrating you today & always"
+                    subline: "Celebrating you today & always",
+                    markerNote: "make a wish!"
                 },
                 {
-                    // Page 2 (Right side of Opening Spread): Animated opening_page.svg
                     type: "animated-svg-page",
                     images: ["opening_page.svg"],
                     fallbackImage: "opening_page.jpg",
-                    pageNum: "02"
+                    pageNum: "02",
+                    markerNote: "our favorite court"
                 },
                 {
-                    // Page 3 (Left side of Spread 2): Single portrait photo
                     type: "single-photo",
                     images: ["page2.jpg"],
                     pageNum: "03",
-                    caption: "My favorite frame of you"
+                    caption: "My favorite frame of you",
+                    markerNote: "keep this forever"
                 },
                 {
-                    // Page 4 (Right side of Spread 2): Two stacked photos (up & down)
                     type: "double-photo",
                     images: ["page3.1.jpg", "page3.2.jpg"],
                     pageNum: "04",
-                    caption: "In between those moments"
+                    caption: "In between those moments",
+                    markerNote: "candid!"
                 },
                 {
-                    // Page 5 (Left side of Spread 3): Single photo
                     type: "single-photo",
                     images: ["page4.jpg"],
                     pageNum: "05",
-                    caption: "Game face"
+                    caption: "Game face",
+                    markerNote: "focused 100%"
                 },
                 {
-                    // Page 6 (Right side of Spread 3): Two stacked photos (up & down)
                     type: "double-photo",
                     images: ["page5.1.jpg", "page5.jpg"],
                     pageNum: "06",
-                    caption: "...and the smile after"
+                    caption: "...and the smile after",
+                    markerNote: "best part"
                 },
                 {
-                    // Page 7 (Back Cover): Muted sage-teal cover + photo + wish + subtle 2027 stamp
                     type: "back-cover",
                     images: ["page6.jpg"],
                     wishLine1: "Wishing you all the good things.",
                     wishLine2: "Here’s to your best year yet.",
-                    stamp: "2027"
+                    stamp: "2027",
+                    markerNote: "to many more ✦"
                 }
             ]
         };
@@ -506,7 +541,7 @@
         }
 
         /* =========================================================================
-           AUDIO CONTROLLER (MP3 + DREAMY LANY-INSPIRED SYNTH FALLBACK)
+           AUDIO CONTROLLER (MP3 + DREAMY SYNTH FALLBACK)
         ========================================================================= */
         const audioState = {
             playing: false,
@@ -540,7 +575,7 @@
                     [174.61, 220.00, 261.63, 329.63],
                     [220.00, 261.63, 329.63, 392.00],
                     [196.00, 246.94, 293.66, 329.63],
-                    [130.81, 196.00, 246.94, 293.66]
+                    [130.81, 196.00, 246.94, 329.66]
                 ];
 
                 function playChord() {
@@ -576,9 +611,7 @@
                 clearInterval(audioState.chordTimer);
                 playChord();
                 audioState.chordTimer = setInterval(playChord, 4600);
-            } catch (e) {
-                // Silent fail if audio context blocked
-            }
+            } catch (e) {}
         }
 
         function stopAmbientSynth() {
@@ -651,18 +684,18 @@
         }
 
         /* =========================================================================
-           ADAPTIVE MUTED PASTEL AMBIENT BACKGROUND (SOFT & EYE-PLEASING)
+           ADAPTIVE PASTEL AMBIENT TINT ON GRID PAPER BACKDROP
         ========================================================================= */
-        const loadedImages = {};     // filename.toLowerCase() -> HTMLImageElement | HTMLCanvasElement
-        const imageColorCache = {};  // filename.toLowerCase() -> { r, g, b }
-        const pageRenderers = [];    // { pageIndex, canvas, ctx, texture }
+        const loadedImages = {};
+        const imageColorCache = {};
+        const pageRenderers = [];
 
         const FALLBACK_SPREAD_COLORS = [
-            { r: 146, g: 186, b: 180 },  // State 0 (Cover): Muted eucalyptus mist
-            { r: 158, g: 192, b: 188 },  // State 1 (Pages 01–02): Birthday teal-rose glow
-            { r: 204, g: 174, b: 168 },  // State 2 (Pages 03–04): Dusty warm blush
-            { r: 152, g: 182, b: 196 },  // State 3 (Pages 05–06): Soft coastal slate blue
-            { r: 194, g: 168, b: 180 }   // State 4 (Back cover): Muted twilight rose
+            { r: 146, g: 186, b: 180 },
+            { r: 158, g: 192, b: 188 },
+            { r: 204, g: 174, b: 168 },
+            { r: 152, g: 182, b: 196 },
+            { r: 194, g: 168, b: 180 }
         ];
 
         const ambientBg = {
@@ -709,15 +742,11 @@
 
         function toDreamyPastel(r, g, b) {
             let { h, s } = rgbToHsl(r, g, b);
-            if (h >= 22 && h < 58) {
-                h = 14;
-            } else if (h >= 58 && h < 110) {
-                h = 158;
-            } else if (s < 0.08) {
-                h = 172;
-            }
+            if (h >= 22 && h < 58) h = 14;
+            else if (h >= 58 && h < 110) h = 158;
+            else if (s < 0.08) h = 172;
             const pastelS = Math.max(0.24, Math.min(0.38, s * 0.65 + 0.16));
-            const pastelL = 0.70;
+            const pastelL = 0.72;
             return hslToRgb(h, pastelS, pastelL);
         }
 
@@ -791,21 +820,21 @@
         }
 
         function stepAdaptiveBackground(now) {
-            ambientBg.current.r += (ambientBg.target.r - ambientBg.current.r) * 0.02;
-            ambientBg.current.g += (ambientBg.target.g - ambientBg.current.g) * 0.02;
-            ambientBg.current.b += (ambientBg.target.b - ambientBg.current.b) * 0.02;
+            ambientBg.current.r += (ambientBg.target.r - ambientBg.current.r) * 0.025;
+            ambientBg.current.g += (ambientBg.target.g - ambientBg.current.g) * 0.025;
+            ambientBg.current.b += (ambientBg.target.b - ambientBg.current.b) * 0.025;
 
-            if (now - ambientBg.lastCssUpdate > 32) {
+            if (now - ambientBg.lastCssUpdate > 36) {
                 ambientBg.lastCssUpdate = now;
                 const root = document.documentElement;
                 const r = Math.round(ambientBg.current.r);
                 const g = Math.round(ambientBg.current.g);
                 const b = Math.round(ambientBg.current.b);
 
-                root.style.setProperty('--bg-c1', mixRgb([224, 232, 230], ambientBg.current, 0.35));
-                root.style.setProperty('--bg-c2', mixRgb([206, 218, 215], ambientBg.current, 0.58));
-                root.style.setProperty('--bg-c3', mixRgb([184, 200, 196], ambientBg.current, 0.78));
-                root.style.setProperty('--bg-teal-glow', `rgba(${r}, ${g}, ${b}, 0.28)`);
+                root.style.setProperty('--bg-c1', mixRgb([246, 243, 236], ambientBg.current, 0.14));
+                root.style.setProperty('--bg-c2', mixRgb([238, 233, 224], ambientBg.current, 0.22));
+                root.style.setProperty('--bg-c3', mixRgb([228, 222, 212], ambientBg.current, 0.30));
+                root.style.setProperty('--bg-teal-glow', `rgba(${r}, ${g}, ${b}, 0.22)`);
 
                 if (rimLight) {
                     rimLight.color.setRGB(r / 255, g / 255, b / 255);
@@ -814,10 +843,11 @@
         }
 
         /* =========================================================================
-           REALISTIC WARM COTTON PAPER + NOTEBOOK CREASE RENDERING
+           MIXED-MEDIA COLLAGE PRIMITIVES:
+           TORN PAPER EDGES, MASKING TAPE, PAPERCLIPS, MARKER ARROWS & HIGHLIGHTERS
         ========================================================================= */
         const PAGE_W = 1024;
-        const PAGE_H = 1365; // 3:4 editorial portrait proportion
+        const PAGE_H = 1365;
 
         let paperGrainPatternCanvas = null;
         function getPaperGrainCanvas() {
@@ -829,17 +859,289 @@
             const imgData = gctx.createImageData(160, 160);
             const d = imgData.data;
             for (let i = 0; i < d.length; i += 4) {
-                const n = (Math.random() - 0.5) * 18;
-                d[i] = 155 + n;
-                d[i + 1] = 148 + n;
-                d[i + 2] = 135 + n;
-                d[i + 3] = 15;
+                const n = (Math.random() - 0.5) * 24;
+                d[i] = 152 + n;
+                d[i + 1] = 144 + n;
+                d[i + 2] = 130 + n;
+                d[i + 3] = 20;
             }
             gctx.putImageData(imgData, 0, 0);
             paperGrainPatternCanvas = c;
             return c;
         }
 
+        function seededRand(seed) {
+            const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453123;
+            return x - Math.floor(x);
+        }
+
+        function traceTornPaperPath(ctx, x, y, w, h, seed = 1, roughness = 5.5) {
+            const step = 13;
+            ctx.beginPath();
+
+            let stepsX = Math.max(4, Math.floor(w / step));
+            for (let i = 0; i <= stepsX; i++) {
+                const t = i / stepsX;
+                const px = x + t * w;
+                const jitter = (i === 0 || i === stepsX) ? 0 : (seededRand(seed + i * 1.3) - 0.5) * roughness;
+                const py = y + jitter;
+                if (i === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            }
+
+            let stepsY = Math.max(4, Math.floor(h / step));
+            for (let i = 1; i <= stepsY; i++) {
+                const t = i / stepsY;
+                const py = y + t * h;
+                const jitter = (i === stepsY) ? 0 : (seededRand(seed + 100 + i * 1.7) - 0.5) * roughness;
+                const px = x + w + jitter;
+                ctx.lineTo(px, py);
+            }
+
+            for (let i = stepsX - 1; i >= 0; i--) {
+                const t = i / stepsX;
+                const px = x + t * w;
+                const jitter = (i === 0) ? 0 : (seededRand(seed + 200 + i * 2.1) - 0.5) * roughness;
+                const py = y + h + jitter;
+                ctx.lineTo(px, py);
+            }
+
+            for (let i = stepsY - 1; i >= 1; i--) {
+                const t = i / stepsY;
+                const py = y + t * h;
+                const jitter = (seededRand(seed + 300 + i * 2.9) - 0.5) * roughness;
+                const px = x + jitter;
+                ctx.lineTo(px, py);
+            }
+
+            ctx.closePath();
+        }
+
+        function drawTornPaperCutout(ctx, x, y, w, h, options = {}) {
+            const {
+                angle = 0,
+                seed = 1,
+                fill = '#FAF8F3',
+                roughness = 6.0,
+                shadowBlur = 22,
+                shadowOffsetY = 10,
+                borderTint = 'rgba(130, 118, 98, 0.22)'
+            } = options;
+
+            ctx.save();
+            const cx = x + w / 2;
+            const cy = y + h / 2;
+            ctx.translate(cx, cy);
+            ctx.rotate(angle);
+            ctx.translate(-cx, -cy);
+
+            ctx.save();
+            ctx.shadowColor = 'rgba(34, 30, 24, 0.24)';
+            ctx.shadowBlur = shadowBlur;
+            ctx.shadowOffsetX = 4;
+            ctx.shadowOffsetY = shadowOffsetY;
+            traceTornPaperPath(ctx, x, y, w, h, seed, roughness);
+            ctx.fillStyle = fill;
+            ctx.fill();
+            ctx.restore();
+
+            ctx.save();
+            traceTornPaperPath(ctx, x, y, w, h, seed, roughness);
+            ctx.clip();
+            const pat = ctx.createPattern(getPaperGrainCanvas(), 'repeat');
+            if (pat) {
+                ctx.globalAlpha = 0.7;
+                ctx.fillStyle = pat;
+                ctx.fillRect(x - 10, y - 10, w + 20, h + 20);
+            }
+            ctx.restore();
+
+            traceTornPaperPath(ctx, x, y, w, h, seed, roughness);
+            ctx.strokeStyle = borderTint;
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function drawMaskingTape(ctx, cx, cy, w, h, angleRad, color = 'rgba(236, 224, 194, 0.78)', seed = 10) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(angleRad);
+
+            ctx.shadowColor = 'rgba(36, 30, 22, 0.16)';
+            ctx.shadowBlur = 7;
+            ctx.shadowOffsetX = 1;
+            ctx.shadowOffsetY = 3;
+
+            const hw = w / 2;
+            const hh = h / 2;
+            const teeth = Math.max(4, Math.floor(h / 5));
+
+            ctx.beginPath();
+            ctx.moveTo(-hw, -hh);
+            ctx.lineTo(hw, -hh);
+
+            for (let i = 1; i <= teeth; i++) {
+                const ty = -hh + (i / teeth) * h;
+                const tx = hw + (i % 2 === 0 ? -2.5 : 2.5) + (seededRand(seed + i) - 0.5) * 2.5;
+                ctx.lineTo(tx, ty);
+            }
+
+            ctx.lineTo(-hw, hh);
+
+            for (let i = teeth - 1; i >= 0; i--) {
+                const ty = -hh + (i / teeth) * h;
+                const tx = -hw + (i % 2 === 0 ? 2.5 : -2.5) + (seededRand(seed + 50 + i) - 0.5) * 2.5;
+                ctx.lineTo(tx, ty);
+            }
+            ctx.closePath();
+
+            ctx.fillStyle = color;
+            ctx.fill();
+
+            ctx.shadowColor = 'transparent';
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function drawPaperclip(ctx, x, y, angleRad = 0.25, scale = 1.0) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angleRad);
+            ctx.scale(scale, scale);
+
+            function strokeLoop(offsetX, offsetY, strokeStyle, lineWidth) {
+                ctx.save();
+                ctx.translate(offsetX, offsetY);
+                ctx.strokeStyle = strokeStyle;
+                ctx.lineWidth = lineWidth;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                ctx.beginPath();
+                ctx.moveTo(-12, -10);
+                ctx.lineTo(-12, 34);
+                ctx.arc(0, 34, 12, Math.PI, 0, true);
+                ctx.lineTo(12, -26);
+                ctx.arc(2, -26, 10, 0, Math.PI, true);
+                ctx.lineTo(-8, 24);
+                ctx.arc(-1, 24, 7, Math.PI, 0, true);
+                ctx.lineTo(6, -12);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            strokeLoop(3, 5, 'rgba(28, 25, 20, 0.24)', 3.6);
+            strokeLoop(0, 0, '#6E7574', 3.4);
+            strokeLoop(-0.7, -0.7, '#E8ECEB', 1.3);
+
+            ctx.restore();
+        }
+
+        function drawHighlighterStroke(ctx, x, y, w, h, angleRad, color = 'rgba(130, 198, 188, 0.36)', progress = 1) {
+            const p = easeOutQuint(progress);
+            if (p <= 0.01) return;
+
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angleRad);
+
+            const drawW = w * p;
+            ctx.fillStyle = color;
+
+            ctx.beginPath();
+            ctx.moveTo(6, -h / 2);
+            ctx.lineTo(drawW + 6, -h / 2 - 1.5);
+            ctx.lineTo(drawW - 6, h / 2 + 1.5);
+            ctx.lineTo(-6, h / 2);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = color.replace(/0\.\d+\)/, '0.22)');
+            ctx.fillRect(-3, -h / 2, 7, h);
+
+            ctx.restore();
+        }
+
+        function drawMarkerArrow(ctx, x1, y1, cx, cy, x2, y2, progress = 1, color = '#1F2423') {
+            const p = easeOutQuint(progress);
+            if (p <= 0.02) return;
+
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3.2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            const steps = 28;
+            const maxStep = Math.max(1, Math.floor(steps * p));
+            ctx.beginPath();
+            let lastX = x1, lastY = y1, prevX = x1, prevY = y1;
+
+            for (let i = 0; i <= maxStep; i++) {
+                const t = i / steps;
+                const inv = 1 - t;
+                const px = inv * inv * x1 + 2 * inv * t * cx + t * t * x2;
+                const py = inv * inv * y1 + 2 * inv * t * cy + t * t * y2;
+                if (i === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+                prevX = lastX;
+                prevY = lastY;
+                lastX = px;
+                lastY = py;
+            }
+            ctx.stroke();
+
+            if (p > 0.65) {
+                const headP = Math.min(1, (p - 0.65) / 0.35);
+                const angle = Math.atan2(lastY - prevY, lastX - prevX);
+                const headLen = 16 * headP;
+
+                ctx.beginPath();
+                ctx.moveTo(
+                    lastX - headLen * Math.cos(angle - 0.48),
+                    lastY - headLen * Math.sin(angle - 0.48)
+                );
+                ctx.lineTo(lastX, lastY);
+                ctx.lineTo(
+                    lastX - headLen * Math.cos(angle + 0.48),
+                    lastY - headLen * Math.sin(angle + 0.48)
+                );
+                ctx.stroke();
+            }
+
+            ctx.restore();
+        }
+
+        function drawMarkerStar(ctx, cx, cy, radius = 14, angle = 0, color = '#1F2423') {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(angle);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2.4;
+            ctx.lineCap = 'round';
+
+            ctx.beginPath();
+            ctx.moveTo(0, -radius);
+            ctx.lineTo(0, radius);
+            ctx.moveTo(-radius, 0);
+            ctx.lineTo(radius, 0);
+            const diag = radius * 0.58;
+            ctx.moveTo(-diag, -diag);
+            ctx.lineTo(diag, diag);
+            ctx.moveTo(diag, -diag);
+            ctx.lineTo(-diag, diag);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        /* =========================================================================
+           PAGE PAPER BASE (GRID + COTTON COLLAGE BASE + SPINE CREASE)
+        ========================================================================= */
         function drawPaperBase(ctx, pageIndex) {
             const lastIdx = CONFIG.pages.length - 1;
             const isRightPage = (pageIndex % 2 === 0);
@@ -847,37 +1149,66 @@
 
             if (isOuterCover) {
                 const grad = ctx.createLinearGradient(0, 0, PAGE_W, PAGE_H);
-                grad.addColorStop(0, '#7AA8A1');
-                grad.addColorStop(0.55, '#699992');
-                grad.addColorStop(1, '#5A8B84');
+                grad.addColorStop(0, '#78A69F');
+                grad.addColorStop(0.55, '#679790');
+                grad.addColorStop(1, '#588982');
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, PAGE_W, PAGE_H);
 
-                const glow = ctx.createRadialGradient(PAGE_W * 0.5, PAGE_H * 0.36, 40, PAGE_W * 0.5, PAGE_H * 0.46, PAGE_W * 0.85);
-                glow.addColorStop(0, 'rgba(248, 245, 238, 0.12)');
-                glow.addColorStop(1, 'rgba(32, 68, 63, 0.12)');
-                ctx.fillStyle = glow;
-                ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+                ctx.save();
+                ctx.strokeStyle = 'rgba(248, 245, 238, 0.08)';
+                ctx.lineWidth = 1.5;
+                for (let gx = 64; gx < PAGE_W; gx += 64) {
+                    ctx.beginPath();
+                    ctx.moveTo(gx, 0);
+                    ctx.lineTo(gx, PAGE_H);
+                    ctx.stroke();
+                }
+                for (let gy = 64; gy < PAGE_H; gy += 64) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, gy);
+                    ctx.lineTo(PAGE_W, gy);
+                    ctx.stroke();
+                }
+                ctx.restore();
 
                 const pat = ctx.createPattern(getPaperGrainCanvas(), 'repeat');
                 if (pat) {
                     ctx.save();
-                    ctx.globalAlpha = 0.65;
+                    ctx.globalAlpha = 0.7;
                     ctx.fillStyle = pat;
                     ctx.fillRect(0, 0, PAGE_W, PAGE_H);
                     ctx.restore();
                 }
 
-                ctx.strokeStyle = 'rgba(248, 245, 238, 0.22)';
+                ctx.strokeStyle = 'rgba(248, 245, 238, 0.25)';
                 ctx.lineWidth = 4;
                 ctx.strokeRect(2, 2, PAGE_W - 4, PAGE_H - 4);
             } else {
                 const grad = ctx.createLinearGradient(0, 0, PAGE_W, PAGE_H);
-                grad.addColorStop(0, '#F0EBE1');
-                grad.addColorStop(0.55, '#EAE4D8');
-                grad.addColorStop(1, '#E3DCCC');
+                grad.addColorStop(0, '#F5F1E8');
+                grad.addColorStop(0.55, '#EFEAE0');
+                grad.addColorStop(1, '#E8E2D6');
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+
+                ctx.save();
+                ctx.strokeStyle = 'rgba(13, 94, 87, 0.075)';
+                ctx.lineWidth = 1.2;
+                const gridSize = 48;
+                for (let gx = gridSize; gx < PAGE_W; gx += gridSize) {
+                    ctx.beginPath();
+                    ctx.moveTo(gx, 0);
+                    ctx.lineTo(gx, PAGE_H);
+                    ctx.stroke();
+                }
+                for (let gy = gridSize; gy < PAGE_H; gy += gridSize) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, gy);
+                    ctx.lineTo(PAGE_W, gy);
+                    ctx.stroke();
+                }
+                ctx.restore();
 
                 const pat = ctx.createPattern(getPaperGrainCanvas(), 'repeat');
                 if (pat) {
@@ -890,43 +1221,43 @@
                 ctx.strokeRect(2, 2, PAGE_W - 4, PAGE_H - 4);
             }
 
-            const spineWidth = 108;
+            const spineWidth = 104;
             if (isRightPage) {
                 const gutter = ctx.createLinearGradient(0, 0, spineWidth, 0);
-                gutter.addColorStop(0, isOuterCover ? 'rgba(28, 58, 54, 0.26)' : 'rgba(52, 44, 34, 0.24)');
-                gutter.addColorStop(0.14, isOuterCover ? 'rgba(28, 58, 54, 0.12)' : 'rgba(62, 52, 40, 0.11)');
-                gutter.addColorStop(0.45, isOuterCover ? 'rgba(28, 58, 54, 0.04)' : 'rgba(72, 62, 48, 0.035)');
+                gutter.addColorStop(0, isOuterCover ? 'rgba(28, 58, 54, 0.26)' : 'rgba(52, 44, 34, 0.22)');
+                gutter.addColorStop(0.14, isOuterCover ? 'rgba(28, 58, 54, 0.12)' : 'rgba(62, 52, 40, 0.10)');
+                gutter.addColorStop(0.45, 'rgba(72, 62, 48, 0.03)');
                 gutter.addColorStop(1, 'rgba(72, 62, 48, 0)');
                 ctx.fillStyle = gutter;
                 ctx.fillRect(0, 0, spineWidth, PAGE_H);
 
                 ctx.fillStyle = isOuterCover ? 'rgba(28, 58, 54, 0.22)' : 'rgba(42, 36, 28, 0.18)';
                 ctx.fillRect(8, 0, 2, PAGE_H);
-                ctx.fillStyle = isOuterCover ? 'rgba(248, 245, 238, 0.26)' : 'rgba(255, 252, 246, 0.42)';
+                ctx.fillStyle = 'rgba(255, 252, 246, 0.36)';
                 ctx.fillRect(11, 0, 2, PAGE_H);
 
                 if (pageIndex > 0 && pageIndex < lastIdx) {
-                    ctx.fillStyle = 'rgba(70, 60, 48, 0.28)';
+                    ctx.fillStyle = 'rgba(70, 60, 48, 0.30)';
                     [PAGE_H * 0.26, PAGE_H * 0.74].forEach((sy) => {
                         ctx.fillRect(4, sy - 22, 3, 44);
                     });
                 }
             } else {
                 const gutter = ctx.createLinearGradient(PAGE_W, 0, PAGE_W - spineWidth, 0);
-                gutter.addColorStop(0, isOuterCover ? 'rgba(28, 58, 54, 0.26)' : 'rgba(52, 44, 34, 0.24)');
-                gutter.addColorStop(0.14, isOuterCover ? 'rgba(28, 58, 54, 0.12)' : 'rgba(62, 52, 40, 0.11)');
-                gutter.addColorStop(0.45, isOuterCover ? 'rgba(28, 58, 54, 0.04)' : 'rgba(72, 62, 48, 0.035)');
+                gutter.addColorStop(0, isOuterCover ? 'rgba(28, 58, 54, 0.26)' : 'rgba(52, 44, 34, 0.22)');
+                gutter.addColorStop(0.14, isOuterCover ? 'rgba(28, 58, 54, 0.12)' : 'rgba(62, 52, 40, 0.10)');
+                gutter.addColorStop(0.45, 'rgba(72, 62, 48, 0.03)');
                 gutter.addColorStop(1, 'rgba(72, 62, 48, 0)');
                 ctx.fillStyle = gutter;
                 ctx.fillRect(PAGE_W - spineWidth, 0, spineWidth, PAGE_H);
 
                 ctx.fillStyle = isOuterCover ? 'rgba(28, 58, 54, 0.22)' : 'rgba(42, 36, 28, 0.18)';
                 ctx.fillRect(PAGE_W - 10, 0, 2, PAGE_H);
-                ctx.fillStyle = isOuterCover ? 'rgba(248, 245, 238, 0.26)' : 'rgba(255, 252, 246, 0.42)';
+                ctx.fillStyle = 'rgba(255, 252, 246, 0.36)';
                 ctx.fillRect(PAGE_W - 13, 0, 2, PAGE_H);
 
                 if (pageIndex > 0 && pageIndex < lastIdx) {
-                    ctx.fillStyle = 'rgba(70, 60, 48, 0.28)';
+                    ctx.fillStyle = 'rgba(70, 60, 48, 0.30)';
                     [PAGE_H * 0.26, PAGE_H * 0.74].forEach((sy) => {
                         ctx.fillRect(PAGE_W - 7, sy - 22, 3, 44);
                     });
@@ -947,32 +1278,71 @@
             return { w: srcObj.naturalWidth, h: srcObj.naturalHeight };
         }
 
-        function drawPhotoCover(ctx, img, x, y, w, h, animT) {
+        /* =========================================================================
+           LAYERED TORN-EDGE PHOTO CUTOUT RENDERER (WITH BACKING SCRAPS & TAPE)
+        ========================================================================= */
+        function drawCollagePhoto(ctx, img, x, y, w, h, animT, opts = {}) {
+            const {
+                angle = -0.022,
+                seed = 7,
+                hasBackingScrap = true,
+                backingColor = '#DCE8E4',
+                tapeStyle = 'top-corners',
+                hasPaperclip = false,
+                clipSide = 'top-right'
+            } = opts;
+
             const p = easeOutQuint(animT);
-            const scale = 1.04 - 0.04 * p;
-            const yShift = (1 - p) * 18;
+            const scale = 1.03 - 0.03 * p;
+            const yShift = (1 - p) * 16;
+            const cx = x + w / 2;
+            const cy = y + h / 2;
 
             ctx.save();
-            const r = 10;
+            ctx.globalAlpha = Math.min(1, p * 1.15);
+
+            if (hasBackingScrap) {
+                drawTornPaperCutout(ctx, x - 14, y + 12, w + 22, h + 18, {
+                    angle: angle * -0.85 + 0.028,
+                    seed: seed + 41,
+                    fill: backingColor,
+                    roughness: 7.5,
+                    shadowBlur: 18,
+                    shadowOffsetY: 8
+                });
+            }
+
+            const matPad = 22;
+            const bottomPad = 32;
+            const frameX = x - matPad;
+            const frameY = y - matPad;
+            const frameW = w + matPad * 2;
+            const frameH = h + matPad + bottomPad;
+
+            drawTornPaperCutout(ctx, frameX, frameY, frameW, frameH, {
+                angle,
+                seed,
+                fill: '#FCFBF7',
+                roughness: 6.5,
+                shadowBlur: 24,
+                shadowOffsetY: 11,
+                borderTint: 'rgba(110, 100, 84, 0.25)'
+            });
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(angle);
+            ctx.translate(-cx, -cy);
+
             ctx.beginPath();
-            ctx.moveTo(x + r, y);
-            ctx.lineTo(x + w - r, y);
-            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-            ctx.lineTo(x + w, y + h - r);
-            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-            ctx.lineTo(x + r, y + h);
-            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-            ctx.lineTo(x, y + r);
-            ctx.quadraticCurveTo(x, y, x + r, y);
-            ctx.closePath();
+            ctx.rect(x, y, w, h);
             ctx.clip();
 
-            ctx.fillStyle = '#DED7CA';
+            ctx.fillStyle = '#E0D9CC';
             ctx.fillRect(x, y, w, h);
 
             if (isSourceReady(img)) {
                 const dims = getSourceDimensions(img);
-                ctx.globalAlpha = Math.min(1, p * 1.15);
                 ctx.imageSmoothingEnabled = true;
                 ctx.imageSmoothingQuality = 'high';
                 const imgRatio = dims.w / dims.h;
@@ -989,31 +1359,47 @@
                 const dy = y + (h - drawH) / 2 + yShift;
                 ctx.drawImage(img, dx, dy, drawW, drawH);
             } else {
-                ctx.globalAlpha = 0.75 * p;
                 const phGrad = ctx.createLinearGradient(x, y, x + w, y + h);
                 phGrad.addColorStop(0, '#D4E1DC');
                 phGrad.addColorStop(1, '#C4D5D0');
                 ctx.fillStyle = phGrad;
                 ctx.fillRect(x, y, w, h);
 
-                ctx.fillStyle = 'rgba(13, 94, 87, 0.42)';
-                ctx.font = '400 22px "Plus Jakarta Sans", sans-serif';
+                ctx.fillStyle = 'rgba(13, 94, 87, 0.45)';
+                ctx.font = '500 24px "Caveat", cursive';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText('Photo', x + w / 2, y + h / 2);
+                ctx.fillText('photo cutout', x + w / 2, y + h / 2);
             }
-            ctx.restore();
 
-            ctx.save();
-            ctx.globalAlpha = 0.45 * p;
-            ctx.strokeStyle = 'rgba(13, 94, 87, 0.18)';
+            ctx.strokeStyle = 'rgba(13, 94, 87, 0.16)';
             ctx.lineWidth = 2;
             ctx.strokeRect(x, y, w, h);
+
+            if (tapeStyle === 'top-corners') {
+                drawMaskingTape(ctx, frameX + 26, frameY + 10, 118, 30, -0.52, 'rgba(235, 222, 192, 0.80)', seed + 3);
+                drawMaskingTape(ctx, frameX + frameW - 26, frameY + 12, 114, 28, 0.48, 'rgba(164, 206, 199, 0.66)', seed + 9);
+            } else if (tapeStyle === 'diagonal') {
+                drawMaskingTape(ctx, frameX + frameW - 28, frameY + 10, 120, 30, 0.54, 'rgba(235, 222, 192, 0.80)', seed + 5);
+                drawMaskingTape(ctx, frameX + 28, frameY + frameH - 12, 116, 28, 0.46, 'rgba(228, 166, 148, 0.58)', seed + 12);
+            } else if (tapeStyle === 'top-center') {
+                drawMaskingTape(ctx, cx, frameY + 2, 148, 32, -0.04, 'rgba(235, 222, 192, 0.82)', seed + 7);
+            }
+
+            if (hasPaperclip) {
+                if (clipSide === 'top-left') {
+                    drawPaperclip(ctx, frameX + 58, frameY + 6, -0.18, 1.35);
+                } else {
+                    drawPaperclip(ctx, frameX + frameW - 64, frameY + 6, 0.22, 1.35);
+                }
+            }
+
+            ctx.restore();
             ctx.restore();
         }
 
         /* =========================================================================
-           PER-PAGE EDITORIAL REVEAL ANIMATION STATE
+           PER-PAGE EDITORIAL COLLAGE REVEAL ANIMATION STATE
         ========================================================================= */
         const PAGE_ANIM_DURATION = 2200;
         const pageAnimState = CONFIG.pages.map(() => ({
@@ -1042,176 +1428,210 @@
             drawPaperBase(ctx, pageIndex);
 
             if (page.type === 'typo-cover') {
-                const pKicker = easeOutQuint(Math.min(1, t / 0.35));
+                const pCard = easeOutQuint(Math.min(1, t / 0.45));
                 const pMonogram = easeOutQuint(Math.max(0, Math.min(1, (t - 0.14) / 0.46)));
-                const pRule = easeOutQuint(Math.max(0, Math.min(1, (t - 0.48) / 0.34)));
-                const pSub = easeOutQuint(Math.max(0, Math.min(1, (t - 0.60) / 0.40)));
+                const pHi = Math.max(0, Math.min(1, (t - 0.35) / 0.40));
+                const pSub = easeOutQuint(Math.max(0, Math.min(1, (t - 0.55) / 0.45)));
 
-                const cx = PAGE_W * 0.525;
+                const cx = PAGE_W * 0.53;
                 const cy = PAGE_H * 0.50;
 
+                drawTornPaperCutout(ctx, 185, 315, 675, 745, {
+                    angle: 0.045,
+                    seed: 11,
+                    fill: '#E7B4A4',
+                    roughness: 7.5
+                });
+
                 ctx.save();
-                ctx.strokeStyle = 'rgba(247, 243, 236, 0.20)';
-                ctx.lineWidth = 1.5;
-                ctx.beginPath();
-                ctx.moveTo(116, cy - 300);
-                ctx.lineTo(PAGE_W - 88, cy - 300);
-                ctx.moveTo(116, cy + 300);
-                ctx.lineTo(PAGE_W - 88, cy + 300);
-                ctx.stroke();
-                ctx.restore();
+                ctx.globalAlpha = Math.min(1, pCard * 1.2);
+                drawTornPaperCutout(ctx, 175, 295, 680, 750, {
+                    angle: -0.022,
+                    seed: 21,
+                    fill: '#FAF7F0',
+                    roughness: 6.5,
+                    shadowBlur: 28,
+                    shadowOffsetY: 14
+                });
+
+                drawMaskingTape(ctx, cx, 295, 175, 36, -0.03, 'rgba(235, 222, 192, 0.85)', 31);
+                drawMaskingTape(ctx, 815, 1025, 125, 30, -0.58, 'rgba(154, 200, 193, 0.72)', 32);
+                drawPaperclip(ctx, 255, 292, -0.22, 1.45);
+
+                drawHighlighterStroke(ctx, cx - 155, cy + 75, 310, 48, -0.04, 'rgba(130, 198, 188, 0.38)', pHi);
 
                 if (page.kicker) {
                     ctx.save();
-                    ctx.globalAlpha = 0.78 * pKicker;
-                    ctx.fillStyle = '#F2BCA9';
-                    ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+                    ctx.globalAlpha = 0.88 * pCard;
+                    ctx.fillStyle = '#D97257';
+                    ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
-                    ctx.fillText(page.kicker, cx + (1 - pKicker) * -18, cy - 236);
+                    ctx.fillText(page.kicker, cx, cy - 235);
                     ctx.restore();
                 }
 
                 ctx.save();
                 ctx.globalAlpha = pMonogram;
-                ctx.fillStyle = '#F7F3EC';
-                ctx.font = 'italic 400 410px "Instrument Serif", Georgia, serif';
+                ctx.fillStyle = '#0D5E57';
+                ctx.font = 'italic 400 390px "Instrument Serif", Georgia, serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(page.monogram || 'Z', cx - 8, cy - 8 + (1 - pMonogram) * 28);
+                ctx.fillText(page.monogram || 'Z', cx - 6, cy - 10 + (1 - pMonogram) * 24);
                 ctx.restore();
 
                 ctx.save();
-                ctx.globalAlpha = 0.85 * pRule;
-                ctx.fillStyle = '#F2BCA9';
-                const ruleW = 76 * pRule;
-                ctx.fillRect(cx - ruleW / 2, cy + 190, ruleW, 2.5);
-                ctx.restore();
+                ctx.globalAlpha = 0.9 * pSub;
+                ctx.fillStyle = '#D97257';
+                const ruleW = 84 * pSub;
+                ctx.fillRect(cx - ruleW / 2, cy + 195, ruleW, 3);
 
                 if (page.subline) {
-                    ctx.save();
-                    ctx.globalAlpha = 0.82 * pSub;
-                    ctx.fillStyle = '#F7F3EC';
-                    ctx.font = '300 27px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillStyle = '#0D5E57';
+                    ctx.font = '400 26px "Plus Jakarta Sans", sans-serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
-                    ctx.fillText(page.subline, cx, cy + 236 + (1 - pSub) * 14);
+                    ctx.fillText(page.subline, cx, cy + 245 + (1 - pSub) * 12);
+                }
+                ctx.restore();
+
+                if (page.markerNote) {
+                    drawMarkerArrow(ctx, 595, 1115, 685, 1135, 785, 1095, pSub, '#1C2221');
+                    ctx.save();
+                    ctx.globalAlpha = pSub;
+                    ctx.translate(545, 1110);
+                    ctx.rotate(-0.06);
+                    ctx.fillStyle = '#1C2221';
+                    ctx.font = '600 34px "Caveat", cursive';
+                    ctx.textAlign = 'right';
+                    ctx.fillText(page.markerNote, 0, 0);
                     ctx.restore();
                 }
+
+                ctx.restore();
             } else if (page.type === 'birthday-left') {
                 const pTitle1 = easeOutQuint(Math.min(1, t / 0.42));
                 const pTitle2 = easeOutQuint(Math.max(0, Math.min(1, (t - 0.18) / 0.45)));
-                const pRule = easeOutQuint(Math.max(0, Math.min(1, (t - 0.44) / 0.36)));
-                const pSub = easeOutQuint(Math.max(0, Math.min(1, (t - 0.56) / 0.44)));
+                const pHi = Math.max(0, Math.min(1, (t - 0.36) / 0.40));
+                const pSub = easeOutQuint(Math.max(0, Math.min(1, (t - 0.54) / 0.46)));
 
-                const cx = PAGE_W * 0.475;
+                const cx = PAGE_W * 0.48;
                 const cy = PAGE_H * 0.48;
 
-                ctx.save();
-                ctx.strokeStyle = 'rgba(13, 94, 87, 0.16)';
-                ctx.lineWidth = 1.5;
-                ctx.strokeRect(76, 84, PAGE_W - 176, PAGE_H - 168);
-                ctx.restore();
+                drawTornPaperCutout(ctx, 115, 250, 755, 815, {
+                    angle: -0.016,
+                    seed: 44,
+                    fill: '#FCFBF7',
+                    roughness: 6.2,
+                    shadowBlur: 22,
+                    shadowOffsetY: 10
+                });
+
+                drawMaskingTape(ctx, 185, 255, 124, 30, -0.45, 'rgba(164, 206, 199, 0.72)', 45);
+                drawMaskingTape(ctx, 795, 258, 118, 28, 0.44, 'rgba(235, 222, 192, 0.84)', 46);
+                drawPaperclip(ctx, 725, 246, 0.18, 1.38);
+
+                drawHighlighterStroke(ctx, cx - 220, cy - 42, 440, 42, -0.02, 'rgba(228, 152, 132, 0.32)', pHi);
+                drawHighlighterStroke(ctx, cx - 265, cy + 76, 530, 44, 0.015, 'rgba(130, 198, 188, 0.34)', pHi);
 
                 ctx.save();
                 ctx.globalAlpha = 0.85 * pTitle1;
-                ctx.fillStyle = '#D97257';
-                ctx.font = '400 28px "Instrument Serif", Georgia, serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText('✦', cx, cy - 178);
+                drawMarkerStar(ctx, cx - 210, cy - 175, 16, 0.2, '#D97257');
+                drawMarkerStar(ctx, cx + 225, cy - 150, 13, -0.3, '#0D5E57');
                 ctx.restore();
 
                 ctx.save();
                 ctx.globalAlpha = pTitle1;
                 ctx.fillStyle = '#0D5E57';
-                ctx.font = '400 132px "Instrument Serif", Georgia, serif';
+                ctx.font = '400 128px "Instrument Serif", Georgia, serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(page.titleLine1, cx, cy - 58 + (1 - pTitle1) * 24);
+                ctx.fillText(page.titleLine1, cx, cy - 58 + (1 - pTitle1) * 20);
                 ctx.restore();
 
                 ctx.save();
                 ctx.globalAlpha = pTitle2;
                 ctx.fillStyle = '#0D5E57';
-                ctx.font = 'italic 400 132px "Instrument Serif", Georgia, serif';
+                ctx.font = 'italic 400 128px "Instrument Serif", Georgia, serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(page.titleLine2, cx, cy + 62 + (1 - pTitle2) * 24);
-                ctx.restore();
-
-                ctx.save();
-                ctx.globalAlpha = 0.85 * pRule;
-                ctx.fillStyle = '#D97257';
-                const ruleW = 72 * pRule;
-                ctx.fillRect(cx - ruleW / 2, cy + 154, ruleW, 2.5);
+                ctx.fillText(page.titleLine2, cx, cy + 62 + (1 - pTitle2) * 20);
                 ctx.restore();
 
                 if (page.subline) {
                     ctx.save();
-                    ctx.globalAlpha = 0.72 * pSub;
+                    ctx.globalAlpha = 0.78 * pSub;
                     ctx.fillStyle = '#0D5E57';
-                    ctx.font = '300 24px "Plus Jakarta Sans", sans-serif';
+                    ctx.font = '400 24px "Plus Jakarta Sans", sans-serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
-                    ctx.fillText(page.subline, cx, cy + 196 + (1 - pSub) * 14);
+                    ctx.fillText(page.subline, cx, cy + 190 + (1 - pSub) * 12);
+                    ctx.restore();
+                }
+
+                if (page.markerNote) {
+                    drawMarkerArrow(ctx, 560, 965, 680, 995, 815, 945, pSub, '#1C2221');
+                    ctx.save();
+                    ctx.globalAlpha = pSub;
+                    ctx.translate(545, 965);
+                    ctx.rotate(-0.05);
+                    ctx.fillStyle = '#1C2221';
+                    ctx.font = '600 36px "Caveat", cursive';
+                    ctx.textAlign = 'right';
+                    ctx.fillText(page.markerNote, 0, 0);
                     ctx.restore();
                 }
 
                 if (page.pageNum) {
                     ctx.save();
-                    ctx.globalAlpha = 0.45 * pSub;
+                    ctx.globalAlpha = 0.55 * pSub;
                     ctx.fillStyle = '#0D5E57';
-                    ctx.font = '400 20px "Plus Jakarta Sans", sans-serif';
+                    ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
                     ctx.fillText(page.pageNum, cx, PAGE_H - 48);
                     ctx.restore();
                 }
             } else if (page.type === 'animated-svg-page') {
-                // Uses pre-baked offscreen bitmap of opening_page.svg for buttery 60fps mobile rendering
                 const primaryKey = page.images[0].toLowerCase();
                 const fallbackKey = page.fallbackImage ? page.fallbackImage.toLowerCase() : '';
                 const img = loadedImages[primaryKey] || (fallbackKey ? loadedImages[fallbackKey] : null);
 
-                const padX = 76;
-                const topY = 76;
+                const padX = 112;
+                const topY = 116;
                 const boxW = PAGE_W - padX * 2;
-                const boxH = PAGE_H - 180;
+                const boxH = PAGE_H - 255;
 
-                const animP = easeOutQuint(Math.min(1, t / 0.85));
+                drawCollagePhoto(ctx, img, padX, topY, boxW, boxH, Math.min(1, t / 0.85), {
+                    angle: 0.018,
+                    seed: 55,
+                    hasBackingScrap: true,
+                    backingColor: '#D6E6E1',
+                    tapeStyle: 'top-corners',
+                    hasPaperclip: true,
+                    clipSide: 'top-left'
+                });
 
-                ctx.save();
-                ctx.globalAlpha = 0.35 * animP;
-                const glow = ctx.createRadialGradient(
-                    padX + boxW / 2, topY + boxH / 2, 20,
-                    padX + boxW / 2, topY + boxH / 2, boxW * 0.65
-                );
-                glow.addColorStop(0, 'rgba(20, 150, 137, 0.25)');
-                glow.addColorStop(0.6, 'rgba(217, 114, 87, 0.14)');
-                glow.addColorStop(1, 'rgba(20, 150, 137, 0)');
-                ctx.fillStyle = glow;
-                ctx.fillRect(padX - 24, topY - 24, boxW + 48, boxH + 48);
-                ctx.restore();
-
-                drawPhotoCover(ctx, img, padX, topY, boxW, boxH, Math.min(1, t / 0.85));
-
-                ctx.save();
-                ctx.globalAlpha = 0.85 * animP;
-                ctx.fillStyle = '#D97257';
-                ctx.font = '400 26px "Instrument Serif", Georgia, serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText('✦', padX + 26, topY + 26);
-                ctx.fillText('✦', padX + boxW - 26, topY + boxH - 26);
-                ctx.restore();
+                const noteT = Math.max(0, Math.min(1, (t - 0.45) / 0.55));
+                if (page.markerNote) {
+                    drawMarkerArrow(ctx, 320, 1215, 415, 1205, 495, 1145, noteT, '#1C2221');
+                    ctx.save();
+                    ctx.globalAlpha = easeOutQuint(noteT);
+                    ctx.translate(305, 1222);
+                    ctx.rotate(-0.04);
+                    ctx.fillStyle = '#1C2221';
+                    ctx.font = '600 35px "Caveat", cursive';
+                    ctx.textAlign = 'right';
+                    ctx.fillText(page.markerNote, 0, 0);
+                    ctx.restore();
+                }
 
                 if (page.pageNum) {
                     const numT = easeOutCubic(Math.min(1, t / 0.6));
                     ctx.save();
-                    ctx.globalAlpha = 0.45 * numT;
+                    ctx.globalAlpha = 0.55 * numT;
                     ctx.fillStyle = '#0D5E57';
-                    ctx.font = '400 20px "Plus Jakarta Sans", sans-serif';
+                    ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
                     ctx.fillText(page.pageNum, PAGE_W / 2, PAGE_H - 48);
@@ -1220,35 +1640,68 @@
             } else if (page.type === 'single-photo') {
                 const img = loadedImages[page.images[0].toLowerCase()];
                 const hasCaption = Boolean(page.caption && page.caption.trim().length > 0);
-                const padX = 78;
-                const topY = 78;
+                const padX = 118;
+                const topY = 112;
                 const boxW = PAGE_W - padX * 2;
-                const boxH = hasCaption ? PAGE_H - 340 : PAGE_H - 195;
+                const boxH = hasCaption ? PAGE_H - 405 : PAGE_H - 250;
 
                 const photoT = Math.min(1, t / 0.78);
-                drawPhotoCover(ctx, img, padX, topY, boxW, boxH, photoT);
+                const isOddPage = pageIndex % 2 === 1;
+
+                drawCollagePhoto(ctx, img, padX, topY, boxW, boxH, photoT, {
+                    angle: isOddPage ? -0.022 : 0.022,
+                    seed: pageIndex * 19 + 7,
+                    hasBackingScrap: true,
+                    backingColor: isOddPage ? '#E6C2B5' : '#D5E5E0',
+                    tapeStyle: isOddPage ? 'diagonal' : 'top-corners',
+                    hasPaperclip: true,
+                    clipSide: isOddPage ? 'top-right' : 'top-left'
+                });
 
                 if (hasCaption) {
                     const capT = easeOutQuint(Math.max(0, Math.min(1, (t - 0.42) / 0.58)));
                     const photoBottom = topY + boxH;
+
+                    drawHighlighterStroke(
+                        ctx,
+                        PAGE_W / 2 - 210,
+                        photoBottom + 124,
+                        420,
+                        32,
+                        -0.015,
+                        isOddPage ? 'rgba(130, 198, 188, 0.34)' : 'rgba(228, 152, 132, 0.30)',
+                        capT
+                    );
+
                     ctx.save();
                     ctx.globalAlpha = capT;
-                    ctx.fillStyle = '#D97E65';
-                    ctx.fillRect(PAGE_W / 2 - 20 * capT, photoBottom + 48, 40 * capT, 2);
                     ctx.fillStyle = '#0D5E57';
                     ctx.font = 'italic 400 50px "Instrument Serif", Georgia, serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
-                    ctx.fillText(page.caption, PAGE_W / 2, photoBottom + 112 + (1 - capT) * 16);
+                    ctx.fillText(page.caption, PAGE_W / 2, photoBottom + 122 + (1 - capT) * 14);
                     ctx.restore();
+
+                    if (page.markerNote) {
+                        drawMarkerArrow(ctx, 735, photoBottom + 188, 695, photoBottom + 150, 645, photoBottom + 95, capT, '#1C2221');
+                        ctx.save();
+                        ctx.globalAlpha = capT;
+                        ctx.translate(750, photoBottom + 195);
+                        ctx.rotate(-0.07);
+                        ctx.fillStyle = '#1C2221';
+                        ctx.font = '600 32px "Caveat", cursive';
+                        ctx.textAlign = 'left';
+                        ctx.fillText(page.markerNote, 0, 0);
+                        ctx.restore();
+                    }
                 }
 
                 if (page.pageNum) {
                     const numT = easeOutCubic(Math.min(1, t / 0.6));
                     ctx.save();
-                    ctx.globalAlpha = 0.45 * numT;
+                    ctx.globalAlpha = 0.55 * numT;
                     ctx.fillStyle = '#0D5E57';
-                    ctx.font = '400 20px "Plus Jakarta Sans", sans-serif';
+                    ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
                     ctx.fillText(page.pageNum, PAGE_W / 2, PAGE_H - 48);
@@ -1258,40 +1711,69 @@
                 const img1 = loadedImages[page.images[0].toLowerCase()];
                 const img2 = loadedImages[page.images[1].toLowerCase()];
                 const hasCaption = Boolean(page.caption && page.caption.trim().length > 0);
-                const padX = 78;
-                const topY = 68;
-                const gap = 26;
-                const bottomSpace = hasCaption ? 256 : 112;
+                const padX = 124;
+                const topY = 96;
+                const gap = 46;
+                const bottomSpace = hasCaption ? 285 : 135;
                 const boxW = PAGE_W - padX * 2;
                 const boxH = (PAGE_H - topY - bottomSpace - gap) / 2;
 
                 const p1 = Math.min(1, t / 0.68);
                 const p2 = Math.max(0, Math.min(1, (t - 0.24) / 0.72));
 
-                drawPhotoCover(ctx, img1, padX, topY, boxW, boxH, p1);
-                drawPhotoCover(ctx, img2, padX, topY + boxH + gap, boxW, boxH, p2);
+                drawCollagePhoto(ctx, img1, padX - 8, topY, boxW, boxH, p1, {
+                    angle: -0.025,
+                    seed: pageIndex * 23 + 3,
+                    hasBackingScrap: true,
+                    backingColor: '#D6E5E0',
+                    tapeStyle: 'top-corners',
+                    hasPaperclip: false
+                });
+
+                drawCollagePhoto(ctx, img2, padX + 10, topY + boxH + gap, boxW, boxH, p2, {
+                    angle: 0.024,
+                    seed: pageIndex * 23 + 11,
+                    hasBackingScrap: false,
+                    tapeStyle: 'diagonal',
+                    hasPaperclip: true,
+                    clipSide: 'top-right'
+                });
 
                 if (hasCaption) {
                     const capT = easeOutQuint(Math.max(0, Math.min(1, (t - 0.45) / 0.55)));
                     const photosBottom = topY + boxH * 2 + gap;
+
+                    drawHighlighterStroke(ctx, PAGE_W / 2 - 200, photosBottom + 116, 400, 30, 0.015, 'rgba(130, 198, 188, 0.34)', capT);
+
                     ctx.save();
                     ctx.globalAlpha = capT;
-                    ctx.fillStyle = '#D97E65';
-                    ctx.fillRect(PAGE_W / 2 - 20 * capT, photosBottom + 44, 40 * capT, 2);
                     ctx.fillStyle = '#0D5E57';
                     ctx.font = 'italic 400 48px "Instrument Serif", Georgia, serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
-                    ctx.fillText(page.caption, PAGE_W / 2, photosBottom + 104 + (1 - capT) * 16);
+                    ctx.fillText(page.caption, PAGE_W / 2, photosBottom + 114 + (1 - capT) * 14);
                     ctx.restore();
+
+                    if (page.markerNote) {
+                        drawMarkerArrow(ctx, 210, photosBottom + 170, 255, photosBottom + 140, 315, photosBottom + 95, capT, '#1C2221');
+                        ctx.save();
+                        ctx.globalAlpha = capT;
+                        ctx.translate(198, photosBottom + 176);
+                        ctx.rotate(-0.08);
+                        ctx.fillStyle = '#1C2221';
+                        ctx.font = '600 33px "Caveat", cursive';
+                        ctx.textAlign = 'right';
+                        ctx.fillText(page.markerNote, 0, 0);
+                        ctx.restore();
+                    }
                 }
 
                 if (page.pageNum) {
                     const numT = easeOutCubic(Math.min(1, t / 0.6));
                     ctx.save();
-                    ctx.globalAlpha = 0.45 * numT;
+                    ctx.globalAlpha = 0.55 * numT;
                     ctx.fillStyle = '#0D5E57';
-                    ctx.font = '400 20px "Plus Jakarta Sans", sans-serif';
+                    ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
                     ctx.fillText(page.pageNum, PAGE_W / 2, PAGE_H - 48);
@@ -1299,20 +1781,21 @@
                 }
             } else if (page.type === 'back-cover') {
                 const img = loadedImages[page.images[0].toLowerCase()];
-                const padX = 78;
-                const topY = 76;
+                const padX = 118;
+                const topY = 104;
                 const boxW = PAGE_W - padX * 2;
-                const boxH = PAGE_H - 404;
+                const boxH = PAGE_H - 445;
 
                 const photoT = Math.min(1, t / 0.72);
-                drawPhotoCover(ctx, img, padX, topY, boxW, boxH, photoT);
-
-                ctx.save();
-                ctx.globalAlpha = 0.32 * easeOutQuint(photoT);
-                ctx.strokeStyle = '#F7F3EC';
-                ctx.lineWidth = 2;
-                ctx.strokeRect(padX, topY, boxW, boxH);
-                ctx.restore();
+                drawCollagePhoto(ctx, img, padX, topY, boxW, boxH, photoT, {
+                    angle: -0.02,
+                    seed: 88,
+                    hasBackingScrap: true,
+                    backingColor: '#E7B4A4',
+                    tapeStyle: 'top-center',
+                    hasPaperclip: true,
+                    clipSide: 'top-right'
+                });
 
                 const capT = easeOutQuint(Math.max(0, Math.min(1, (t - 0.36) / 0.56)));
                 const stampT = easeOutQuint(Math.max(0, Math.min(1, (t - 0.58) / 0.42)));
@@ -1321,25 +1804,34 @@
 
                 ctx.save();
                 ctx.globalAlpha = capT;
-                ctx.fillStyle = '#F2BCA9';
-                ctx.fillRect(cx - 24 * capT, photoBottom + 46, 48 * capT, 2);
+                drawTornPaperCutout(ctx, 130, photoBottom + 58, 725, 168, {
+                    angle: 0.012,
+                    seed: 91,
+                    fill: '#FAF7F0',
+                    roughness: 5.5,
+                    shadowBlur: 18,
+                    shadowOffsetY: 8
+                });
+                drawMaskingTape(ctx, 185, photoBottom + 64, 96, 24, -0.42, 'rgba(235, 222, 192, 0.84)', 92);
 
-                ctx.fillStyle = '#F7F3EC';
-                ctx.font = 'italic 400 48px "Instrument Serif", Georgia, serif';
+                drawHighlighterStroke(ctx, cx - 220, photoBottom + 118, 440, 26, -0.01, 'rgba(130, 198, 188, 0.35)', capT);
+
+                ctx.fillStyle = '#0D5E57';
+                ctx.font = 'italic 400 46px "Instrument Serif", Georgia, serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(page.wishLine1, cx, photoBottom + 108 + (1 - capT) * 16);
-                ctx.fillText(page.wishLine2, cx, photoBottom + 162 + (1 - capT) * 16);
+                ctx.fillText(page.wishLine1, cx, photoBottom + 116);
+                ctx.fillText(page.wishLine2, cx, photoBottom + 168);
                 ctx.restore();
 
                 if (page.stamp) {
                     ctx.save();
-                    ctx.globalAlpha = 0.58 * stampT;
+                    ctx.globalAlpha = 0.75 * stampT;
                     ctx.fillStyle = '#F7F3EC';
-                    ctx.font = '400 19px "Plus Jakarta Sans", sans-serif';
+                    ctx.font = '500 19px "Plus Jakarta Sans", sans-serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
-                    ctx.fillText(page.stamp.split('').join('   '), cx, PAGE_H - 50);
+                    ctx.fillText(page.stamp.split('').join('   '), cx, PAGE_H - 48);
                     ctx.restore();
                 }
             }
@@ -1362,7 +1854,6 @@
             return texture;
         }
 
-        // Rasterizes SVG once into a crisp offscreen bitmap so mobile GPUs never re-parse SVG per frame
         function bakeSvgToBitmap(img) {
             try {
                 const targetW = 900;
@@ -1396,9 +1887,7 @@
                 }
                 renderPageCanvas(pIdx, pageAnimState[pIdx].active ? pageAnimState[pIdx].progress : 1);
             };
-            img.onerror = () => {
-                // Keep clean placeholder or fallback if image is not present
-            };
+            img.onerror = () => {};
             img.src = fname;
         }
 
@@ -1414,7 +1903,7 @@
         }
 
         /* =========================================================================
-           LIGHTWEIGHT 3D CELEBRATION FIREWORKS SYSTEM (SMOOTH 60FPS ON MOBILE)
+           CELEBRATION CONFETTI / PAPER SPARKLES ON OPENING SPREAD
         ========================================================================= */
         const activeFireworks = [];
         let fireworkTimers = [];
@@ -1427,9 +1916,9 @@
             const fctx = c.getContext('2d');
             const grad = fctx.createRadialGradient(24, 24, 0, 24, 24, 24);
             grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-            grad.addColorStop(0.32, 'rgba(255, 246, 224, 0.85)');
-            grad.addColorStop(0.68, 'rgba(255, 210, 175, 0.28)');
-            grad.addColorStop(1, 'rgba(255, 210, 175, 0)');
+            grad.addColorStop(0.35, 'rgba(255, 240, 210, 0.85)');
+            grad.addColorStop(0.7, 'rgba(217, 114, 87, 0.25)');
+            grad.addColorStop(1, 'rgba(217, 114, 87, 0)');
             fctx.fillStyle = grad;
             fctx.fillRect(0, 0, 48, 48);
             return new THREE.CanvasTexture(c);
@@ -1439,7 +1928,7 @@
             if (!scene) return;
             if (!sharedSparkTex) sharedSparkTex = createSparkTexture();
 
-            const count = 56;
+            const count = 48;
             const geo = new THREE.BufferGeometry();
             const positions = new Float32Array(count * 3);
             const colors = new Float32Array(count * 3);
@@ -1454,11 +1943,11 @@
 
                 const theta = Math.random() * Math.PI * 2;
                 const phi = Math.acos(2 * Math.random() - 1);
-                const speed = 1.35 + Math.random() * 1.95;
+                const speed = 1.2 + Math.random() * 1.7;
 
                 velocities[i * 3] = Math.sin(phi) * Math.cos(theta) * speed;
-                velocities[i * 3 + 1] = Math.sin(phi) * Math.sin(theta) * speed + 0.35;
-                velocities[i * 3 + 2] = Math.cos(phi) * speed * 0.45;
+                velocities[i * 3 + 1] = Math.sin(phi) * Math.sin(theta) * speed + 0.3;
+                velocities[i * 3 + 2] = Math.cos(phi) * speed * 0.4;
 
                 const hex = paletteHex[i % paletteHex.length];
                 colorObj.setHex(hex);
@@ -1471,13 +1960,12 @@
             geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
             const mat = new THREE.PointsMaterial({
-                size: 0.26,
+                size: 0.24,
                 map: sharedSparkTex,
                 vertexColors: true,
                 transparent: true,
                 opacity: 1,
-                depthWrite: false,
-                blending: THREE.AdditiveBlending
+                depthWrite: false
             });
 
             const points = new THREE.Points(geo, mat);
@@ -1487,7 +1975,7 @@
                 points,
                 velocities,
                 age: 0,
-                maxAge: 2.25 + Math.random() * 0.35
+                maxAge: 2.1 + Math.random() * 0.35
             });
         }
 
@@ -1495,15 +1983,13 @@
             fireworkTimers.forEach((id) => clearTimeout(id));
             fireworkTimers = [];
 
-            const warmCoralGold = [0xF4A28C, 0xFFD98E, 0xFFF4DC, 0x7ED4C8];
-            const tealPearlGold = [0x76D6C9, 0xFFE3A3, 0xF7B29E, 0xFFFFFF];
+            const paletteA = [0xD97257, 0x149689, 0xE6B87D, 0x76B8AE];
+            const paletteB = [0x0D5E57, 0xE28E76, 0xD8B478, 0x8CC7BE];
 
             const sequence = [
-                { delay: 320, x: -2.45, y: 1.45, z: -0.6, colors: warmCoralGold },
-                { delay: 720, x: 2.45, y: 1.55, z: -0.6, colors: tealPearlGold },
-                { delay: 1180, x: 0.0, y: 2.00, z: -0.9, colors: warmCoralGold },
-                { delay: 1640, x: -2.05, y: -0.35, z: -0.5, colors: tealPearlGold },
-                { delay: 2080, x: 2.15, y: -0.25, z: -0.5, colors: warmCoralGold }
+                { delay: 340, x: -2.4, y: 1.4, z: -0.4, colors: paletteA },
+                { delay: 760, x: 2.4, y: 1.5, z: -0.4, colors: paletteB },
+                { delay: 1220, x: 0.0, y: 1.9, z: -0.6, colors: paletteA }
             ];
 
             sequence.forEach((b) => {
@@ -1532,7 +2018,7 @@
 
                 const posAttr = fw.points.geometry.attributes.position;
                 const arr = posAttr.array;
-                const drag = Math.pow(0.28, dt);
+                const drag = Math.pow(0.30, dt);
 
                 for (let j = 0; j < fw.velocities.length; j += 3) {
                     fw.velocities[j] *= drag;
@@ -1545,19 +2031,19 @@
                 }
 
                 posAttr.needsUpdate = true;
-                fw.points.material.opacity = Math.max(0, 1 - Math.pow(lifeRatio, 1.65));
+                fw.points.material.opacity = Math.max(0, 1 - Math.pow(lifeRatio, 1.6));
             }
         }
 
         /* =========================================================================
-           THREE.JS 3D ZINE SCENE & CINEMATIC BOKEH
+           THREE.JS 3D FLAT-LAY COLLAGE ZINE SCENE & SOFT DROP SHADOWS
         ========================================================================= */
         const SHEET_W = 2.4;
         const SHEET_H = 3.2;
-        const SHEET_THICKNESS = 0.014;
+        const SHEET_THICKNESS = 0.015;
         const TOTAL_STATES = (CONFIG.pages.length / 2) + 1;
 
-        let scene, camera, renderer, rimLight, bookGroup;
+        let scene, camera, renderer, rimLight, bookGroup, deskShadowMesh;
         let sheets = [];
         let particleGroups = [];
 
@@ -1575,32 +2061,38 @@
         let parallaxX = 0;
         let parallaxY = 0;
 
-        function createBokehTexture(colorRgb, softStyle = 'deep-bokeh') {
+        function createSoftDropShadowTexture() {
             const c = document.createElement('canvas');
-            c.width = 96;
-            c.height = 96;
+            c.width = 256;
+            c.height = 256;
+            const sctx = c.getContext('2d');
+            const grad = sctx.createRadialGradient(128, 128, 18, 128, 128, 124);
+            grad.addColorStop(0, 'rgba(38, 34, 28, 0.24)');
+            grad.addColorStop(0.55, 'rgba(38, 34, 28, 0.12)');
+            grad.addColorStop(0.82, 'rgba(38, 34, 28, 0.03)');
+            grad.addColorStop(1, 'rgba(38, 34, 28, 0)');
+            sctx.fillStyle = grad;
+            sctx.fillRect(0, 0, 256, 256);
+            return new THREE.CanvasTexture(c);
+        }
+
+        function createPaperFleckTexture(colorRgb) {
+            const c = document.createElement('canvas');
+            c.width = 64;
+            c.height = 64;
             const bctx = c.getContext('2d');
-
-            if (softStyle === 'lens-disc') {
-                const grad = bctx.createRadialGradient(48, 48, 0, 48, 48, 46);
-                grad.addColorStop(0, `rgba(${colorRgb}, 0.20)`);
-                grad.addColorStop(0.48, `rgba(${colorRgb}, 0.16)`);
-                grad.addColorStop(0.72, `rgba(${colorRgb}, 0.10)`);
-                grad.addColorStop(0.88, `rgba(${colorRgb}, 0.03)`);
-                grad.addColorStop(1, `rgba(${colorRgb}, 0)`);
-                bctx.fillStyle = grad;
-                bctx.fillRect(0, 0, 96, 96);
-            } else {
-                const grad = bctx.createRadialGradient(48, 48, 0, 48, 48, 48);
-                grad.addColorStop(0, `rgba(246, 242, 234, 0.34)`);
-                grad.addColorStop(0.24, `rgba(${colorRgb}, 0.22)`);
-                grad.addColorStop(0.58, `rgba(${colorRgb}, 0.08)`);
-                grad.addColorStop(0.85, `rgba(${colorRgb}, 0.02)`);
-                grad.addColorStop(1, `rgba(${colorRgb}, 0)`);
-                bctx.fillStyle = grad;
-                bctx.fillRect(0, 0, 96, 96);
-            }
-
+            bctx.save();
+            bctx.translate(32, 32);
+            bctx.rotate(0.35);
+            bctx.fillStyle = `rgba(${colorRgb}, 0.55)`;
+            bctx.beginPath();
+            bctx.moveTo(-14, -10);
+            bctx.lineTo(15, -12);
+            bctx.lineTo(12, 13);
+            bctx.lineTo(-16, 10);
+            bctx.closePath();
+            bctx.fill();
+            bctx.restore();
             return new THREE.CanvasTexture(c);
         }
 
@@ -1626,16 +2118,27 @@
             container.innerHTML = '';
             container.appendChild(renderer.domElement);
 
-            const ambient = new THREE.AmbientLight(0xF6F1E7, 0.72);
+            const ambient = new THREE.AmbientLight(0xFAF7F0, 0.82);
             scene.add(ambient);
 
-            const keyLight = new THREE.DirectionalLight(0xFFF3E2, 0.32);
-            keyLight.position.set(3.2, 4.5, 6.0);
+            const keyLight = new THREE.DirectionalLight(0xFFF6E8, 0.28);
+            keyLight.position.set(2.8, 4.2, 6.5);
             scene.add(keyLight);
 
-            rimLight = new THREE.DirectionalLight(0x92BAB4, 0.18);
+            rimLight = new THREE.DirectionalLight(0x92BAB4, 0.16);
             rimLight.position.set(-4.0, -2.0, 3.0);
             scene.add(rimLight);
+
+            const shadowPlaneGeo = new THREE.PlaneGeometry(SHEET_W * 1.35, SHEET_H * 1.24);
+            const shadowPlaneMat = new THREE.MeshBasicMaterial({
+                map: createSoftDropShadowTexture(),
+                transparent: true,
+                opacity: 0.9,
+                depthWrite: false
+            });
+            deskShadowMesh = new THREE.Mesh(shadowPlaneGeo, shadowPlaneMat);
+            deskShadowMesh.position.set(0.06, -0.08, -0.22);
+            scene.add(deskShadowMesh);
 
             bookGroup = new THREE.Group();
             bookGroup.position.set(-SHEET_W / 2, targetBookY, 0);
@@ -1643,8 +2146,8 @@
 
             const spineGeo = new THREE.CylinderGeometry(0.028, 0.028, SHEET_H, 16);
             const spineMat = new THREE.MeshStandardMaterial({
-                color: 0x628F88,
-                roughness: 0.88,
+                color: 0x5D8C85,
+                roughness: 0.90,
                 metalness: 0.02
             });
             const spineMesh = new THREE.Mesh(spineGeo, spineMat);
@@ -1652,8 +2155,8 @@
             bookGroup.add(spineMesh);
 
             const edgeMat = new THREE.MeshStandardMaterial({
-                color: 0xDDD6C8,
-                roughness: 0.94,
+                color: 0xE2DDD2,
+                roughness: 0.95,
                 metalness: 0.0
             });
 
@@ -1668,13 +2171,13 @@
 
                 const frontMat = new THREE.MeshStandardMaterial({
                     map: frontTex,
-                    roughness: 0.92,
+                    roughness: 0.94,
                     metalness: 0.01
                 });
 
                 const backMat = new THREE.MeshStandardMaterial({
                     map: backTex,
-                    roughness: 0.92,
+                    roughness: 0.94,
                     metalness: 0.01
                 });
 
@@ -1697,16 +2200,14 @@
                 });
             }
 
-            const bokehLayers = [
-                { count: 14, rgb: '240, 236, 228', size: 2.35, opacity: 0.24, speed: 0.032, zMin: -5.5, zMax: -9.5, style: 'deep-bokeh' },
-                { count: 12, rgb: '132, 188, 180', size: 2.10, opacity: 0.24, speed: 0.028, zMin: -4.5, zMax: -8.5, style: 'deep-bokeh' },
-                { count: 10, rgb: '222, 174, 158', size: 1.85, opacity: 0.22, speed: 0.026, zMin: -4.0, zMax: -8.0, style: 'lens-disc' },
-                { count: 16, rgb: '242, 238, 230', size: 1.05, opacity: 0.26, speed: 0.042, zMin: -1.8, zMax: -4.5, style: 'lens-disc' },
-                { count: 18, rgb: '242, 238, 230', size: 0.36, opacity: 0.28, speed: 0.052, zMin: -1.2, zMax: -3.5, style: 'deep-bokeh' }
+            const fleckLayers = [
+                { count: 14, rgb: '126, 184, 176', size: 0.24, opacity: 0.42, speed: 0.028, zMin: -2.5, zMax: -5.5 },
+                { count: 12, rgb: '217, 134, 112', size: 0.22, opacity: 0.38, speed: 0.024, zMin: -2.2, zMax: -5.0 },
+                { count: 12, rgb: '226, 214, 184', size: 0.26, opacity: 0.45, speed: 0.020, zMin: -2.0, zMax: -4.5 }
             ];
 
             particleGroups = [];
-            bokehLayers.forEach((layer) => {
+            fleckLayers.forEach((layer) => {
                 const pGeo = new THREE.BufferGeometry();
                 const pPos = new Float32Array(layer.count * 3);
                 const pSpeeds = new Float32Array(layer.count);
@@ -1714,7 +2215,7 @@
 
                 for (let i = 0; i < layer.count; i++) {
                     const zDepth = layer.zMin + Math.random() * (layer.zMax - layer.zMin);
-                    const spread = 12 + Math.abs(zDepth) * 1.1;
+                    const spread = 10 + Math.abs(zDepth) * 1.1;
                     pPos[i * 3] = (Math.random() - 0.5) * spread;
                     pPos[i * 3 + 1] = (Math.random() - 0.5) * (spread * 0.72);
                     pPos[i * 3 + 2] = zDepth;
@@ -1724,13 +2225,12 @@
 
                 pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
                 const pMat = new THREE.PointsMaterial({
-                    map: createBokehTexture(layer.rgb, layer.style),
+                    map: createPaperFleckTexture(layer.rgb),
                     size: layer.size,
                     sizeAttenuation: true,
                     transparent: true,
                     opacity: layer.opacity,
-                    depthWrite: false,
-                    blending: THREE.AdditiveBlending
+                    depthWrite: false
                 });
 
                 const points = new THREE.Points(pGeo, pMat);
@@ -1744,7 +2244,7 @@
         }
 
         /* =========================================================================
-           EXACT IPHONE & DESKTOP VIEWPORT FRAMING + PAGE TURNING
+           VIEWPORT FRAMING & PAGE TURNING
         ========================================================================= */
         function updateCameraDistance() {
             if (!camera) return;
@@ -1870,8 +2370,8 @@
             window.addEventListener('mousemove', (e) => {
                 const nx = (e.clientX / window.innerWidth) * 2 - 1;
                 const ny = (e.clientY / window.innerHeight) * 2 - 1;
-                parallaxX = nx * 0.065;
-                parallaxY = ny * 0.045;
+                parallaxX = nx * 0.055;
+                parallaxY = ny * 0.04;
 
                 if (isPointerDown && zoomFactor > 1.05) {
                     const dx = (e.clientX - lastX) / window.innerWidth;
@@ -1972,7 +2472,7 @@
         }
 
         /* =========================================================================
-           MAIN ANIMATION LOOP (GPU-OPTIMIZED FOR SILKY 60FPS ON MOBILE)
+           MAIN ANIMATION LOOP (TACTILE STOP-MOTION + 60FPS SMOOTH INTERPOLATION)
         ========================================================================= */
         let lastFrameTime = performance.now();
 
@@ -1982,10 +2482,12 @@
             lastFrameTime = now;
             const t = now * 0.001;
 
+            // Quantized stop-motion beat (12fps cadence) for subtle tactile paper charm
+            const stopMotionBeat = Math.floor(t * 12) / 12;
+
             stepAdaptiveBackground(now);
             updateFireworks(dt);
 
-            // Throttled to ~30fps during active reveal & stops completely once settled
             pageAnimState.forEach((anim, idx) => {
                 if (!anim.active || anim.startTime === null) return;
                 const elapsed = now - anim.startTime;
@@ -2004,7 +2506,7 @@
 
             const numSheets = sheets.length;
             sheets.forEach((sheet, idx) => {
-                sheet.currentAngle += (sheet.targetAngle - sheet.currentAngle) * 0.065;
+                sheet.currentAngle += (sheet.targetAngle - sheet.currentAngle) * 0.068;
                 sheet.pivot.rotation.y = sheet.currentAngle;
 
                 const flipProgress = Math.abs(sheet.currentAngle) / Math.PI;
@@ -2014,27 +2516,38 @@
                 const arcLift = Math.sin(flipProgress * Math.PI) * 0.055;
                 sheet.pivot.position.z = baseZ + arcLift;
 
-                // Zero-cost 60fps gentle levitation on the 2nd page (Sheet 1 front) when open
                 if (idx === 1 && currentState === 1 && zineOpened) {
-                    sheet.pivot.position.y = Math.sin(t * 2.1) * 0.014;
+                    sheet.pivot.position.y = Math.sin(t * 2.1) * 0.012;
                 } else {
                     sheet.pivot.position.y += (0 - sheet.pivot.position.y) * 0.1;
                 }
             });
 
             if (bookGroup) {
-                bookGroup.position.x += (targetBookX - bookGroup.position.x) * 0.065;
-                const floatY = zineOpened ? Math.sin(t * 0.85) * 0.032 : 0;
+                bookGroup.position.x += (targetBookX - bookGroup.position.x) * 0.068;
+                const floatY = zineOpened ? Math.sin(t * 0.85) * 0.024 : 0;
                 bookGroup.position.y += ((targetBookY + floatY) - bookGroup.position.y) * 0.055;
 
+                // Subtle stop-motion tilt combined with smooth pointer parallax
+                const stopMotionTiltZ = zineOpened ? Math.sin(stopMotionBeat * 1.4) * 0.005 : 0;
                 const targetRotY = zoomFactor > 1.05 ? 0 : parallaxX;
                 const targetRotX = zoomFactor > 1.05 ? 0 : parallaxY;
                 bookGroup.rotation.y += (targetRotY - bookGroup.rotation.y) * 0.05;
                 bookGroup.rotation.x += (targetRotX - bookGroup.rotation.x) * 0.05;
+                bookGroup.rotation.z += (stopMotionTiltZ - bookGroup.rotation.z) * 0.18;
+            }
+
+            // Update flat-lay soft drop shadow scale & position to match open vs closed zine
+            if (deskShadowMesh && bookGroup) {
+                const isSpread = (currentState > 0 && currentState < TOTAL_STATES - 1);
+                const targetShadowScaleX = isSpread ? 1.85 : 1.0;
+                deskShadowMesh.scale.x += (targetShadowScaleX - deskShadowMesh.scale.x) * 0.068;
+                deskShadowMesh.position.x = 0.06;
+                deskShadowMesh.position.y = bookGroup.position.y - 0.08;
             }
 
             if (camera) {
-                camera.position.z += (targetCamZ - camera.position.z) * 0.065;
+                camera.position.z += (targetCamZ - camera.position.z) * 0.068;
                 camera.position.x += (targetCamX - camera.position.x) * 0.08;
                 camera.position.y += (targetCamY - camera.position.y) * 0.08;
             }
@@ -2044,14 +2557,14 @@
                 const arr = posAttr.array;
                 for (let i = 0; i < group.speeds.length; i++) {
                     const ix = i * 3;
-                    arr[ix + 1] += group.speeds[i] * 0.0032;
-                    arr[ix] += Math.sin(t * 0.18 + group.phases[i]) * 0.0014;
-                    if (arr[ix + 1] > 6.8) {
-                        arr[ix + 1] = -6.8;
+                    arr[ix + 1] += group.speeds[i] * 0.003;
+                    arr[ix] += Math.sin(stopMotionBeat * 0.8 + group.phases[i]) * 0.0014;
+                    if (arr[ix + 1] > 6.5) {
+                        arr[ix + 1] = -6.5;
                     }
                 }
                 posAttr.needsUpdate = true;
-                group.points.material.opacity = group.baseOpacity * (0.74 + 0.26 * Math.sin(t * 0.32 + gIdx * 1.4));
+                group.points.material.opacity = group.baseOpacity * (0.76 + 0.24 * Math.sin(t * 0.4 + gIdx * 1.4));
             });
 
             if (renderer && scene && camera) {
@@ -2070,15 +2583,14 @@
                 if (document.fonts) {
                     try {
                         await Promise.all([
-                            document.fonts.load('italic 400 410px "Instrument Serif"'),
-                            document.fonts.load('400 132px "Instrument Serif"'),
-                            document.fonts.load('italic 400 132px "Instrument Serif"'),
+                            document.fonts.load('italic 400 390px "Instrument Serif"'),
+                            document.fonts.load('400 128px "Instrument Serif"'),
+                            document.fonts.load('italic 400 128px "Instrument Serif"'),
                             document.fonts.load('italic 400 50px "Instrument Serif"'),
+                            document.fonts.load('600 35px "Caveat"'),
                             document.fonts.ready
                         ]);
-                    } catch (fontErr) {
-                        // Continue gracefully if web fonts take too long or are blocked
-                    }
+                    } catch (fontErr) {}
                 }
 
                 await ensureThreeLoaded();
