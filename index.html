@@ -141,7 +141,7 @@
         .collage-splash-card {
             position: relative;
             background: #FAF8F3;
-            padding: 2.75rem 2.25rem 2.4rem;
+            padding: 2.85rem 2.25rem 2.4rem;
             border-radius: 3px;
             box-shadow:
                 0 18px 38px -12px rgba(38, 34, 28, 0.22),
@@ -221,6 +221,48 @@
             100% { opacity: 1; transform: translateY(0); }
         }
 
+        /* Animated Marker Highlighter Stroke on Landing Song Title */
+        .song-marker-highlight {
+            position: relative;
+            display: inline-block;
+            padding: 2px 7px;
+            color: #0D5E57;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .song-marker-highlight::before {
+            content: "";
+            position: absolute;
+            left: -2px;
+            right: -2px;
+            top: 12%;
+            bottom: 8%;
+            background: linear-gradient(
+                102deg,
+                rgba(217, 114, 87, 0.28) 0%,
+                rgba(228, 152, 132, 0.36) 55%,
+                rgba(130, 198, 188, 0.34) 100%
+            );
+            border-radius: 3px 6px 4px 5px;
+            transform: scaleX(0) rotate(-0.8deg);
+            transform-origin: left center;
+            z-index: -1;
+            animation: markerSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: 3450ms;
+        }
+
+        @keyframes markerSweep {
+            0% {
+                transform: scaleX(0) rotate(-0.8deg);
+                opacity: 0.35;
+            }
+            100% {
+                transform: scaleX(1) rotate(-0.8deg);
+                opacity: 1;
+            }
+        }
+
         @keyframes arrowGlide {
             0%, 100% { transform: translateX(0); opacity: 0.7; }
             50% { transform: translateX(8px); opacity: 1; }
@@ -278,22 +320,19 @@
                 <div class="splash-tape-top" aria-hidden="true"></div>
                 <div class="splash-tape-corner" aria-hidden="true"></div>
 
-                <span class="font-marker text-lg text-[#D97257] tracking-wide mb-1 fade-up-soft" style="--d: 250ms;">
-                    cut-out keepsake &middot; no. 01
-                </span>
-
                 <div class="relative inline-block">
-                    <span class="absolute -inset-x-3 bottom-2 h-4 bg-[#8CC7BE]/35 -rotate-1 rounded-sm fade-up-soft" style="--d: 850ms;" aria-hidden="true"></span>
+                    <span class="absolute -inset-x-3 bottom-2 h-4 bg-[#8CC7BE]/35 -rotate-1 rounded-sm fade-up-soft" style="--d: 650ms;" aria-hidden="true"></span>
                     <h1 class="relative font-editorial text-5xl sm:text-6xl font-medium tracking-tight text-[#0D5E57] leading-[1.08]">
-                        <span class="kinetic-word" style="--d: 400ms;">For</span>
-                        <span class="kinetic-word italic ml-2" style="--d: 1050ms;">Z</span>
+                        <span class="kinetic-word" style="--d: 250ms;">For</span>
+                        <span class="kinetic-word italic ml-2" style="--d: 850ms;">Z</span>
                     </h1>
                 </div>
 
-                <div class="h-[2px] bg-[#D97257]/85 rounded-full my-5 line-grow" style="--d: 1650ms;"></div>
+                <div class="h-[2px] bg-[#D97257]/85 rounded-full my-5 line-grow" style="--d: 1450ms;"></div>
 
-                <p class="text-sm sm:text-[15px] font-light text-[#0D5E57]/85 max-w-xs leading-relaxed fade-up-soft" style="--d: 2100ms;">
-                    A handmade digital collage made for you. Best experienced with sound on
+                <p class="text-sm sm:text-[15px] font-light text-[#0D5E57]/85 max-w-xs leading-relaxed fade-up-soft" style="--d: 1900ms;">
+                    A digital collage made for you<br>
+                    Best experienced with sound on
                     <svg class="inline-block w-4 h-4 ml-1 -mt-0.5 text-[#0D5E57]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Headphones">
                         <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
                         <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
@@ -302,13 +341,13 @@
 
                 <button id="open-zine-btn"
                         class="mt-8 px-8 py-3.5 rounded-full bg-[#0D5E57] text-[#F7F4EC] text-xs sm:text-sm font-medium tracking-[0.2em] uppercase shadow-lg shadow-[#0D5E57]/20 hover:bg-[#0A4D47] active:scale-95 transition-all duration-300 fade-up-soft"
-                        style="--d: 2600ms;">
+                        style="--d: 2400ms;">
                     Tap to Open
                 </button>
             </div>
 
-            <p id="splash-song-label" class="mt-7 text-[10px] tracking-[0.18em] uppercase text-[#0D5E57]/65 fade-up-soft" style="--d: 3000ms;">
-                Now Playing &middot; Prettiest Thing I&apos;ve Ever Seen &mdash; LANY
+            <p id="splash-song-label" class="mt-7 text-[10px] tracking-[0.16em] uppercase text-[#0D5E57]/75 fade-up-soft leading-relaxed" style="--d: 2800ms;">
+                Now Playing &middot; <span class="song-marker-highlight">PRETTIEST THING I&apos;VE EVER SEEN &mdash; LANY</span>
             </p>
         </div>
     </div>
@@ -419,7 +458,7 @@
                     markerNote: "Open me"
                 },
                 {
-                    // Page 1 (Left of Spread 1): Happy Birthday, Z! + "Make a wish!" (no arrow)
+                    // Page 1 (Left of Spread 1): Happy Birthday, Z! + sparkling animated "Make a wish!"
                     type: "birthday-left",
                     images: [],
                     pageNum: "01",
@@ -429,21 +468,21 @@
                     markerNote: "Make a wish!"
                 },
                 {
-                    // Page 2 (Right of Spread 1): Opening Illustration (no markerNote or arrow)
+                    // Page 2 (Right of Spread 1): Opening Illustration on contrasting sage-teal paper
                     type: "animated-svg-page",
                     images: ["opening_page.svg"],
                     fallbackImage: "opening_page.jpg",
                     pageNum: "02"
                 },
                 {
-                    // Page 3 (Left of Spread 2): Single photo (no markerNote or arrow)
+                    // Page 3 (Left of Spread 2): Single photo
                     type: "single-photo",
                     images: ["page2.jpg"],
                     pageNum: "03",
                     caption: "My favorite frame of you"
                 },
                 {
-                    // Page 4 (Right of Spread 2): Double photo + "candid!" (no arrow)
+                    // Page 4 (Right of Spread 2): Double photo + "candid!"
                     type: "double-photo",
                     images: ["page3.1.jpg", "page3.2.jpg"],
                     pageNum: "04",
@@ -452,7 +491,7 @@
                     showArrow: false
                 },
                 {
-                    // Page 5 (Left of Spread 3): Single photo + "focused 100%" arrow pointing directly at "Game face"
+                    // Page 5 (Left of Spread 3): Single photo + "focused 100%" arrow pointing at "Game face"
                     type: "single-photo",
                     images: ["page4.jpg"],
                     pageNum: "05",
@@ -471,7 +510,7 @@
                     arrowTarget: "smile"
                 },
                 {
-                    // Page 7 (Left of Spread 4): Final wish & page6.jpg moved inside as the last spread!
+                    // Page 7 (Left of Spread 4): Final wish & page6.jpg
                     type: "final-wish-page",
                     images: ["page6.jpg"],
                     pageNum: "07",
@@ -479,20 +518,20 @@
                     wishLine2: "Here’s to your best year yet."
                 },
                 {
-                    // Page 8 (Right of Spread 4): Matching editorial colophon page so spread 4 is complete
+                    // Page 8 (Right of Spread 4): Matching editorial colophon page ("For Z")
                     type: "colophon-page",
                     images: [],
                     pageNum: "08",
-                    kicker: "KEEPSAKE ARCHIVE",
+                    kicker: "For Z",
                     headline: "Until the next chapter,",
                     signature: "Always cheering for you"
                 },
                 {
-                    // Page 9: Dedicated Back Cover stamped "2027"
+                    // Page 9: Dedicated Back Cover directly stamped "2027" & "Edition 01"
                     type: "back-cover",
                     images: [],
                     stamp: "2027",
-                    subtitle: "EDITION · 01"
+                    subtitle: "Edition 01"
                 }
             ]
         };
@@ -1155,6 +1194,7 @@
             const lastIdx = CONFIG.pages.length - 1;
             const isRightPage = (pageIndex % 2 === 0);
             const isOuterCover = (pageIndex === 0 || pageIndex === lastIdx);
+            const isPage02 = (pageIndex === 2); // Contrasting dusty sage-teal paper for Page 02 cutout
 
             if (isOuterCover) {
                 const grad = ctx.createLinearGradient(0, 0, PAGE_W, PAGE_H);
@@ -1191,6 +1231,42 @@
                 }
 
                 ctx.strokeStyle = 'rgba(248, 245, 238, 0.25)';
+                ctx.lineWidth = 4;
+                ctx.strokeRect(2, 2, PAGE_W - 4, PAGE_H - 4);
+            } else if (isPage02) {
+                // Page 02: Contrasting soft dusty sage-teal paper so the off-white torn cutout pops
+                const grad = ctx.createLinearGradient(0, 0, PAGE_W, PAGE_H);
+                grad.addColorStop(0, '#D4E2DD');
+                grad.addColorStop(0.55, '#C8D8D3');
+                grad.addColorStop(1, '#BCCEC8');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+
+                ctx.save();
+                ctx.strokeStyle = 'rgba(13, 94, 87, 0.095)';
+                ctx.lineWidth = 1.2;
+                const gridSize = 48;
+                for (let gx = gridSize; gx < PAGE_W; gx += gridSize) {
+                    ctx.beginPath();
+                    ctx.moveTo(gx, 0);
+                    ctx.lineTo(gx, PAGE_H);
+                    ctx.stroke();
+                }
+                for (let gy = gridSize; gy < PAGE_H; gy += gridSize) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, gy);
+                    ctx.lineTo(PAGE_W, gy);
+                    ctx.stroke();
+                }
+                ctx.restore();
+
+                const pat = ctx.createPattern(getPaperGrainCanvas(), 'repeat');
+                if (pat) {
+                    ctx.fillStyle = pat;
+                    ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+                }
+
+                ctx.strokeStyle = 'rgba(13, 94, 87, 0.18)';
                 ctx.lineWidth = 4;
                 ctx.strokeRect(2, 2, PAGE_W - 4, PAGE_H - 4);
             } else {
@@ -1426,7 +1502,7 @@
             pageAnimState[pageIndex].lastRenderTime = 0;
         }
 
-        function renderPageCanvas(pageIndex, progress) {
+        function renderPageCanvas(pageIndex, progress, liveTimeSec = 0) {
             const entry = pageRenderers[pageIndex];
             if (!entry) return;
             const { ctx, texture } = entry;
@@ -1437,7 +1513,7 @@
             drawPaperBase(ctx, pageIndex);
 
             if (page.type === 'typo-cover') {
-                // 1. COVER PAGE: Clean "Z" (no highlighter behind Z) + bold, highly visible "Open me" tag
+                // 1. COVER PAGE: Clean "Z" + bold, highly visible "Open me" tag
                 const pCard = easeOutQuint(Math.min(1, t / 0.45));
                 const pMonogram = easeOutQuint(Math.max(0, Math.min(1, (t - 0.14) / 0.46)));
                 const pSub = easeOutQuint(Math.max(0, Math.min(1, (t - 0.50) / 0.50)));
@@ -1478,7 +1554,6 @@
                     ctx.restore();
                 }
 
-                // Clean, crisp "Z" without tiny highlight
                 ctx.save();
                 ctx.globalAlpha = pMonogram;
                 ctx.fillStyle = '#0D5E57';
@@ -1503,12 +1578,10 @@
                 }
                 ctx.restore();
 
-                // Prominent, high-contrast "Open me" cutout tab & bold marker arrow at bottom-right
                 if (page.markerNote) {
                     ctx.save();
                     ctx.globalAlpha = pSub;
 
-                    // Cream torn-paper cutout tab behind "Open me" for high contrast against sage-teal cover
                     drawTornPaperCutout(ctx, 435, 1072, 285, 86, {
                         angle: -0.04,
                         seed: 39,
@@ -1518,11 +1591,8 @@
                         shadowOffsetY: 7
                     });
                     drawMaskingTape(ctx, 465, 1080, 68, 20, -0.45, 'rgba(228, 166, 148, 0.72)', 38);
-
-                    // Coral highlighter underline beneath "Open me"
                     drawHighlighterStroke(ctx, 472, 1126, 210, 22, -0.04, 'rgba(217, 114, 87, 0.34)', pSub);
 
-                    // Large, bold hand-lettered "Open me"
                     ctx.save();
                     ctx.translate(578, 1114);
                     ctx.rotate(-0.04);
@@ -1533,18 +1603,16 @@
                     ctx.fillText(page.markerNote, 0, 0);
                     ctx.restore();
 
-                    // Bold cream/white marker arrow sweeping toward right page edge
                     drawMarkerArrow(ctx, 738, 1118, 815, 1124, 895, 1094, pSub, '#FAF7F0', 4.4);
                     ctx.restore();
                 }
 
                 ctx.restore();
             } else if (page.type === 'birthday-left') {
-                // 2. PAGE 01: Better styled "Make a wish!" without arrow
+                // 2. PAGE 01: Clean "Happy Birthday, Z!" (no highlights) + sparkling, animated "Make a wish!" CTA
                 const pTitle1 = easeOutQuint(Math.min(1, t / 0.42));
                 const pTitle2 = easeOutQuint(Math.max(0, Math.min(1, (t - 0.18) / 0.45)));
-                const pHi = Math.max(0, Math.min(1, (t - 0.36) / 0.40));
-                const pSub = easeOutQuint(Math.max(0, Math.min(1, (t - 0.54) / 0.46)));
+                const pSub = easeOutQuint(Math.max(0, Math.min(1, (t - 0.48) / 0.52)));
 
                 const cx = PAGE_W * 0.48;
                 const cy = PAGE_H * 0.46;
@@ -1562,15 +1630,13 @@
                 drawMaskingTape(ctx, 795, 233, 118, 28, 0.44, 'rgba(235, 222, 192, 0.84)', 46);
                 drawPaperclip(ctx, 725, 221, 0.18, 1.38);
 
-                drawHighlighterStroke(ctx, cx - 220, cy - 42, 440, 42, -0.02, 'rgba(228, 152, 132, 0.32)', pHi);
-                drawHighlighterStroke(ctx, cx - 265, cy + 76, 530, 44, 0.015, 'rgba(130, 198, 188, 0.34)', pHi);
-
                 ctx.save();
                 ctx.globalAlpha = 0.85 * pTitle1;
                 drawMarkerStar(ctx, cx - 210, cy - 175, 16, 0.2, '#D97257');
                 drawMarkerStar(ctx, cx + 225, cy - 150, 13, -0.3, '#0D5E57');
                 ctx.restore();
 
+                // Clean "Happy" & "Birthday, Z!" without highlighter strokes
                 ctx.save();
                 ctx.globalAlpha = pTitle1;
                 ctx.fillStyle = '#0D5E57';
@@ -1600,37 +1666,84 @@
                     ctx.restore();
                 }
 
-                // Elevated editorial "Make a wish!" cutout stamp (no arrow)
+                // Sparkling, continuously animated "Make a wish!" Call-to-Action (no highlighter stroke)
                 if (page.markerNote) {
+                    const pulse = 1 + 0.045 * Math.sin(liveTimeSec * 3.4);
+                    const tilt = -0.025 + 0.014 * Math.sin(liveTimeSec * 2.2);
+                    const badgeW = 326;
+                    const badgeH = 78;
+                    const badgeCenterY = cy + 296;
+
                     ctx.save();
                     ctx.globalAlpha = pSub;
-                    const badgeW = 310;
-                    const badgeH = 74;
-                    const badgeX = cx - badgeW / 2;
-                    const badgeY = cy + 258;
 
-                    drawTornPaperCutout(ctx, badgeX, badgeY, badgeW, badgeH, {
-                        angle: -0.025,
-                        seed: 49,
-                        fill: '#F5ECE6',
-                        roughness: 4.5,
-                        shadowBlur: 12,
-                        shadowOffsetY: 5
-                    });
-                    drawHighlighterStroke(ctx, cx - 115, badgeY + 46, 230, 18, -0.02, 'rgba(217, 114, 87, 0.28)', pSub);
+                    // Soft warm radiant glow behind the CTA badge
+                    const glowRadius = 155 + 18 * Math.sin(liveTimeSec * 3.4);
+                    const glowGrad = ctx.createRadialGradient(cx, badgeCenterY, 12, cx, badgeCenterY, glowRadius);
+                    glowGrad.addColorStop(0, 'rgba(217, 114, 87, 0.24)');
+                    glowGrad.addColorStop(0.55, 'rgba(230, 184, 108, 0.12)');
+                    glowGrad.addColorStop(1, 'rgba(217, 114, 87, 0)');
+                    ctx.fillStyle = glowGrad;
+                    ctx.beginPath();
+                    ctx.arc(cx, badgeCenterY, glowRadius, 0, Math.PI * 2);
+                    ctx.fill();
 
+                    // Pulsing cutout badge
                     ctx.save();
-                    ctx.translate(cx, badgeY + 37);
-                    ctx.rotate(-0.025);
+                    ctx.translate(cx, badgeCenterY);
+                    ctx.scale(pulse, pulse);
+                    ctx.rotate(tilt);
+
+                    drawTornPaperCutout(ctx, -badgeW / 2, -badgeH / 2, badgeW, badgeH, {
+                        angle: 0,
+                        seed: 49,
+                        fill: '#FFF9F2',
+                        roughness: 4.5,
+                        shadowBlur: 16,
+                        shadowOffsetY: 6,
+                        borderTint: 'rgba(217, 114, 87, 0.42)'
+                    });
+
                     ctx.fillStyle = '#D97257';
-                    ctx.font = '700 44px "Caveat", cursive';
+                    ctx.font = '700 46px "Caveat", cursive';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
-                    ctx.fillText(page.markerNote, 0, 0);
+                    ctx.fillText(page.markerNote, 0, 1);
                     ctx.restore();
 
-                    drawMarkerStar(ctx, badgeX - 24, badgeY + 36, 11, 0.25, '#D97257');
-                    drawMarkerStar(ctx, badgeX + badgeW + 24, badgeY + 36, 11, -0.25, '#0D5E57');
+                    // Orbiting & twinkling four-point sparkles around "Make a wish!"
+                    const sparkles = [
+                        { dx: -195, dy: -22, size: 13, speed: 3.1, phase: 0.0, color: '#D97257' },
+                        { dx: 196, dy: -24, size: 14, speed: 2.7, phase: 1.4, color: '#E09F3E' },
+                        { dx: -178, dy: 34, size: 10, speed: 3.8, phase: 2.5, color: '#149689' },
+                        { dx: 182, dy: 32, size: 11, speed: 3.4, phase: 3.9, color: '#D97257' },
+                        { dx: -95, dy: -54, size: 8.5, speed: 4.2, phase: 0.8, color: '#E09F3E' },
+                        { dx: 105, dy: -52, size: 9, speed: 3.6, phase: 2.1, color: '#149689' }
+                    ];
+
+                    sparkles.forEach((sp) => {
+                        const twinkle = 0.45 + 0.55 * Math.abs(Math.sin(liveTimeSec * sp.speed + sp.phase));
+                        const floatOffset = Math.sin(liveTimeSec * 2.2 + sp.phase) * 5;
+                        const sRadius = sp.size * (0.65 + 0.55 * twinkle);
+
+                        ctx.save();
+                        ctx.globalAlpha = pSub * (0.35 + 0.65 * twinkle);
+                        ctx.translate(cx + sp.dx, badgeCenterY + sp.dy + floatOffset);
+                        ctx.rotate(liveTimeSec * 0.9 + sp.phase);
+
+                        // Crisp 4-point star sparkle
+                        ctx.fillStyle = sp.color;
+                        ctx.beginPath();
+                        ctx.moveTo(0, -sRadius);
+                        ctx.quadraticCurveTo(0, 0, sRadius, 0);
+                        ctx.quadraticCurveTo(0, 0, 0, sRadius);
+                        ctx.quadraticCurveTo(0, 0, -sRadius, 0);
+                        ctx.quadraticCurveTo(0, 0, 0, -sRadius);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.restore();
+                    });
+
                     ctx.restore();
                 }
 
@@ -1645,7 +1758,7 @@
                     ctx.restore();
                 }
             } else if (page.type === 'animated-svg-page') {
-                // 3. PAGE 02: Clean opening illustration cutout (no marker text or arrow)
+                // 3. PAGE 02: Opening illustration cutout against contrasting dusty sage-teal paper
                 const primaryKey = page.images[0].toLowerCase();
                 const fallbackKey = page.fallbackImage ? page.fallbackImage.toLowerCase() : '';
                 const img = loadedImages[primaryKey] || (fallbackKey ? loadedImages[fallbackKey] : null);
@@ -1659,7 +1772,7 @@
                     angle: 0.018,
                     seed: 55,
                     hasBackingScrap: true,
-                    backingColor: '#D6E6E1',
+                    backingColor: '#E7B4A4',
                     tapeStyle: 'top-corners',
                     hasPaperclip: true,
                     clipSide: 'top-left'
@@ -1668,7 +1781,7 @@
                 if (page.pageNum) {
                     const numT = easeOutCubic(Math.min(1, t / 0.6));
                     ctx.save();
-                    ctx.globalAlpha = 0.55 * numT;
+                    ctx.globalAlpha = 0.62 * numT;
                     ctx.fillStyle = '#0D5E57';
                     ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
                     ctx.textAlign = 'center';
@@ -1722,7 +1835,6 @@
                     ctx.fillText(page.caption, PAGE_W / 2, capY + (1 - capT) * 14);
                     ctx.restore();
 
-                    // 4 & 6. Page 03 has no note/arrow; Page 05 points "focused 100%" directly at "Game face"
                     if (page.markerNote) {
                         if (page.arrowTarget === 'caption') {
                             ctx.save();
@@ -1818,7 +1930,6 @@
 
                     if (page.markerNote) {
                         if (page.showArrow === false) {
-                            // 5. Page 04: Clean "candid!" hand-written note with no arrow
                             ctx.save();
                             ctx.globalAlpha = capT;
                             ctx.translate(222, capY + 62);
@@ -1829,7 +1940,6 @@
                             ctx.fillText(page.markerNote, 0, 0);
                             ctx.restore();
                         } else if (page.arrowTarget === 'smile') {
-                            // 7. Page 06: Compute exact X coordinate of the word "smile" inside "...and the smile after"
                             ctx.save();
                             ctx.font = 'italic 400 48px "Instrument Serif", Georgia, serif';
                             const fullW = ctx.measureText(page.caption).width;
@@ -1877,7 +1987,7 @@
                     ctx.restore();
                 }
             } else if (page.type === 'final-wish-page') {
-                // 8a. Previous back cover moved inside as Page 07 (last photo & wish page)
+                // Page 07: Final wish & page6.jpg
                 const img = loadedImages[page.images[0].toLowerCase()];
                 const padX = 118;
                 const topY = 98;
@@ -1932,7 +2042,7 @@
                     ctx.restore();
                 }
             } else if (page.type === 'colophon-page') {
-                // 8b. Right-hand companion page (Page 08) completing the final interior spread
+                // 4. PAGE 08: Updated kicker to "For Z"
                 const pCard = easeOutQuint(Math.min(1, t / 0.55));
                 const pText = easeOutQuint(Math.max(0, Math.min(1, (t - 0.25) / 0.65)));
 
@@ -1964,9 +2074,9 @@
                 drawMarkerStar(ctx, cx, cy - 150, 15, 0.15, '#D97257');
 
                 ctx.save();
-                ctx.globalAlpha = 0.82 * pText;
+                ctx.globalAlpha = 0.88 * pText;
                 ctx.fillStyle = '#D97257';
-                ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
+                ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillText(page.kicker, cx, cy - 88);
@@ -2000,66 +2110,65 @@
                     ctx.restore();
                 }
             } else if (page.type === 'back-cover') {
-                // 8c. Dedicated Sage-Teal Back Cover stamped "2027"
-                const pCard = easeOutQuint(Math.min(1, t / 0.52));
-                const pStamp = easeOutQuint(Math.max(0, Math.min(1, (t - 0.25) / 0.65)));
+                // 5. BACK COVER: Directly stamped / debossed "2027" & "Edition 01" on the sage-teal book cover (upright, no paper/tape/paperclip)
+                const pStamp = easeOutQuint(Math.max(0, Math.min(1, t / 0.72)));
 
                 const cx = PAGE_W * 0.48;
-                const cy = PAGE_H * 0.50;
+                const cy = PAGE_H * 0.49;
 
-                // Subtle coral backing scrap & off-white editorial cutout stamp card
-                drawTornPaperCutout(ctx, 215, 435, 550, 465, {
-                    angle: -0.035,
-                    seed: 103,
-                    fill: '#E7B4A4',
-                    roughness: 7.0
-                });
-
-                ctx.save();
-                ctx.globalAlpha = Math.min(1, pCard * 1.15);
-                drawTornPaperCutout(ctx, 205, 420, 550, 465, {
-                    angle: 0.018,
-                    seed: 104,
-                    fill: '#FAF7F0',
-                    roughness: 6.0,
-                    shadowBlur: 26,
-                    shadowOffsetY: 12
-                });
-
-                drawMaskingTape(ctx, cx, 420, 152, 32, -0.03, 'rgba(235, 222, 192, 0.85)', 105);
-                drawMaskingTape(ctx, 720, 865, 112, 26, -0.52, 'rgba(154, 200, 193, 0.72)', 106);
-                drawPaperclip(ctx, 268, 416, -0.18, 1.4);
-
-                // Double-bordered vintage ink stamp box around "2027"
                 ctx.save();
                 ctx.globalAlpha = pStamp;
-                ctx.translate(cx, cy + 12);
-                ctx.rotate(-0.025);
 
-                ctx.strokeStyle = 'rgba(13, 94, 87, 0.35)';
-                ctx.lineWidth = 3;
-                ctx.strokeRect(-185, -88, 370, 176);
+                // Subtle blind-debossed / stamped double hairline border pressed into the cloth book cover
+                ctx.save();
+                ctx.translate(cx, cy);
 
-                ctx.strokeStyle = 'rgba(217, 114, 87, 0.45)';
-                ctx.lineWidth = 1.5;
-                ctx.strokeRect(-175, -78, 350, 156);
+                // Highlight bevel (bottom-right)
+                ctx.strokeStyle = 'rgba(248, 245, 238, 0.22)';
+                ctx.lineWidth = 2.5;
+                ctx.strokeRect(-193, -108, 386, 224);
 
-                if (page.subtitle) {
-                    ctx.fillStyle = '#D97257';
-                    ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText(page.subtitle, 0, -44);
-                }
+                // Recessed ink-press border (top-left)
+                ctx.strokeStyle = 'rgba(15, 58, 53, 0.46)';
+                ctx.lineWidth = 2.5;
+                ctx.strokeRect(-195, -110, 386, 224);
 
-                // Stamped "2027"
-                ctx.fillStyle = '#0D5E57';
-                ctx.font = 'italic 400 112px "Instrument Serif", Georgia, serif';
+                // Inner fine stamped rule
+                ctx.strokeStyle = 'rgba(15, 58, 53, 0.28)';
+                ctx.lineWidth = 1.2;
+                ctx.strokeRect(-184, -99, 364, 202);
+
+                // Stamped upright "2027" pressed directly into the cover
+                const yearText = (page.stamp || '2027').split('').join(' ');
+                ctx.font = '400 116px "Instrument Serif", Georgia, serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText((page.stamp || '2027').split('').join(' '), 0, 18);
-                ctx.restore();
 
+                // Subtle lower bevel highlight
+                ctx.fillStyle = 'rgba(248, 245, 238, 0.28)';
+                ctx.fillText(yearText, 1.5, -14.5);
+
+                // Deep recessed ink-stamp impression
+                ctx.fillStyle = 'rgba(13, 56, 51, 0.86)';
+                ctx.fillText(yearText, 0, -16);
+
+                // Stamped horizontal divider rule
+                ctx.fillStyle = 'rgba(248, 245, 238, 0.24)';
+                ctx.fillRect(-55, 45.5, 110, 2);
+                ctx.fillStyle = 'rgba(13, 56, 51, 0.55)';
+                ctx.fillRect(-55, 44, 110, 2);
+
+                // Stamped upright "Edition 01" below "2027"
+                const editionText = page.subtitle || 'Edition 01';
+                ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
+
+                ctx.fillStyle = 'rgba(248, 245, 238, 0.26)';
+                ctx.fillText(editionText, 1, 75);
+
+                ctx.fillStyle = 'rgba(13, 56, 51, 0.82)';
+                ctx.fillText(editionText, 0, 74);
+
+                ctx.restore();
                 ctx.restore();
             }
 
@@ -2077,7 +2186,7 @@
             texture.magFilter = THREE.LinearFilter;
 
             pageRenderers[pageIndex] = { pageIndex, canvas, ctx, texture };
-            renderPageCanvas(pageIndex, pageIndex === 0 ? 0 : 1);
+            renderPageCanvas(pageIndex, pageIndex === 0 ? 0 : 1, 0);
             return texture;
         }
 
@@ -2112,7 +2221,7 @@
                     imageColorCache[key] = col;
                     updateAdaptiveBackgroundTarget(currentState);
                 }
-                renderPageCanvas(pIdx, pageAnimState[pIdx].active ? pageAnimState[pIdx].progress : 1);
+                renderPageCanvas(pIdx, pageAnimState[pIdx].active ? pageAnimState[pIdx].progress : 1, performance.now() * 0.001);
             };
             img.onerror = () => {};
             img.src = fname;
@@ -2715,18 +2824,25 @@
             updateFireworks(dt);
 
             pageAnimState.forEach((anim, idx) => {
-                if (!anim.active || anim.startTime === null) return;
-                const elapsed = now - anim.startTime;
-                const progress = Math.min(1, elapsed / PAGE_ANIM_DURATION);
+                // Keep Page 01 ("Make a wish!" sparkle CTA) gently animating while Spread 1 is visible
+                const isLiveWishPage = (idx === 1 && currentState === 1 && zineOpened);
 
-                if (progress >= 1 || now - anim.lastRenderTime >= 32) {
+                if (anim.active && anim.startTime !== null) {
+                    const elapsed = now - anim.startTime;
+                    const progress = Math.min(1, elapsed / PAGE_ANIM_DURATION);
+
+                    if (progress >= 1 || now - anim.lastRenderTime >= 32) {
+                        anim.lastRenderTime = now;
+                        anim.progress = progress;
+                        renderPageCanvas(idx, progress, t);
+                    }
+
+                    if (progress >= 1) {
+                        anim.active = false;
+                    }
+                } else if (isLiveWishPage && now - anim.lastRenderTime >= 36) {
                     anim.lastRenderTime = now;
-                    anim.progress = progress;
-                    renderPageCanvas(idx, progress);
-                }
-
-                if (progress >= 1) {
-                    anim.active = false;
+                    renderPageCanvas(idx, anim.progress || 1, t);
                 }
             });
 
@@ -2810,6 +2926,7 @@
                             document.fonts.load('italic 400 390px "Instrument Serif"'),
                             document.fonts.load('400 128px "Instrument Serif"'),
                             document.fonts.load('italic 400 128px "Instrument Serif"'),
+                            document.fonts.load('400 116px "Instrument Serif"'),
                             document.fonts.load('italic 400 50px "Instrument Serif"'),
                             document.fonts.load('700 52px "Caveat"'),
                             document.fonts.ready
