@@ -11,7 +11,7 @@
     <!-- Editorial Serif + Clean Sans + Hand-drawn Marker Accent Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
     <!-- Three.js r128 (with automatic fallback in script if needed) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -24,13 +24,13 @@
             --coral-accent: #E85D4A;
             --marigold-accent: #F59E0B;
             --paper-grid-bg: #F3F5F3;
-            --bg-c1: #F4F7F6;
-            --bg-c2: #E8EFECEB;
-            --bg-c3: #DCE6E3;
-            --bg-glow: rgba(232, 93, 74, 0.16);
-            --bg-teal-glow: rgba(13, 94, 87, 0.24);
-            --bg-turquoise-glow: rgba(20, 184, 166, 0.22);
-            --bg-gold-glow: rgba(245, 158, 11, 0.14);
+            --bg-c1: #F3F8F6;
+            --bg-c2: #E2F0EC;
+            --bg-c3: #CFE5DF;
+            --bg-glow: rgba(232, 93, 74, 0.24);
+            --bg-teal-glow: rgba(13, 94, 87, 0.30);
+            --bg-turquoise-glow: rgba(20, 184, 166, 0.28);
+            --bg-gold-glow: rgba(245, 158, 11, 0.22);
         }
 
         * {
@@ -48,14 +48,14 @@
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--paper-grid-bg);
             background-image:
-                radial-gradient(circle at 16% 18%, var(--bg-teal-glow) 0%, transparent 50%),
-                radial-gradient(circle at 84% 20%, var(--bg-turquoise-glow) 0%, transparent 48%),
-                radial-gradient(circle at 82% 82%, var(--bg-glow) 0%, transparent 48%),
-                radial-gradient(circle at 22% 84%, var(--bg-gold-glow) 0%, transparent 45%),
+                radial-gradient(circle at 15% 18%, var(--bg-teal-glow) 0%, transparent 52%),
+                radial-gradient(circle at 86% 20%, var(--bg-turquoise-glow) 0%, transparent 50%),
+                radial-gradient(circle at 82% 84%, var(--bg-glow) 0%, transparent 52%),
+                radial-gradient(circle at 20% 82%, var(--bg-gold-glow) 0%, transparent 50%),
                 linear-gradient(to right, rgba(13, 94, 87, 0.09) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(13, 94, 87, 0.09) 1px, transparent 1px),
-                linear-gradient(to right, rgba(20, 184, 166, 0.035) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(20, 184, 166, 0.035) 1px, transparent 1px),
+                linear-gradient(to right, rgba(20, 184, 166, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(20, 184, 166, 0.04) 1px, transparent 1px),
                 radial-gradient(circle at 30% 24%, var(--bg-c1) 0%, var(--bg-c2) 58%, var(--bg-c3) 100%);
             background-size:
                 100% 100%,
@@ -151,7 +151,7 @@
         .collage-splash-card {
             position: relative;
             background: #FAF9F5;
-            padding: 2.85rem 2.25rem 2.4rem;
+            padding: 2.85rem 2.25rem 2.25rem;
             border-radius: 3px;
             box-shadow:
                 0 18px 38px -12px rgba(13, 56, 51, 0.24),
@@ -183,6 +183,25 @@
             height: 22px;
             background: rgba(232, 93, 74, 0.62);
             box-shadow: 0 2px 4px rgba(40, 35, 25, 0.12);
+        }
+
+        /* Single hand-drawn marker stroke covering ~80% of "For Z" */
+        .single-marker-stroke {
+            stroke-dasharray: 420;
+            stroke-dashoffset: 420;
+            animation: drawSingleMarker 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: 520ms;
+        }
+
+        @keyframes drawSingleMarker {
+            0% {
+                stroke-dashoffset: 420;
+                opacity: 0.4;
+            }
+            100% {
+                stroke-dashoffset: 0;
+                opacity: 1;
+            }
         }
 
         .kinetic-word {
@@ -250,9 +269,9 @@
             bottom: 8%;
             background: linear-gradient(
                 102deg,
-                rgba(20, 184, 166, 0.42) 0%,
-                rgba(45, 212, 191, 0.38) 55%,
-                rgba(245, 158, 11, 0.36) 100%
+                rgba(251, 191, 36, 0.48) 0%,
+                rgba(245, 158, 11, 0.42) 55%,
+                rgba(232, 93, 74, 0.36) 100%
             );
             border-radius: 3px 6px 4px 5px;
             transform: scaleX(0) rotate(-0.8deg);
@@ -330,18 +349,26 @@
                 <div class="splash-tape-top" aria-hidden="true"></div>
                 <div class="splash-tape-corner" aria-hidden="true"></div>
 
-                <div class="relative inline-block">
-                    <span class="absolute -inset-x-3 bottom-2 h-4 bg-[#2DD4BF]/45 -rotate-1 rounded-sm fade-up-soft" style="--d: 650ms;" aria-hidden="true"></span>
-                    <h1 class="relative font-editorial text-5xl sm:text-6xl font-medium tracking-tight text-[#0D5E57] leading-[1.08]">
+                <!-- Single Hand-Drawn Marker Highlight Covering ~80% of "For Z" -->
+                <div class="relative inline-block px-5 py-2">
+                    <svg class="absolute -inset-x-3 -inset-y-1 w-[calc(100%+1.5rem)] h-[calc(100%+0.5rem)] pointer-events-none overflow-visible" viewBox="0 0 240 100" fill="none" aria-hidden="true">
+                        <path class="single-marker-stroke"
+                              d="M 24 54 C 76 48, 148 44, 214 48"
+                              stroke="rgba(45, 212, 191, 0.46)"
+                              stroke-width="46"
+                              stroke-linecap="round"
+                              transform="rotate(-2.5 120 50)" />
+                    </svg>
+                    <h1 class="relative font-editorial text-5xl sm:text-6xl font-medium tracking-tight text-[#0D5E57] leading-[1.15]">
                         <span class="kinetic-word" style="--d: 250ms;">For</span>
-                        <span class="kinetic-word italic ml-2 text-[#149689]" style="--d: 850ms;">Z</span>
+                        <span class="kinetic-word italic ml-2 pr-2 text-[#149689]" style="--d: 380ms;">Z</span>
                     </h1>
                 </div>
 
                 <div class="h-[2.5px] bg-gradient-to-r from-[#0D5E57] via-[#14B8A6] to-[#E85D4A] rounded-full my-5 line-grow" style="--d: 1450ms;"></div>
 
                 <p class="text-sm sm:text-[15px] font-light text-[#0D5E57]/90 max-w-xs leading-relaxed fade-up-soft" style="--d: 1900ms;">
-                    A digital collage made for you<br>
+                    A digital collage made for you.<br>
                     Best experienced with sound on
                     <svg class="inline-block w-4 h-4 ml-1 -mt-0.5 text-[#149689]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-label="Headphones">
                         <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
@@ -354,9 +381,14 @@
                         style="--d: 2400ms;">
                     Tap to Open
                 </button>
+
+                <!-- Handwritten Scribble Loading Note matching the "candid!" marker style -->
+                <p class="mt-2.5 font-marker text-[19px] font-semibold text-[#E85D4A] -rotate-2 tracking-wide fade-up-soft" style="--d: 2650ms;">
+                    (it may take some time to load 🙏🏻)
+                </p>
             </div>
 
-            <p id="splash-song-label" class="mt-7 text-[10px] tracking-[0.16em] uppercase text-[#0D5E57]/75 fade-up-soft leading-relaxed" style="--d: 2800ms;">
+            <p id="splash-song-label" class="mt-6 text-[10px] tracking-[0.16em] uppercase text-[#0D5E57]/75 fade-up-soft leading-relaxed" style="--d: 2950ms;">
                 Now Playing &middot; <span class="song-marker-highlight">PRETTIEST THING I&apos;VE EVER SEEN &mdash; LANY</span>
             </p>
         </div>
@@ -390,7 +422,7 @@
     <!-- =========================================================
          ANIMATED TEAL SWIPE HINT
     ========================================================== -->
-    <div id="swipe-hint" class="fixed bottom-24 left-0 right-0 z-20 flex justify-center pointer-events-none opacity-0 transition-opacity duration-1000">
+    <div id="swipe-hint" class="fixed bottom-10 left-0 right-0 z-20 flex justify-center pointer-events-none opacity-0 transition-opacity duration-1000">
         <div class="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#FAF9F5]/90 backdrop-blur-md border border-[#149689]/35 shadow-sm">
             <span class="text-[11px] font-medium tracking-[0.16em] uppercase text-[#0D5E57]">
                 Swipe to flip
@@ -401,49 +433,6 @@
             </svg>
         </div>
     </div>
-
-    <!-- =========================================================
-         BOTTOM NAVIGATION & ZOOM CONTROLS
-    ========================================================== -->
-    <nav id="bottom-hud" class="fixed bottom-0 left-0 right-0 z-20 flex flex-col items-center px-4 safe-bottom opacity-0 transition-opacity duration-1000 pointer-events-none">
-        <div class="pointer-events-auto flex items-center gap-2 sm:gap-3 px-3 py-2 rounded-full bg-[#FAF9F5]/90 backdrop-blur-md border border-[#149689]/35 shadow-md shadow-[#0D5E57]/15">
-            <button id="prev-btn"
-                    aria-label="Previous Page"
-                    class="w-10 h-10 rounded-full flex items-center justify-center text-[#0D5E57] hover:bg-[#14B8A6]/15 hover:text-[#149689] active:scale-90 transition-all disabled:opacity-30 disabled:pointer-events-none">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
-            </button>
-
-            <div class="px-2.5 text-center min-w-[82px]">
-                <span id="page-indicator" class="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#0D5E57]">
-                    Cover
-                </span>
-            </div>
-
-            <button id="next-btn"
-                    aria-label="Next Page"
-                    class="w-10 h-10 rounded-full flex items-center justify-center text-[#0D5E57] hover:bg-[#14B8A6]/15 hover:text-[#149689] active:scale-90 transition-all disabled:opacity-30 disabled:pointer-events-none">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-            </button>
-
-            <div class="w-[1px] h-5 bg-[#149689]/25 mx-0.5"></div>
-
-            <button id="zoom-btn"
-                    aria-label="Toggle Zoom"
-                    class="px-3.5 h-10 rounded-full flex items-center gap-1.5 text-[11px] font-medium tracking-[0.12em] uppercase text-[#0D5E57] hover:bg-[#14B8A6]/20 active:scale-95 transition-all">
-                <svg id="zoom-icon" class="w-4 h-4 text-[#149689]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="7"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    <line x1="11" y1="8" x2="11" y2="14"></line>
-                    <line x1="8" y1="11" x2="14" y2="11"></line>
-                </svg>
-                <span id="zoom-label">Zoom</span>
-            </button>
-        </div>
-    </nav>
 
     <div id="toast-msg" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#0D5E57] text-[#F2EFE9] text-xs tracking-wide shadow-lg opacity-0 pointer-events-none transition-opacity duration-500"></div>
 
@@ -464,7 +453,7 @@
                     images: [],
                     kicker: "EDITION · 01",
                     monogram: "Z",
-                    subline: "A little collection of moments",
+                    subline: "Made you a little something",
                     markerNote: "Open me"
                 },
                 {
@@ -555,6 +544,19 @@
 
         function easeOutCubic(t) {
             return 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
+        }
+
+        function easeOutBack(t) {
+            const x = Math.max(0, Math.min(1, t));
+            const c1 = 1.45;
+            const c3 = c1 + 1;
+            return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+        }
+
+        function subProgress(t, start, end) {
+            if (t <= start) return 0;
+            if (t >= end) return 1;
+            return (t - start) / (end - start);
         }
 
         function showToast(text, duration = 3200) {
@@ -741,24 +743,26 @@
         }
 
         /* =========================================================================
-           ADAPTIVE PASTEL AMBIENT TINT ON GRID PAPER BACKDROP (TEAL-FORWARD)
+           ADAPTIVE DYNAMIC BACKGROUND PER SPREAD (TEAL + CORAL + MARIGOLD BLEND)
         ========================================================================= */
         const loadedImages = {};
         const imageColorCache = {};
         const pageRenderers = [];
 
-        const FALLBACK_SPREAD_COLORS = [
-            { r: 20,  g: 168, b: 152 }, // State 0: Cover (Rich Turquoise-Teal)
-            { r: 45,  g: 196, b: 178 }, // State 1: 01 - 02 (Luminous Seafoam Teal)
-            { r: 24,  g: 162, b: 156 }, // State 2: 03 - 04 (Deep Lagoon Teal)
-            { r: 56,  g: 189, b: 176 }, // State 3: 05 - 06 (Bright Aqua Teal)
-            { r: 28,  g: 154, b: 146 }, // State 4: 07 - 08 (Warm Jade Teal)
-            { r: 16,  g: 148, b: 138 }  // State 5: Back Cover 2027 (Deep Emerald Teal)
+        const FALLBACK_SPREAD_THEMES = [
+            { primary: { r: 16, g: 168, b: 152 }, accent: { r: 232, g: 93,  b: 74  }, baseMix: 0.34 },
+            { primary: { r: 20, g: 184, b: 166 }, accent: { r: 245, g: 158, b: 11  }, baseMix: 0.36 },
+            { primary: { r: 18, g: 156, b: 148 }, accent: { r: 232, g: 102, b: 84  }, baseMix: 0.38 },
+            { primary: { r: 34, g: 188, b: 174 }, accent: { r: 245, g: 148, b: 64  }, baseMix: 0.36 },
+            { primary: { r: 22, g: 158, b: 146 }, accent: { r: 228, g: 98,  b: 116 }, baseMix: 0.38 },
+            { primary: { r: 13, g: 126, b: 116 }, accent: { r: 234, g: 164, b: 58  }, baseMix: 0.36 }
         ];
 
         const ambientBg = {
-            current: { r: 20, g: 168, b: 152 },
-            target: { r: 20, g: 168, b: 152 },
+            current: { r: 16, g: 168, b: 152 },
+            target: { r: 16, g: 168, b: 152 },
+            accentCurrent: { r: 232, g: 93, b: 74 },
+            accentTarget: { r: 232, g: 93, b: 74 },
             lastCssUpdate: 0
         };
 
@@ -800,11 +804,10 @@
 
         function toDreamyPastel(r, g, b) {
             let { h, s } = rgbToHsl(r, g, b);
-            // Gently pull neutral or muddy hues toward Z's signature teal family
-            if (s < 0.14 || (h >= 34 && h <= 140)) h = 172;
-            const pastelS = Math.max(0.36, Math.min(0.56, s * 0.8 + 0.24));
-            const pastelL = 0.64;
-            return hslToRgb(h, pastelS, pastelL);
+            if (s < 0.12) h = 172;
+            const vividS = Math.max(0.46, Math.min(0.68, s * 0.85 + 0.28));
+            const vividL = 0.58;
+            return hslToRgb(h, vividS, vividL);
         }
 
         function extractPhotoColor(img) {
@@ -853,6 +856,9 @@
                 stateIndex === TOTAL_STATES - 1 ? [lastPageIdx] :
                 [stateIndex * 2 - 1, stateIndex * 2];
 
+            const theme = FALLBACK_SPREAD_THEMES[stateIndex] || FALLBACK_SPREAD_THEMES[0];
+            ambientBg.accentTarget = { ...theme.accent };
+
             const sampled = [];
             visiblePages.forEach((pIdx) => {
                 const page = CONFIG.pages[pIdx];
@@ -870,34 +876,47 @@
                     b: acc.b + c.b / sampled.length
                 }), { r: 0, g: 0, b: 0 });
                 const photoTint = toDreamyPastel(avg.r, avg.g, avg.b);
-                // Blend photo tint with Z's signature teal so teal always anchors the mood
                 ambientBg.target = {
-                    r: Math.round(photoTint.r * 0.55 + 20 * 0.45),
-                    g: Math.round(photoTint.g * 0.55 + 174 * 0.45),
-                    b: Math.round(photoTint.b * 0.55 + 162 * 0.45)
+                    r: Math.round(photoTint.r * 0.62 + theme.primary.r * 0.38),
+                    g: Math.round(photoTint.g * 0.62 + theme.primary.g * 0.38),
+                    b: Math.round(photoTint.b * 0.62 + theme.primary.b * 0.38)
                 };
             } else {
-                const fb = FALLBACK_SPREAD_COLORS[stateIndex] || FALLBACK_SPREAD_COLORS[0];
-                ambientBg.target = { ...fb };
+                ambientBg.target = { ...theme.primary };
             }
         }
 
         function stepAdaptiveBackground(now) {
-            ambientBg.current.r += (ambientBg.target.r - ambientBg.current.r) * 0.025;
-            ambientBg.current.g += (ambientBg.target.g - ambientBg.current.g) * 0.025;
-            ambientBg.current.b += (ambientBg.target.b - ambientBg.current.b) * 0.025;
+            ambientBg.current.r += (ambientBg.target.r - ambientBg.current.r) * 0.045;
+            ambientBg.current.g += (ambientBg.target.g - ambientBg.current.g) * 0.045;
+            ambientBg.current.b += (ambientBg.target.b - ambientBg.current.b) * 0.045;
 
-            if (now - ambientBg.lastCssUpdate > 36) {
+            ambientBg.accentCurrent.r += (ambientBg.accentTarget.r - ambientBg.accentCurrent.r) * 0.045;
+            ambientBg.accentCurrent.g += (ambientBg.accentTarget.g - ambientBg.accentCurrent.g) * 0.045;
+            ambientBg.accentCurrent.b += (ambientBg.accentTarget.b - ambientBg.accentCurrent.b) * 0.045;
+
+            if (now - ambientBg.lastCssUpdate > 32) {
                 ambientBg.lastCssUpdate = now;
                 const root = document.documentElement;
                 const r = Math.round(ambientBg.current.r);
                 const g = Math.round(ambientBg.current.g);
                 const b = Math.round(ambientBg.current.b);
 
-                root.style.setProperty('--bg-c1', mixRgb([244, 247, 246], ambientBg.current, 0.16));
-                root.style.setProperty('--bg-c2', mixRgb([232, 239, 236], ambientBg.current, 0.24));
-                root.style.setProperty('--bg-c3', mixRgb([220, 230, 227], ambientBg.current, 0.32));
-                root.style.setProperty('--bg-teal-glow', `rgba(${r}, ${g}, ${b}, 0.28)`);
+                const ar = Math.round(ambientBg.accentCurrent.r);
+                const ag = Math.round(ambientBg.accentCurrent.g);
+                const ab = Math.round(ambientBg.accentCurrent.b);
+
+                const c1Base = mixRgb([245, 247, 246], ambientBg.current, 0.22);
+                const c2Base = mixRgb([232, 239, 237], ambientBg.current, 0.34);
+                const c3Base = mixRgb([218, 229, 226], ambientBg.current, 0.44);
+
+                root.style.setProperty('--bg-c1', c1Base);
+                root.style.setProperty('--bg-c2', c2Base);
+                root.style.setProperty('--bg-c3', c3Base);
+                root.style.setProperty('--bg-teal-glow', `rgba(${r}, ${g}, ${b}, 0.34)`);
+                root.style.setProperty('--bg-turquoise-glow', `rgba(${r}, ${g}, ${b}, 0.24)`);
+                root.style.setProperty('--bg-glow', `rgba(${ar}, ${ag}, ${ab}, 0.28)`);
+                root.style.setProperty('--bg-gold-glow', `rgba(${ar}, ${ag}, ${ab}, 0.18)`);
 
                 if (rimLight) {
                     rimLight.color.setRGB(r / 255, g / 255, b / 255);
@@ -907,7 +926,7 @@
 
         /* =========================================================================
            MIXED-MEDIA COLLAGE PRIMITIVES:
-           TORN PAPER EDGES, MASKING TAPE, PAPERCLIPS, MARKER ARROWS & HIGHLIGHTERS
+           TORN PAPER EDGES, MASKING TAPE, PAPERCLIPS, MARKER ARROWS & HANDWRITING
         ========================================================================= */
         const PAGE_W = 1024;
         const PAGE_H = 1365;
@@ -1105,7 +1124,7 @@
             ctx.restore();
         }
 
-        function drawHighlighterStroke(ctx, x, y, w, h, angleRad, color = 'rgba(130, 198, 188, 0.36)', progress = 1) {
+        function drawHighlighterStroke(ctx, x, y, w, h, angleRad, color = 'rgba(251, 191, 36, 0.42)', progress = 1) {
             const p = easeOutQuint(progress);
             if (p <= 0.01) return;
 
@@ -1127,6 +1146,37 @@
             ctx.fillStyle = color.replace(/0\.\d+\)/, '0.22)');
             ctx.fillRect(-3, -h / 2, 7, h);
 
+            ctx.restore();
+        }
+
+        // Progressive left-to-right handwritten text reveal (like someone writing it onto the paper)
+        function drawHandwrittenRevealText(ctx, text, centerX, centerY, progress, options = {}) {
+            const p = easeOutCubic(progress);
+            if (p <= 0.01 || !text) return;
+
+            const {
+                font = 'italic 400 50px "Instrument Serif", Georgia, serif',
+                fillStyle = '#0D5E57',
+                align = 'center',
+                maxBoxWidth = 760
+            } = options;
+
+            ctx.save();
+            ctx.font = font;
+            const measuredW = Math.min(maxBoxWidth, ctx.measureText(text).width + 44);
+            const leftEdge = align === 'center' ? centerX - measuredW / 2 :
+                             align === 'right'  ? centerX - measuredW : centerX - 16;
+
+            // Clip mask wipes smoothly left-to-right with a subtle pen nib glide
+            ctx.beginPath();
+            ctx.rect(leftEdge, centerY - 68, measuredW * p, 136);
+            ctx.clip();
+
+            ctx.globalAlpha = Math.min(1, p * 1.35);
+            ctx.fillStyle = fillStyle;
+            ctx.textAlign = align;
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, centerX, centerY + (1 - p) * 4);
             ctx.restore();
         }
 
@@ -1212,7 +1262,6 @@
             const isPage02 = (pageIndex === 2);
 
             if (isOuterCover) {
-                // Rich deep teal book cover matching the signature "Z" color (#0D5E57)
                 const grad = ctx.createLinearGradient(0, 0, PAGE_W, PAGE_H);
                 grad.addColorStop(0, '#12736B');
                 grad.addColorStop(0.5, '#0D5E57');
@@ -1250,7 +1299,6 @@
                 ctx.lineWidth = 4;
                 ctx.strokeRect(2, 2, PAGE_W - 4, PAGE_H - 4);
             } else if (isPage02) {
-                // Page 02: Contrasting soft aqua-teal paper so the off-white torn cutout pops
                 const grad = ctx.createLinearGradient(0, 0, PAGE_W, PAGE_H);
                 grad.addColorStop(0, '#CBE2DC');
                 grad.addColorStop(0.55, '#BDD8D1');
@@ -1380,7 +1428,9 @@
         }
 
         /* =========================================================================
-           LAYERED TORN-EDGE PHOTO CUTOUT RENDERER (WITH BACKING SCRAPS & TAPE)
+           TACTILE "STICKING PHOTO ONTO PAPER" RENDERER
+           Stage 1: Backing paper & photo cutout land onto the page with gentle settle
+           Stage 2: Masking tape strips press down onto the corners after photo lands
         ========================================================================= */
         function drawCollagePhoto(ctx, img, x, y, w, h, animT, opts = {}) {
             const {
@@ -1393,23 +1443,41 @@
                 clipSide = 'top-right'
             } = opts;
 
-            const p = easeOutQuint(animT);
-            const scale = 1.03 - 0.03 * p;
-            const yShift = (1 - p) * 16;
+            const tClamped = Math.max(0, Math.min(1, animT));
+            if (tClamped <= 0.005) return;
+
+            // Photo placement phase (0 -> 0.72) + Tape press-down phase (0.58 -> 1.0)
+            const stickT = subProgress(tClamped, 0.0, 0.72);
+            const tapeT = subProgress(tClamped, 0.58, 1.0);
+
+            const p = easeOutBack(stickT);
+            const alphaP = easeOutCubic(Math.min(1, stickT * 2.2));
+            const tapeP = easeOutQuint(tapeT);
+
+            // Feels like a hand placing the cutout onto the page: drops from slightly elevated + tilted, then presses flat
+            const placeScale = 1.09 - 0.09 * p;
+            const yShift = (1 - p) * -32;
+            const xShift = (1 - p) * (angle < 0 ? -14 : 14);
+            const dynamicAngle = angle + (1 - p) * (angle < 0 ? -0.065 : 0.065);
+
             const cx = x + w / 2;
             const cy = y + h / 2;
 
             ctx.save();
-            ctx.globalAlpha = Math.min(1, p * 1.15);
+            ctx.globalAlpha = alphaP;
+
+            ctx.translate(cx + xShift, cy + yShift);
+            ctx.scale(placeScale, placeScale);
+            ctx.translate(-cx, -cy);
 
             if (hasBackingScrap) {
                 drawTornPaperCutout(ctx, x - 14, y + 12, w + 22, h + 18, {
-                    angle: angle * -0.85 + 0.028,
+                    angle: dynamicAngle * -0.85 + 0.028,
                     seed: seed + 41,
                     fill: backingColor,
                     roughness: 7.5,
-                    shadowBlur: 18,
-                    shadowOffsetY: 8
+                    shadowBlur: 18 + (1 - p) * 14,
+                    shadowOffsetY: 8 + (1 - p) * 10
                 });
             }
 
@@ -1421,18 +1489,18 @@
             const frameH = h + matPad + bottomPad;
 
             drawTornPaperCutout(ctx, frameX, frameY, frameW, frameH, {
-                angle,
+                angle: dynamicAngle,
                 seed,
                 fill: '#FCFBF7',
                 roughness: 6.5,
-                shadowBlur: 24,
-                shadowOffsetY: 11,
+                shadowBlur: 24 + (1 - p) * 16,
+                shadowOffsetY: 11 + (1 - p) * 12,
                 borderTint: 'rgba(13, 94, 87, 0.22)'
             });
 
             ctx.save();
             ctx.translate(cx, cy);
-            ctx.rotate(angle);
+            ctx.rotate(dynamicAngle);
             ctx.translate(-cx, -cy);
 
             ctx.beginPath();
@@ -1450,14 +1518,14 @@
                 const boxRatio = w / h;
                 let drawW, drawH;
                 if (imgRatio > boxRatio) {
-                    drawH = h * scale;
+                    drawH = h;
                     drawW = drawH * imgRatio;
                 } else {
-                    drawW = w * scale;
+                    drawW = w;
                     drawH = drawW / imgRatio;
                 }
                 const dx = x + (w - drawW) / 2;
-                const dy = y + (h - drawH) / 2 + yShift;
+                const dy = y + (h - drawH) / 2;
                 ctx.drawImage(img, dx, dy, drawW, drawH);
             } else {
                 const phGrad = ctx.createLinearGradient(x, y, x + w, y + h);
@@ -1476,46 +1544,73 @@
             ctx.strokeStyle = 'rgba(13, 94, 87, 0.18)';
             ctx.lineWidth = 2;
             ctx.strokeRect(x, y, w, h);
-
-            if (tapeStyle === 'top-corners') {
-                drawMaskingTape(ctx, frameX + 26, frameY + 10, 118, 30, -0.52, 'rgba(20, 184, 166, 0.62)', seed + 3);
-                drawMaskingTape(ctx, frameX + frameW - 26, frameY + 12, 114, 28, 0.48, 'rgba(251, 191, 36, 0.64)', seed + 9);
-            } else if (tapeStyle === 'diagonal') {
-                drawMaskingTape(ctx, frameX + frameW - 28, frameY + 10, 120, 30, 0.54, 'rgba(20, 184, 166, 0.62)', seed + 5);
-                drawMaskingTape(ctx, frameX + 28, frameY + frameH - 12, 116, 28, 0.46, 'rgba(232, 93, 74, 0.58)', seed + 12);
-            } else if (tapeStyle === 'top-center') {
-                drawMaskingTape(ctx, cx, frameY + 2, 148, 32, -0.04, 'rgba(20, 184, 166, 0.64)', seed + 7);
-            }
-
-            if (hasPaperclip) {
-                if (clipSide === 'top-left') {
-                    drawPaperclip(ctx, frameX + 58, frameY + 6, -0.18, 1.35);
-                } else {
-                    drawPaperclip(ctx, frameX + frameW - 64, frameY + 6, 0.22, 1.35);
-                }
-            }
-
             ctx.restore();
+
+            // Masking tape & clip press down right after the photo lands on the paper
+            if (tapeP > 0.02) {
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(dynamicAngle);
+                ctx.translate(-cx, -cy);
+                ctx.globalAlpha = alphaP * tapeP;
+
+                const tapeScale = 1.12 - 0.12 * tapeP;
+                function drawPressedTape(tcx, tcy, tw, th, tang, tcol, tseed) {
+                    ctx.save();
+                    ctx.translate(tcx, tcy);
+                    ctx.scale(tapeScale, tapeScale);
+                    drawMaskingTape(ctx, 0, 0, tw, th, tang, tcol, tseed);
+                    ctx.restore();
+                }
+
+                if (tapeStyle === 'top-corners') {
+                    drawPressedTape(frameX + 26, frameY + 10, 118, 30, -0.52, 'rgba(20, 184, 166, 0.62)', seed + 3);
+                    drawPressedTape(frameX + frameW - 26, frameY + 12, 114, 28, 0.48, 'rgba(251, 191, 36, 0.64)', seed + 9);
+                } else if (tapeStyle === 'diagonal') {
+                    drawPressedTape(frameX + frameW - 28, frameY + 10, 120, 30, 0.54, 'rgba(20, 184, 166, 0.62)', seed + 5);
+                    drawPressedTape(frameX + 28, frameY + frameH - 12, 116, 28, 0.46, 'rgba(232, 93, 74, 0.58)', seed + 12);
+                } else if (tapeStyle === 'top-center') {
+                    drawPressedTape(cx, frameY + 2, 148, 32, -0.04, 'rgba(20, 184, 166, 0.64)', seed + 7);
+                }
+
+                if (hasPaperclip) {
+                    if (clipSide === 'top-left') {
+                        drawPaperclip(ctx, frameX + 58, frameY + 6, -0.18, 1.35);
+                    } else {
+                        drawPaperclip(ctx, frameX + frameW - 64, frameY + 6, 0.22, 1.35);
+                    }
+                }
+                ctx.restore();
+            }
+
             ctx.restore();
         }
 
         /* =========================================================================
-           PER-PAGE EDITORIAL COLLAGE REVEAL ANIMATION STATE
+           PER-PAGE SEQUENTIAL CHOREOGRAPHY:
+           1. Left page lays down its photos one by one, then writes its text below
+           2. Right page waits until left page finishes laying out, then sticks its photos
+              one by one and writes its text below
         ========================================================================= */
-        const PAGE_ANIM_DURATION = 2200;
+        const SPREAD_ANIM_DURATION = 4200;
+        const COVER_ANIM_DURATION = 2200;
+
         const pageAnimState = CONFIG.pages.map(() => ({
             startTime: null,
+            duration: SPREAD_ANIM_DURATION,
             progress: 0,
             active: false,
             lastRenderTime: 0
         }));
 
-        function triggerPageAnimation(pageIndex) {
+        function triggerPageAnimation(pageIndex, duration = SPREAD_ANIM_DURATION, initialProgress = 0) {
             if (pageIndex < 0 || pageIndex >= pageAnimState.length) return;
             pageAnimState[pageIndex].startTime = performance.now();
-            pageAnimState[pageIndex].progress = 0;
+            pageAnimState[pageIndex].duration = duration;
+            pageAnimState[pageIndex].progress = initialProgress;
             pageAnimState[pageIndex].active = true;
             pageAnimState[pageIndex].lastRenderTime = 0;
+            renderPageCanvas(pageIndex, initialProgress, performance.now() * 0.001);
         }
 
         function renderPageCanvas(pageIndex, progress, liveTimeSec = 0) {
@@ -1529,10 +1624,11 @@
             drawPaperBase(ctx, pageIndex);
 
             if (page.type === 'typo-cover') {
-                // 1. COVER PAGE: Deep signature teal cover (#0D5E57) with turquoise & coral collage layers
-                const pCard = easeOutQuint(Math.min(1, t / 0.45));
-                const pMonogram = easeOutQuint(Math.max(0, Math.min(1, (t - 0.14) / 0.46)));
-                const pSub = easeOutQuint(Math.max(0, Math.min(1, (t - 0.50) / 0.50)));
+                // COVER PAGE: Deep signature teal cover (#0D5E57) with turquoise & coral collage layers
+                const pCard = easeOutQuint(subProgress(t, 0.0, 0.45));
+                const pMonogram = easeOutQuint(subProgress(t, 0.14, 0.60));
+                const pSub = easeOutQuint(subProgress(t, 0.50, 1.0));
+                const pSticky = easeOutQuint(subProgress(t, 0.32, 0.78));
 
                 const cx = PAGE_W * 0.53;
                 const cy = PAGE_H * 0.48;
@@ -1555,14 +1651,16 @@
                     shadowOffsetY: 14
                 });
 
+                drawMaskingTape(ctx, 210, 290, 134, 30, -0.54, 'rgba(236, 224, 194, 0.86)', 30);
                 drawMaskingTape(ctx, cx, 270, 175, 36, -0.03, 'rgba(20, 184, 166, 0.66)', 31);
-                drawMaskingTape(ctx, 815, 990, 125, 30, -0.58, 'rgba(232, 93, 74, 0.64)', 32);
-                drawPaperclip(ctx, 255, 267, -0.22, 1.45);
+                drawMaskingTape(ctx, 835, 286, 128, 28, 0.52, 'rgba(251, 191, 36, 0.72)', 33);
+                drawMaskingTape(ctx, 218, 988, 122, 28, 0.56, 'rgba(20, 184, 166, 0.58)', 34);
+                drawMaskingTape(ctx, 815, 990, 132, 30, -0.58, 'rgba(232, 93, 74, 0.64)', 32);
 
                 if (page.kicker) {
                     ctx.save();
                     ctx.globalAlpha = 0.95 * pCard;
-                    ctx.fillStyle = '#149689';
+                    ctx.fillStyle = '#E85D4A';
                     ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
@@ -1570,14 +1668,13 @@
                     ctx.restore();
                 }
 
-                // Signature Deep Teal "Z"
                 ctx.save();
                 ctx.globalAlpha = pMonogram;
                 ctx.fillStyle = '#0D5E57';
-                ctx.font = 'italic 400 390px "Instrument Serif", Georgia, serif';
+                ctx.font = '400 370px "Boogaloo", cursive';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(page.monogram || 'Z', cx - 6, cy - 10 + (1 - pMonogram) * 24);
+                ctx.fillText(page.monogram || 'Z', cx, cy - 10 + (1 - pMonogram) * 24);
                 ctx.restore();
 
                 ctx.save();
@@ -1595,6 +1692,90 @@
                 }
                 ctx.restore();
 
+                // Realistic sticky note pinned to the cover with gesture instructions
+                if (pSticky > 0.01) {
+                    const noteX = 82;
+                    const noteY = 1030;
+                    const noteW = 342;
+                    const noteH = 190;
+
+                    ctx.save();
+                    ctx.globalAlpha = pSticky;
+                    ctx.translate(noteX + noteW / 2, noteY + noteH / 2 + (1 - pSticky) * 18);
+                    ctx.rotate(-0.035);
+                    ctx.translate(-(noteX + noteW / 2), -(noteY + noteH / 2));
+
+                    // Sticky note paper body with soft drop shadow
+                    ctx.save();
+                    ctx.shadowColor = 'rgba(4, 28, 25, 0.34)';
+                    ctx.shadowBlur = 18;
+                    ctx.shadowOffsetX = 3;
+                    ctx.shadowOffsetY = 9;
+                    ctx.fillStyle = '#FDE68A';
+                    ctx.fillRect(noteX, noteY, noteW, noteH);
+                    ctx.restore();
+
+                    // Top adhesive band strip
+                    ctx.fillStyle = 'rgba(245, 158, 11, 0.42)';
+                    ctx.fillRect(noteX, noteY, noteW, 30);
+
+                    // Subtle paper grain & warm border tint
+                    const pat = ctx.createPattern(getPaperGrainCanvas(), 'repeat');
+                    if (pat) {
+                        ctx.save();
+                        ctx.globalAlpha = 0.55;
+                        ctx.fillStyle = pat;
+                        ctx.fillRect(noteX, noteY, noteW, noteH);
+                        ctx.restore();
+                    }
+                    ctx.strokeStyle = 'rgba(180, 120, 20, 0.25)';
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeRect(noteX, noteY, noteW, noteH);
+
+                    // Handwritten instructions neatly placed inside the sticky note
+                    const textLeft = noteX + 20;
+                    const contentTop = noteY + 72;
+                    const lineGap = 54;
+
+                    ctx.fillStyle = '#0D5E57';
+                    ctx.font = '600 26px "Caveat", cursive';
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('• Swipe to move through the pages', textLeft, contentTop);
+                    ctx.fillText('• Pinch to zoom', textLeft, contentTop + lineGap);
+
+                    ctx.restore();
+                }
+
+                if (page.markerNote) {
+                    ctx.save();
+                    ctx.globalAlpha = pSub;
+
+                    drawTornPaperCutout(ctx, 456, 1072, 275, 86, {
+                        angle: -0.04,
+                        seed: 39,
+                        fill: '#FFFDF8',
+                        roughness: 4.5,
+                        shadowBlur: 16,
+                        shadowOffsetY: 7
+                    });
+                    drawMaskingTape(ctx, 484, 1080, 68, 20, -0.45, 'rgba(232, 93, 74, 0.78)', 38);
+                    drawHighlighterStroke(ctx, 490, 1126, 205, 22, -0.04, 'rgba(251, 191, 36, 0.44)', pSub);
+
+                    ctx.save();
+                    ctx.translate(592, 1114);
+                    ctx.rotate(-0.04);
+                    ctx.fillStyle = '#0D5E57';
+                    ctx.font = '700 52px "Caveat", cursive';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(page.markerNote, 0, 0);
+                    ctx.restore();
+
+                    drawMarkerArrow(ctx, 746, 1118, 820, 1124, 898, 1094, pSub, '#FDE68A', 4.6);
+                    ctx.restore();
+                }
+
                 if (page.markerNote) {
                     ctx.save();
                     ctx.globalAlpha = pSub;
@@ -1602,13 +1783,13 @@
                     drawTornPaperCutout(ctx, 435, 1072, 285, 86, {
                         angle: -0.04,
                         seed: 39,
-                        fill: '#FAF9F5',
+                        fill: '#FFFDF8',
                         roughness: 4.5,
                         shadowBlur: 16,
                         shadowOffsetY: 7
                     });
-                    drawMaskingTape(ctx, 465, 1080, 68, 20, -0.45, 'rgba(232, 93, 74, 0.72)', 38);
-                    drawHighlighterStroke(ctx, 472, 1126, 210, 22, -0.04, 'rgba(45, 212, 191, 0.42)', pSub);
+                    drawMaskingTape(ctx, 465, 1080, 68, 20, -0.45, 'rgba(232, 93, 74, 0.78)', 38);
+                    drawHighlighterStroke(ctx, 472, 1126, 210, 22, -0.04, 'rgba(251, 191, 36, 0.44)', pSub);
 
                     ctx.save();
                     ctx.translate(578, 1114);
@@ -1620,71 +1801,69 @@
                     ctx.fillText(page.markerNote, 0, 0);
                     ctx.restore();
 
-                    drawMarkerArrow(ctx, 738, 1118, 815, 1124, 895, 1094, pSub, '#99F6E4', 4.6);
+                    drawMarkerArrow(ctx, 738, 1118, 815, 1124, 895, 1094, pSub, '#FDE68A', 4.6);
                     ctx.restore();
                 }
 
                 ctx.restore();
             } else if (page.type === 'birthday-left') {
-                // 2. PAGE 01: Clean "Happy Birthday, Z!" (no highlights) + vibrant sparkling "Make a wish!" CTA
-                const pTitle1 = easeOutQuint(Math.min(1, t / 0.42));
-                const pTitle2 = easeOutQuint(Math.max(0, Math.min(1, (t - 0.18) / 0.45)));
-                const pSub = easeOutQuint(Math.max(0, Math.min(1, (t - 0.48) / 0.52)));
+                // SPREAD 1 LEFT (Page 01): Card & greeting appear first (0.0 -> 0.48), then "Make a wish!" sparkles on
+                const pCard = easeOutQuint(subProgress(t, 0.04, 0.24));
+                const pTitle1 = subProgress(t, 0.14, 0.34);
+                const pTitle2 = subProgress(t, 0.26, 0.46);
+                const pSub = subProgress(t, 0.38, 0.54);
+                const pWish = easeOutQuint(subProgress(t, 0.48, 0.64));
 
                 const cx = PAGE_W * 0.48;
                 const cy = PAGE_H * 0.46;
 
-                drawTornPaperCutout(ctx, 115, 225, 755, 860, {
-                    angle: -0.016,
-                    seed: 44,
-                    fill: '#FCFBF7',
-                    roughness: 6.2,
-                    shadowBlur: 22,
-                    shadowOffsetY: 10
-                });
-
-                drawMaskingTape(ctx, 185, 230, 124, 30, -0.45, 'rgba(20, 184, 166, 0.65)', 45);
-                drawMaskingTape(ctx, 795, 233, 118, 28, 0.44, 'rgba(251, 191, 36, 0.68)', 46);
-                drawPaperclip(ctx, 725, 221, 0.18, 1.38);
-
-                ctx.save();
-                ctx.globalAlpha = 0.92 * pTitle1;
-                drawMarkerStar(ctx, cx - 210, cy - 175, 17, 0.2, '#14B8A6');
-                drawMarkerStar(ctx, cx + 225, cy - 150, 15, -0.3, '#E85D4A');
-                ctx.restore();
-
-                // Clean "Happy" & "Birthday, Z!" without highlighter strokes
-                ctx.save();
-                ctx.globalAlpha = pTitle1;
-                ctx.fillStyle = '#0D5E57';
-                ctx.font = '400 128px "Instrument Serif", Georgia, serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(page.titleLine1, cx, cy - 58 + (1 - pTitle1) * 20);
-                ctx.restore();
-
-                ctx.save();
-                ctx.globalAlpha = pTitle2;
-                ctx.fillStyle = '#149689';
-                ctx.font = 'italic 400 128px "Instrument Serif", Georgia, serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(page.titleLine2, cx, cy + 62 + (1 - pTitle2) * 20);
-                ctx.restore();
-
-                if (page.subline) {
+                if (pCard > 0.01) {
                     ctx.save();
-                    ctx.globalAlpha = 0.84 * pSub;
-                    ctx.fillStyle = '#0D5E57';
-                    ctx.font = '400 24px "Plus Jakarta Sans", sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText(page.subline, cx, cy + 182 + (1 - pSub) * 12);
+                    ctx.globalAlpha = pCard;
+                    drawTornPaperCutout(ctx, 115, 225, 755, 860, {
+                        angle: -0.016,
+                        seed: 44,
+                        fill: '#FCFBF7',
+                        roughness: 6.2,
+                        shadowBlur: 22,
+                        shadowOffsetY: 10
+                    });
+
+                    drawMaskingTape(ctx, 185, 230, 124, 30, -0.45, 'rgba(20, 184, 166, 0.65)', 45);
+                    drawMaskingTape(ctx, 795, 233, 118, 28, 0.44, 'rgba(251, 191, 36, 0.68)', 46);
+                    drawPaperclip(ctx, 725, 221, 0.18, 1.38);
+
+                    ctx.save();
+                    ctx.globalAlpha = 0.92 * pCard;
+                    drawMarkerStar(ctx, cx - 210, cy - 175, 17, 0.2, '#14B8A6');
+                    drawMarkerStar(ctx, cx + 225, cy - 150, 15, -0.3, '#E85D4A');
+                    ctx.restore();
                     ctx.restore();
                 }
 
-                // Sparkling, continuously animated "Make a wish!" Call-to-Action (no highlighter stroke)
-                if (page.markerNote) {
+                // Handwritten reveal for "Happy" and "Birthday, Z!"
+                drawHandwrittenRevealText(ctx, page.titleLine1, cx, cy - 58, pTitle1, {
+                    font: '400 128px "Instrument Serif", Georgia, serif',
+                    fillStyle: '#0D5E57',
+                    maxBoxWidth: 680
+                });
+
+                drawHandwrittenRevealText(ctx, page.titleLine2, cx, cy + 62, pTitle2, {
+                    font: 'italic 400 128px "Instrument Serif", Georgia, serif',
+                    fillStyle: '#E85D4A',
+                    maxBoxWidth: 720
+                });
+
+                if (page.subline) {
+                    drawHandwrittenRevealText(ctx, page.subline, cx, cy + 182, pSub, {
+                        font: '400 24px "Plus Jakarta Sans", sans-serif',
+                        fillStyle: 'rgba(13, 94, 87, 0.86)',
+                        maxBoxWidth: 640
+                    });
+                }
+
+                // Sparkling, continuously animated "Make a wish!" Call-to-Action
+                if (page.markerNote && pWish > 0.01) {
                     const pulse = 1 + 0.045 * Math.sin(liveTimeSec * 3.4);
                     const tilt = -0.025 + 0.014 * Math.sin(liveTimeSec * 2.2);
                     const badgeW = 326;
@@ -1692,20 +1871,19 @@
                     const badgeCenterY = cy + 296;
 
                     ctx.save();
-                    ctx.globalAlpha = pSub;
+                    ctx.globalAlpha = pWish;
 
-                    // Luminous turquoise-teal & warm gold glow behind the CTA badge
-                    const glowRadius = 165 + 20 * Math.sin(liveTimeSec * 3.4);
+                    const glowRadius = 175 + 22 * Math.sin(liveTimeSec * 3.4);
                     const glowGrad = ctx.createRadialGradient(cx, badgeCenterY, 12, cx, badgeCenterY, glowRadius);
-                    glowGrad.addColorStop(0, 'rgba(20, 184, 166, 0.34)');
-                    glowGrad.addColorStop(0.5, 'rgba(245, 158, 11, 0.18)');
+                    glowGrad.addColorStop(0, 'rgba(232, 93, 74, 0.34)');
+                    glowGrad.addColorStop(0.45, 'rgba(245, 158, 11, 0.26)');
+                    glowGrad.addColorStop(0.78, 'rgba(20, 184, 166, 0.16)');
                     glowGrad.addColorStop(1, 'rgba(20, 184, 166, 0)');
                     ctx.fillStyle = glowGrad;
                     ctx.beginPath();
                     ctx.arc(cx, badgeCenterY, glowRadius, 0, Math.PI * 2);
                     ctx.fill();
 
-                    // Pulsing cutout badge
                     ctx.save();
                     ctx.translate(cx, badgeCenterY);
                     ctx.scale(pulse, pulse);
@@ -1714,21 +1892,20 @@
                     drawTornPaperCutout(ctx, -badgeW / 2, -badgeH / 2, badgeW, badgeH, {
                         angle: 0,
                         seed: 49,
-                        fill: '#F0FDFA',
+                        fill: '#FFFBF5',
                         roughness: 4.5,
                         shadowBlur: 18,
                         shadowOffsetY: 6,
-                        borderTint: 'rgba(20, 150, 137, 0.55)'
+                        borderTint: 'rgba(232, 93, 74, 0.62)'
                     });
 
-                    ctx.fillStyle = '#0D5E57';
+                    ctx.fillStyle = '#E85D4A';
                     ctx.font = '700 46px "Caveat", cursive';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
                     ctx.fillText(page.markerNote, 0, 1);
                     ctx.restore();
 
-                    // Orbiting & twinkling four-point sparkles around "Make a wish!"
                     const sparkles = [
                         { dx: -195, dy: -22, size: 13.5, speed: 3.1, phase: 0.0, color: '#14B8A6' },
                         { dx: 196, dy: -24, size: 14.5, speed: 2.7, phase: 1.4, color: '#E85D4A' },
@@ -1744,7 +1921,7 @@
                         const sRadius = sp.size * (0.65 + 0.55 * twinkle);
 
                         ctx.save();
-                        ctx.globalAlpha = pSub * (0.35 + 0.65 * twinkle);
+                        ctx.globalAlpha = pWish * (0.35 + 0.65 * twinkle);
                         ctx.translate(cx + sp.dx, badgeCenterY + sp.dy + floatOffset);
                         ctx.rotate(liveTimeSec * 0.9 + sp.phase);
 
@@ -1764,8 +1941,9 @@
                 }
 
                 if (page.pageNum) {
+                    const numT = easeOutCubic(subProgress(t, 0.44, 0.56));
                     ctx.save();
-                    ctx.globalAlpha = 0.55 * pSub;
+                    ctx.globalAlpha = 0.55 * numT;
                     ctx.fillStyle = '#0D5E57';
                     ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
                     ctx.textAlign = 'center';
@@ -1774,7 +1952,7 @@
                     ctx.restore();
                 }
             } else if (page.type === 'animated-svg-page') {
-                // 3. PAGE 02: Opening illustration cutout against contrasting teal paper
+                // SPREAD 1 RIGHT (Page 02): Sticks the illustration onto the right page after Page 01 finishes
                 const primaryKey = page.images[0].toLowerCase();
                 const fallbackKey = page.fallbackImage ? page.fallbackImage.toLowerCase() : '';
                 const img = loadedImages[primaryKey] || (fallbackKey ? loadedImages[fallbackKey] : null);
@@ -1784,7 +1962,8 @@
                 const boxW = PAGE_W - padX * 2;
                 const boxH = PAGE_H - 255;
 
-                drawCollagePhoto(ctx, img, padX, topY, boxW, boxH, Math.min(1, t / 0.85), {
+                const photoT = subProgress(t, 0.54, 0.92);
+                drawCollagePhoto(ctx, img, padX, topY, boxW, boxH, photoT, {
                     angle: 0.018,
                     seed: 55,
                     hasBackingScrap: true,
@@ -1795,7 +1974,7 @@
                 });
 
                 if (page.pageNum) {
-                    const numT = easeOutCubic(Math.min(1, t / 0.6));
+                    const numT = easeOutCubic(subProgress(t, 0.85, 1.0));
                     ctx.save();
                     ctx.globalAlpha = 0.65 * numT;
                     ctx.fillStyle = '#0D5E57';
@@ -1806,6 +1985,9 @@
                     ctx.restore();
                 }
             } else if (page.type === 'single-photo') {
+                // LEFT PAGE SINGLE PHOTO (Pages 03 & 05):
+                // 1. Photo sticks onto left page (0.06 -> 0.32)
+                // 2. Highlighter & handwritten caption write below it (0.31 -> 0.48)
                 const img = loadedImages[page.images[0].toLowerCase()];
                 const hasCaption = Boolean(page.caption && page.caption.trim().length > 0);
                 const padX = 118;
@@ -1813,7 +1995,7 @@
                 const boxW = PAGE_W - padX * 2;
                 const boxH = hasCaption ? PAGE_H - 405 : PAGE_H - 250;
 
-                const photoT = Math.min(1, t / 0.78);
+                const photoT = subProgress(t, 0.06, 0.32);
                 const isOddPage = pageIndex % 2 === 1;
 
                 drawCollagePhoto(ctx, img, padX, topY, boxW, boxH, photoT, {
@@ -1827,7 +2009,10 @@
                 });
 
                 if (hasCaption) {
-                    const capT = easeOutQuint(Math.max(0, Math.min(1, (t - 0.42) / 0.58)));
+                    const hiT = subProgress(t, 0.30, 0.40);
+                    const capWriteT = subProgress(t, 0.33, 0.45);
+                    const noteT = subProgress(t, 0.42, 0.51);
+
                     const photoBottom = topY + boxH;
                     const capY = photoBottom + 122;
 
@@ -1838,55 +2023,51 @@
                         420,
                         32,
                         -0.015,
-                        isOddPage ? 'rgba(45, 212, 191, 0.36)' : 'rgba(251, 191, 36, 0.36)',
-                        capT
+                        isOddPage ? 'rgba(251, 191, 36, 0.42)' : 'rgba(232, 93, 74, 0.32)',
+                        hiT
                     );
 
-                    ctx.save();
-                    ctx.globalAlpha = capT;
-                    ctx.fillStyle = '#0D5E57';
-                    ctx.font = 'italic 400 50px "Instrument Serif", Georgia, serif';
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText(page.caption, PAGE_W / 2, capY + (1 - capT) * 14);
-                    ctx.restore();
+                    drawHandwrittenRevealText(ctx, page.caption, PAGE_W / 2, capY, capWriteT, {
+                        font: 'italic 400 50px "Instrument Serif", Georgia, serif',
+                        fillStyle: '#0D5E57',
+                        maxBoxWidth: 680
+                    });
 
-                    if (page.markerNote) {
-                        if (page.arrowTarget === 'caption') {
-                            ctx.save();
-                            ctx.font = 'italic 400 50px "Instrument Serif", Georgia, serif';
-                            const capWidth = ctx.measureText(page.caption).width;
-                            ctx.restore();
+                    if (page.markerNote && page.arrowTarget === 'caption' && noteT > 0.01) {
+                        ctx.save();
+                        ctx.font = 'italic 400 50px "Instrument Serif", Georgia, serif';
+                        const capWidth = ctx.measureText(page.caption).width;
+                        ctx.restore();
 
-                            const targetX = PAGE_W / 2 + capWidth / 2 + 16;
-                            const targetY = capY + 2;
+                        const targetX = PAGE_W / 2 + capWidth / 2 + 16;
+                        const targetY = capY + 2;
 
-                            drawMarkerArrow(
-                                ctx,
-                                745,
-                                capY + 76,
-                                715,
-                                capY + 34,
-                                targetX,
-                                targetY,
-                                capT,
-                                '#0D5E57'
-                            );
-                            ctx.save();
-                            ctx.globalAlpha = capT;
-                            ctx.translate(758, capY + 84);
-                            ctx.rotate(-0.07);
-                            ctx.fillStyle = '#0D5E57';
-                            ctx.font = '600 33px "Caveat", cursive';
-                            ctx.textAlign = 'left';
-                            ctx.fillText(page.markerNote, 0, 0);
-                            ctx.restore();
-                        }
+                        drawMarkerArrow(
+                            ctx,
+                            745,
+                            capY + 76,
+                            715,
+                            capY + 34,
+                            targetX,
+                            targetY,
+                            noteT,
+                            '#0D5E57'
+                        );
+                        ctx.save();
+                        ctx.translate(758, capY + 84);
+                        ctx.rotate(-0.07);
+                        drawHandwrittenRevealText(ctx, page.markerNote, 0, 0, subProgress(noteT, 0.25, 1.0), {
+                            font: '600 33px "Caveat", cursive',
+                            fillStyle: '#E85D4A',
+                            align: 'left',
+                            maxBoxWidth: 240
+                        });
+                        ctx.restore();
                     }
                 }
 
                 if (page.pageNum) {
-                    const numT = easeOutCubic(Math.min(1, t / 0.6));
+                    const numT = easeOutCubic(subProgress(t, 0.42, 0.50));
                     ctx.save();
                     ctx.globalAlpha = 0.55 * numT;
                     ctx.fillStyle = '#0D5E57';
@@ -1897,6 +2078,11 @@
                     ctx.restore();
                 }
             } else if (page.type === 'double-photo') {
+                // RIGHT PAGE DOUBLE PHOTO (Pages 04 & 06):
+                // Waits until the left-hand page has finished sticking & writing (t = 0.48), then:
+                // 1. Top photo sticks onto paper (0.48 -> 0.68)
+                // 2. Bottom photo sticks onto paper (0.64 -> 0.84)
+                // 3. Caption & marker note write below after both photos are placed (0.82 -> 1.0)
                 const img1 = loadedImages[page.images[0].toLowerCase()];
                 const img2 = loadedImages[page.images[1].toLowerCase()];
                 const hasCaption = Boolean(page.caption && page.caption.trim().length > 0);
@@ -1907,8 +2093,8 @@
                 const boxW = PAGE_W - padX * 2;
                 const boxH = (PAGE_H - topY - bottomSpace - gap) / 2;
 
-                const p1 = Math.min(1, t / 0.68);
-                const p2 = Math.max(0, Math.min(1, (t - 0.24) / 0.72));
+                const p1 = subProgress(t, 0.48, 0.68);
+                const p2 = subProgress(t, 0.64, 0.84);
 
                 drawCollagePhoto(ctx, img1, padX - 8, topY, boxW, boxH, p1, {
                     angle: -0.025,
@@ -1929,31 +2115,32 @@
                 });
 
                 if (hasCaption) {
-                    const capT = easeOutQuint(Math.max(0, Math.min(1, (t - 0.45) / 0.55)));
+                    const hiT = subProgress(t, 0.81, 0.90);
+                    const capWriteT = subProgress(t, 0.83, 0.94);
+                    const noteT = subProgress(t, 0.90, 1.0);
+
                     const photosBottom = topY + boxH * 2 + gap;
                     const capY = photosBottom + 114;
 
-                    drawHighlighterStroke(ctx, PAGE_W / 2 - 200, capY + 2, 400, 30, 0.015, 'rgba(45, 212, 191, 0.36)', capT);
+                    drawHighlighterStroke(ctx, PAGE_W / 2 - 200, capY + 2, 400, 30, 0.015, 'rgba(251, 191, 36, 0.42)', hiT);
 
-                    ctx.save();
-                    ctx.globalAlpha = capT;
-                    ctx.fillStyle = '#0D5E57';
-                    ctx.font = 'italic 400 48px "Instrument Serif", Georgia, serif';
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText(page.caption, PAGE_W / 2, capY + (1 - capT) * 14);
-                    ctx.restore();
+                    drawHandwrittenRevealText(ctx, page.caption, PAGE_W / 2, capY, capWriteT, {
+                        font: 'italic 400 48px "Instrument Serif", Georgia, serif',
+                        fillStyle: '#0D5E57',
+                        maxBoxWidth: 680
+                    });
 
-                    if (page.markerNote) {
+                    if (page.markerNote && noteT > 0.01) {
                         if (page.showArrow === false) {
                             ctx.save();
-                            ctx.globalAlpha = capT;
                             ctx.translate(222, capY + 62);
                             ctx.rotate(-0.07);
-                            ctx.fillStyle = '#0D5E57';
-                            ctx.font = '600 36px "Caveat", cursive';
-                            ctx.textAlign = 'center';
-                            ctx.fillText(page.markerNote, 0, 0);
+                            drawHandwrittenRevealText(ctx, page.markerNote, 0, 0, noteT, {
+                                font: '600 36px "Caveat", cursive',
+                                fillStyle: '#E85D4A',
+                                align: 'center',
+                                maxBoxWidth: 240
+                            });
                             ctx.restore();
                         } else if (page.arrowTarget === 'smile') {
                             ctx.save();
@@ -1974,25 +2161,26 @@
                                 capY + 84,
                                 smileCenterX,
                                 smileBottomY,
-                                capT,
+                                noteT,
                                 '#0D5E57'
                             );
 
                             ctx.save();
-                            ctx.globalAlpha = capT;
                             ctx.translate(302, capY + 90);
                             ctx.rotate(-0.06);
-                            ctx.fillStyle = '#0D5E57';
-                            ctx.font = '600 34px "Caveat", cursive';
-                            ctx.textAlign = 'right';
-                            ctx.fillText(page.markerNote, 0, 0);
+                            drawHandwrittenRevealText(ctx, page.markerNote, 0, 0, subProgress(noteT, 0.2, 1.0), {
+                                font: '600 34px "Caveat", cursive',
+                                fillStyle: '#E85D4A',
+                                align: 'right',
+                                maxBoxWidth: 240
+                            });
                             ctx.restore();
                         }
                     }
                 }
 
                 if (page.pageNum) {
-                    const numT = easeOutCubic(Math.min(1, t / 0.6));
+                    const numT = easeOutCubic(subProgress(t, 0.90, 1.0));
                     ctx.save();
                     ctx.globalAlpha = 0.55 * numT;
                     ctx.fillStyle = '#0D5E57';
@@ -2003,14 +2191,16 @@
                     ctx.restore();
                 }
             } else if (page.type === 'final-wish-page') {
-                // Page 07: Final wish & page6.jpg
+                // SPREAD 4 LEFT (Page 07):
+                // 1. Photo sticks onto the left page (0.06 -> 0.30)
+                // 2. Note card lands and writes "Wishing you all the good things..." below (0.28 -> 0.52)
                 const img = loadedImages[page.images[0].toLowerCase()];
                 const padX = 118;
                 const topY = 98;
                 const boxW = PAGE_W - padX * 2;
                 const boxH = PAGE_H - 455;
 
-                const photoT = Math.min(1, t / 0.72);
+                const photoT = subProgress(t, 0.06, 0.30);
                 drawCollagePhoto(ctx, img, padX, topY, boxW, boxH, photoT, {
                     angle: -0.02,
                     seed: 88,
@@ -2021,35 +2211,44 @@
                     clipSide: 'top-right'
                 });
 
-                const capT = easeOutQuint(Math.max(0, Math.min(1, (t - 0.36) / 0.56)));
+                const cardT = easeOutQuint(subProgress(t, 0.28, 0.38));
+                const line1T = subProgress(t, 0.34, 0.44);
+                const line2T = subProgress(t, 0.42, 0.52);
+
                 const cx = PAGE_W * 0.48;
                 const photoBottom = topY + boxH;
 
-                ctx.save();
-                ctx.globalAlpha = capT;
-                drawTornPaperCutout(ctx, 130, photoBottom + 54, 725, 166, {
-                    angle: 0.012,
-                    seed: 91,
-                    fill: '#FAF9F5',
-                    roughness: 5.5,
-                    shadowBlur: 18,
-                    shadowOffsetY: 8
+                if (cardT > 0.01) {
+                    ctx.save();
+                    ctx.globalAlpha = cardT;
+                    drawTornPaperCutout(ctx, 130, photoBottom + 54, 725, 166, {
+                        angle: 0.012,
+                        seed: 91,
+                        fill: '#FAF9F5',
+                        roughness: 5.5,
+                        shadowBlur: 18,
+                        shadowOffsetY: 8
+                    });
+                    drawMaskingTape(ctx, 185, photoBottom + 60, 96, 24, -0.42, 'rgba(20, 184, 166, 0.68)', 92);
+                    ctx.restore();
+                }
+
+                drawHandwrittenRevealText(ctx, page.wishLine1, cx, photoBottom + 110, line1T, {
+                    font: 'italic 400 46px "Instrument Serif", Georgia, serif',
+                    fillStyle: '#0D5E57',
+                    maxBoxWidth: 680
                 });
-                drawMaskingTape(ctx, 185, photoBottom + 60, 96, 24, -0.42, 'rgba(20, 184, 166, 0.68)', 92);
 
-                drawHighlighterStroke(ctx, cx - 220, photoBottom + 112, 440, 26, -0.01, 'rgba(45, 212, 191, 0.36)', capT);
-
-                ctx.fillStyle = '#0D5E57';
-                ctx.font = 'italic 400 46px "Instrument Serif", Georgia, serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(page.wishLine1, cx, photoBottom + 110);
-                ctx.fillText(page.wishLine2, cx, photoBottom + 162);
-                ctx.restore();
+                drawHandwrittenRevealText(ctx, page.wishLine2, cx, photoBottom + 162, line2T, {
+                    font: 'italic 400 46px "Instrument Serif", Georgia, serif',
+                    fillStyle: '#0D5E57',
+                    maxBoxWidth: 680
+                });
 
                 if (page.pageNum) {
+                    const numT = easeOutCubic(subProgress(t, 0.45, 0.53));
                     ctx.save();
-                    ctx.globalAlpha = 0.55 * capT;
+                    ctx.globalAlpha = 0.55 * numT;
                     ctx.fillStyle = '#0D5E57';
                     ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
                     ctx.textAlign = 'center';
@@ -2058,66 +2257,94 @@
                     ctx.restore();
                 }
             } else if (page.type === 'colophon-page') {
-                // 4. PAGE 08: Kicker "For Z" with teal & coral accents
-                const pCard = easeOutQuint(Math.min(1, t / 0.55));
-                const pText = easeOutQuint(Math.max(0, Math.min(1, (t - 0.25) / 0.65)));
+                // SPREAD 4 RIGHT (Page 08):
+                // Appears after Page 07 finishes (0.54 -> 1.0), placing the colophon card and writing the closing note
+                const pCard = easeOutQuint(subProgress(t, 0.54, 0.72));
+                const pKicker = subProgress(t, 0.68, 0.78);
+                const pHead = subProgress(t, 0.76, 0.90);
+                const pSig = subProgress(t, 0.88, 0.96);
+                const pExtra = subProgress(t, 0.93, 1.0);
 
                 const cx = PAGE_W * 0.52;
                 const cy = PAGE_H * 0.49;
 
-                drawTornPaperCutout(ctx, 175, 315, 700, 690, {
-                    angle: 0.022,
-                    seed: 96,
-                    fill: '#7BDCD0',
-                    roughness: 6.5
+                if (pCard > 0.01) {
+                    ctx.save();
+                    ctx.globalAlpha = pCard;
+                    drawTornPaperCutout(ctx, 175, 315, 700, 690, {
+                        angle: 0.022,
+                        seed: 96,
+                        fill: '#7BDCD0',
+                        roughness: 6.5
+                    });
+
+                    drawTornPaperCutout(ctx, 165, 300, 700, 690, {
+                        angle: -0.015,
+                        seed: 97,
+                        fill: '#FCFBF7',
+                        roughness: 6.0,
+                        shadowBlur: 22,
+                        shadowOffsetY: 10
+                    });
+
+                    drawMaskingTape(ctx, cx, 302, 148, 32, 0.03, 'rgba(20, 184, 166, 0.64)', 98);
+                    drawMaskingTape(ctx, 825, 965, 110, 26, -0.52, 'rgba(232, 93, 74, 0.62)', 99);
+                    drawPaperclip(ctx, 235, 298, -0.2, 1.38);
+
+                    drawMarkerStar(ctx, cx, cy - 150, 16, 0.15, '#E85D4A');
+                    ctx.restore();
+                }
+
+                drawHandwrittenRevealText(ctx, page.kicker, cx, cy - 88, pKicker, {
+                    font: '600 24px "Plus Jakarta Sans", sans-serif',
+                    fillStyle: '#E85D4A',
+                    maxBoxWidth: 420
                 });
 
-                ctx.save();
-                ctx.globalAlpha = Math.min(1, pCard * 1.15);
-                drawTornPaperCutout(ctx, 165, 300, 700, 690, {
-                    angle: -0.015,
-                    seed: 97,
-                    fill: '#FCFBF7',
-                    roughness: 6.0,
-                    shadowBlur: 22,
-                    shadowOffsetY: 10
+                drawHighlighterStroke(ctx, cx - 220, cy + 8, 440, 32, -0.015, 'rgba(251, 191, 36, 0.36)', pHead);
+
+                drawHandwrittenRevealText(ctx, page.headline, cx, cy + 4, pHead, {
+                    font: 'italic 400 62px "Instrument Serif", Georgia, serif',
+                    fillStyle: '#0D5E57',
+                    maxBoxWidth: 620
                 });
 
-                drawMaskingTape(ctx, cx, 302, 148, 32, 0.03, 'rgba(20, 184, 166, 0.64)', 98);
-                drawMaskingTape(ctx, 825, 965, 110, 26, -0.52, 'rgba(232, 93, 74, 0.62)', 99);
-                drawPaperclip(ctx, 235, 298, -0.2, 1.38);
+                drawHandwrittenRevealText(ctx, page.signature, cx, cy + 108, pSig, {
+                    font: '600 40px "Caveat", cursive',
+                    fillStyle: '#149689',
+                    maxBoxWidth: 520
+                });
 
-                drawMarkerStar(ctx, cx, cy - 150, 16, 0.15, '#14B8A6');
+                drawHandwrittenRevealText(
+                    ctx,
+                    '(TAP ANYWHERE FOR A FIREWORKS)',
+                    cx,
+                    cy + 162,
+                    pExtra,
+                    {
+                        font: '700 26px "Caveat", cursive',
+                        fillStyle: '#E85D4A',
+                        maxBoxWidth: 640
+                    }
+                );
 
-                ctx.save();
-                ctx.globalAlpha = 0.95 * pText;
-                ctx.fillStyle = '#149689';
-                ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(page.kicker, cx, cy - 88);
-                ctx.restore();
-
-                drawHighlighterStroke(ctx, cx - 220, cy + 8, 440, 32, -0.015, 'rgba(45, 212, 191, 0.36)', pText);
-
-                ctx.save();
-                ctx.globalAlpha = pText;
-                ctx.fillStyle = '#0D5E57';
-                ctx.font = 'italic 400 62px "Instrument Serif", Georgia, serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(page.headline, cx, cy + 4);
-
-                ctx.fillStyle = '#149689';
-                ctx.font = '600 40px "Caveat", cursive';
-                ctx.fillText(page.signature, cx, cy + 108);
-                ctx.restore();
-
-                ctx.restore();
+                drawHandwrittenRevealText(
+                    ctx,
+                    '(the more you tap… ackkkk 😱 the merrier)',
+                    cx,
+                    cy + 196,
+                    subProgress(pExtra, 0.25, 1.0),
+                    {
+                        font: '600 27px "Caveat", cursive',
+                        fillStyle: '#0D5E57',
+                        maxBoxWidth: 640
+                    }
+                );
 
                 if (page.pageNum) {
+                    const numT = easeOutCubic(subProgress(t, 0.90, 1.0));
                     ctx.save();
-                    ctx.globalAlpha = 0.55 * pText;
+                    ctx.globalAlpha = 0.55 * numT;
                     ctx.fillStyle = '#0D5E57';
                     ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
                     ctx.textAlign = 'center';
@@ -2126,8 +2353,8 @@
                     ctx.restore();
                 }
             } else if (page.type === 'back-cover') {
-                // 5. BACK COVER: Directly stamped / debossed "2027" & "Edition 01" on the deep teal book cover
-                const pStamp = easeOutQuint(Math.max(0, Math.min(1, t / 0.72)));
+                // BACK COVER: Directly stamped / debossed "2027" & "Edition 01" on the deep teal book cover
+                const pStamp = easeOutQuint(subProgress(t, 0.0, 0.72));
 
                 const cx = PAGE_W * 0.48;
                 const cy = PAGE_H * 0.49;
@@ -2138,42 +2365,34 @@
                 ctx.save();
                 ctx.translate(cx, cy);
 
-                // Luminous aqua-teal bevel highlight (bottom-right)
                 ctx.strokeStyle = 'rgba(94, 234, 212, 0.28)';
                 ctx.lineWidth = 2.5;
                 ctx.strokeRect(-193, -108, 386, 224);
 
-                // Deep recessed ink-press border (top-left)
                 ctx.strokeStyle = 'rgba(4, 32, 29, 0.62)';
                 ctx.lineWidth = 2.5;
                 ctx.strokeRect(-195, -110, 386, 224);
 
-                // Inner fine stamped rule
                 ctx.strokeStyle = 'rgba(4, 32, 29, 0.40)';
                 ctx.lineWidth = 1.2;
                 ctx.strokeRect(-184, -99, 364, 202);
 
-                // Stamped upright "2027" pressed directly into the deep teal cover
                 const yearText = (page.stamp || '2027').split('').join(' ');
-                ctx.font = '400 116px "Instrument Serif", Georgia, serif';
+                ctx.font = '400 104px "Boogaloo", cursive';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
 
-                // Subtle aqua-teal lower bevel highlight
                 ctx.fillStyle = 'rgba(94, 234, 212, 0.34)';
-                ctx.fillText(yearText, 1.5, -14.5);
+                ctx.fillText(yearText, 1.5, -16.5);
 
-                // Deep recessed ink-stamp impression
                 ctx.fillStyle = 'rgba(4, 30, 27, 0.90)';
-                ctx.fillText(yearText, 0, -16);
+                ctx.fillText(yearText, 0, -18);
 
-                // Stamped horizontal divider rule
                 ctx.fillStyle = 'rgba(94, 234, 212, 0.30)';
                 ctx.fillRect(-55, 45.5, 110, 2);
                 ctx.fillStyle = 'rgba(4, 30, 27, 0.68)';
                 ctx.fillRect(-55, 44, 110, 2);
 
-                // Stamped upright "Edition 01" below "2027"
                 const editionText = page.subtitle || 'Edition 01';
                 ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
 
@@ -2201,7 +2420,8 @@
             texture.magFilter = THREE.LinearFilter;
 
             pageRenderers[pageIndex] = { pageIndex, canvas, ctx, texture };
-            renderPageCanvas(pageIndex, pageIndex === 0 ? 0 : 1, 0);
+            // Start all pages blank on their paper base so every page animates fresh when turned to!
+            renderPageCanvas(pageIndex, 0, 0);
             return texture;
         }
 
@@ -2220,6 +2440,12 @@
             }
         }
 
+        function isPageCurrentlyVisible(pIdx) {
+            if (currentState === 0) return pIdx === 0;
+            if (currentState === TOTAL_STATES - 1) return pIdx === CONFIG.pages.length - 1;
+            return pIdx === currentState * 2 - 1 || pIdx === currentState * 2;
+        }
+
         function loadSingleImageFile(fname, pIdx) {
             if (!fname) return;
             const key = fname.toLowerCase();
@@ -2236,7 +2462,9 @@
                     imageColorCache[key] = col;
                     updateAdaptiveBackgroundTarget(currentState);
                 }
-                renderPageCanvas(pIdx, pageAnimState[pIdx].active ? pageAnimState[pIdx].progress : 1, performance.now() * 0.001);
+                if (isPageCurrentlyVisible(pIdx)) {
+                    renderPageCanvas(pIdx, pageAnimState[pIdx].progress, performance.now() * 0.001);
+                }
             };
             img.onerror = () => {};
             img.src = fname;
@@ -2257,8 +2485,12 @@
            CELEBRATION CONFETTI / PAPER SPARKLES ON OPENING SPREAD
         ========================================================================= */
         const activeFireworks = [];
+        const activeWordFireworks = [];
         let fireworkTimers = [];
         let sharedSparkTex = null;
+        let tapFireworkCount = 0;
+        const TAP_WORD_SEQUENCE = ["Z,", "pwede", "ba", "kita", "ligawan?"];
+        let tapWordStep = 0;
 
         function createSparkTexture() {
             const c = document.createElement('canvas');
@@ -2330,6 +2562,149 @@
             });
         }
 
+        const TAP_FIREWORK_PALETTES = [
+            [0x14B8A6, 0x2DD4BF, 0x99F6E4, 0xF5CD79],
+            [0xE85D4A, 0xF3A683, 0xFFE5B4, 0x2DD4BF],
+            [0xF5CD79, 0xF7D794, 0xFFFFFF, 0x14B8A6]
+        ];
+        let tapPaletteIndex = 0;
+
+        function screenPointToWorld(clientX, clientY, targetZ = -0.25) {
+            if (!camera) return { x: 0, y: 0, z: targetZ };
+            const ndcX = (clientX / window.innerWidth) * 2 - 1;
+            const ndcY = -(clientY / window.innerHeight) * 2 + 1;
+            const vec = new THREE.Vector3(ndcX, ndcY, 0.5);
+            vec.unproject(camera);
+            const dir = vec.sub(camera.position).normalize();
+            const dist = (targetZ - camera.position.z) / dir.z;
+            const pos = camera.position.clone().add(dir.multiplyScalar(dist));
+            return { x: pos.x, y: pos.y, z: targetZ };
+        }
+        function createWordFireworkTexture(wordText) {
+            const c = document.createElement('canvas');
+            c.width = 512;
+            c.height = 256;
+            const kctx = c.getContext('2d');
+
+            // Soft pastel glow behind the word
+            const rad = kctx.createRadialGradient(256, 128, 14, 256, 128, 126);
+            rad.addColorStop(0, 'rgba(255, 252, 242, 0.94)');
+            rad.addColorStop(0.42, 'rgba(153, 246, 228, 0.46)');
+            rad.addColorStop(0.75, 'rgba(253, 230, 138, 0.24)');
+            rad.addColorStop(1, 'rgba(253, 230, 138, 0)');
+            kctx.fillStyle = rad;
+            kctx.fillRect(0, 0, 512, 256);
+
+            // Soft pastel sparkle stars around the word
+            const rays = [
+                { x: 108, y: 66, r: 13, color: '#99F6E4' },
+                { x: 404, y: 64, r: 15, color: '#FDE68A' },
+                { x: 126, y: 186, r: 11, color: '#FECACA' },
+                { x: 388, y: 184, r: 12, color: '#99F6E4' }
+            ];
+            rays.forEach((ry) => {
+                kctx.save();
+                kctx.translate(ry.x, ry.y);
+                kctx.fillStyle = ry.color;
+                kctx.beginPath();
+                kctx.moveTo(0, -ry.r);
+                kctx.quadraticCurveTo(0, 0, ry.r, 0);
+                kctx.quadraticCurveTo(0, 0, 0, ry.r);
+                kctx.quadraticCurveTo(0, 0, -ry.r, 0);
+                kctx.quadraticCurveTo(0, 0, 0, -ry.r);
+                kctx.closePath();
+                kctx.fill();
+                kctx.restore();
+            });
+
+            kctx.save();
+            kctx.font = '400 104px "Boogaloo", cursive';
+            kctx.textAlign = 'center';
+            kctx.textBaseline = 'middle';
+
+            kctx.shadowColor = 'rgba(20, 184, 166, 0.65)';
+            kctx.shadowBlur = 18;
+            kctx.lineWidth = 8;
+            kctx.strokeStyle = '#FFFDF7';
+            kctx.strokeText(wordText, 256, 132);
+
+            kctx.shadowBlur = 0;
+            kctx.fillStyle = '#0D5E57';
+            kctx.fillText(wordText, 256, 132);
+            kctx.restore();
+
+            const tex = new THREE.CanvasTexture(c);
+            tex.needsUpdate = true;
+            return tex;
+        }
+
+        function spawnWordFirework(wordText, originX, originY, originZ) {
+            if (!scene) return;
+            const tex = createWordFireworkTexture(wordText);
+            const geo = new THREE.PlaneGeometry(2.35, 1.18);
+            const mat = new THREE.MeshBasicMaterial({
+                map: tex,
+                transparent: true,
+                opacity: 0,
+                depthWrite: false,
+                side: THREE.DoubleSide
+            });
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.position.set(originX, originY + 0.12, originZ + 0.15);
+            mesh.scale.set(0.35, 0.35, 0.35);
+            scene.add(mesh);
+
+            activeWordFireworks.push({
+                mesh,
+                mat,
+                geo,
+                tex,
+                baseY: originY + 0.12,
+                age: 0,
+                maxAge: 2.35
+            });
+        }
+
+        function triggerTapFireworks(clientX, clientY) {
+            if (!scene || !camera) return;
+            tapFireworkCount++;
+            const isThirdTap = (tapFireworkCount % 3 === 0);
+
+            const pt = screenPointToWorld(clientX, clientY, -0.25);
+            const palette = TAP_FIREWORK_PALETTES[tapPaletteIndex % TAP_FIREWORK_PALETTES.length];
+            tapPaletteIndex++;
+
+            if (isThirdTap) {
+                const word = TAP_WORD_SEQUENCE[tapWordStep % TAP_WORD_SEQUENCE.length];
+                tapWordStep++;
+                spawnFireworkBurst(pt.x, pt.y, pt.z, [0x99F6E4, 0xFDE68A, 0xFECACA, 0xA7F3D0], 82, 1.12);
+                spawnWordFirework(word, pt.x, pt.y, pt.z);
+                setTimeout(() => {
+                    spawnFireworkBurst(
+                        pt.x + 0.45,
+                        pt.y + 0.3,
+                        pt.z - 0.1,
+                        [0x99F6E4, 0xFDE68A, 0xFFFFFF],
+                        44,
+                        0.85
+                    );
+                }, 160);
+                return;
+            }
+
+            spawnFireworkBurst(pt.x, pt.y, pt.z, palette, 54, 0.92);
+            setTimeout(() => {
+                spawnFireworkBurst(
+                    pt.x + (Math.random() - 0.5) * 0.55,
+                    pt.y + 0.25 + Math.random() * 0.35,
+                    pt.z - 0.15,
+                    TAP_FIREWORK_PALETTES[(tapPaletteIndex + 1) % TAP_FIREWORK_PALETTES.length],
+                    36,
+                    0.72
+                );
+            }, 140);
+        }
+
         function triggerCelebrationFireworks() {
             fireworkTimers.forEach((id) => clearTimeout(id));
             fireworkTimers = [];
@@ -2391,10 +2766,37 @@
                 posAttr.needsUpdate = true;
                 fw.points.material.opacity = Math.max(0, 1 - Math.pow(lifeRatio, 1.6));
             }
+
+            for (let k = activeWordFireworks.length - 1; k >= 0; k--) {
+                const kw = activeWordFireworks[k];
+                kw.age += dt;
+                const lifeRatio = kw.age / kw.maxAge;
+
+                if (lifeRatio >= 1) {
+                    scene.remove(kw.mesh);
+                    kw.geo.dispose();
+                    kw.mat.dispose();
+                    kw.tex.dispose();
+                    activeWordFireworks.splice(k, 1);
+                    continue;
+                }
+
+                const popIn = easeOutBack(Math.min(1, lifeRatio / 0.22));
+                const floatRise = easeOutCubic(lifeRatio) * 0.42;
+                const scaleVal = 0.45 + 0.65 * popIn + lifeRatio * 0.18;
+
+                kw.mesh.scale.set(scaleVal, scaleVal, scaleVal);
+                kw.mesh.position.y = kw.baseY + floatRise;
+                kw.mesh.rotation.z = Math.sin(kw.age * 4.5) * 0.05;
+
+                const fadeIn = Math.min(1, lifeRatio / 0.15);
+                const fadeOut = lifeRatio > 0.65 ? Math.max(0, 1 - (lifeRatio - 0.65) / 0.35) : 1;
+                kw.mat.opacity = fadeIn * fadeOut;
+            }
         }
 
         /* =========================================================================
-           THREE.JS 3D FLAT-LAY COLLAGE ZINE SCENE & SOFT DROP SHADOWS
+           THREE.JS 3D FLAT-LAY COLLAGE ZINE SCENE & DREAMY BOKEH BUBBLES
         ========================================================================= */
         const SHEET_W = 2.4;
         const SHEET_H = 3.2;
@@ -2425,10 +2827,10 @@
             c.height = 256;
             const sctx = c.getContext('2d');
             const grad = sctx.createRadialGradient(128, 128, 18, 128, 128, 124);
-            grad.addColorStop(0, 'rgba(13, 56, 51, 0.26)');
-            grad.addColorStop(0.55, 'rgba(13, 56, 51, 0.14)');
-            grad.addColorStop(0.82, 'rgba(13, 56, 51, 0.04)');
-            grad.addColorStop(1, 'rgba(13, 56, 51, 0)');
+            grad.addColorStop(0, 'rgba(5, 34, 31, 0.30)');
+            grad.addColorStop(0.55, 'rgba(13, 94, 87, 0.14)');
+            grad.addColorStop(0.82, 'rgba(13, 94, 87, 0.04)');
+            grad.addColorStop(1, 'rgba(13, 94, 87, 0)');
             sctx.fillStyle = grad;
             sctx.fillRect(0, 0, 256, 256);
             return new THREE.CanvasTexture(c);
@@ -2439,27 +2841,17 @@
             c.width = 128;
             c.height = 128;
             const bctx = c.getContext('2d');
-            const cx = 64, cy = 64, r = 56;
 
-            const grad = bctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-            grad.addColorStop(0.0, `rgba(255, 255, 255, 0.55)`);
-            grad.addColorStop(0.28, `rgba(${colorRgb}, 0.34)`);
-            grad.addColorStop(0.72, `rgba(${colorRgb}, 0.22)`);
-            grad.addColorStop(0.88, `rgba(${colorRgb}, 0.44)`);
-            grad.addColorStop(0.95, `rgba(255, 252, 244, 0.36)`);
+            // Soft out-of-focus pastel bokeh disc with gentle edge & no harsh ring
+            const grad = bctx.createRadialGradient(64, 64, 4, 64, 64, 62);
+            grad.addColorStop(0.0, `rgba(${colorRgb}, 0.26)`);
+            grad.addColorStop(0.45, `rgba(${colorRgb}, 0.20)`);
+            grad.addColorStop(0.78, `rgba(${colorRgb}, 0.10)`);
             grad.addColorStop(1.0, `rgba(${colorRgb}, 0.0)`);
 
             bctx.fillStyle = grad;
             bctx.beginPath();
-            bctx.arc(cx, cy, r, 0, Math.PI * 2);
-            bctx.fill();
-
-            const highlightGrad = bctx.createRadialGradient(cx - 16, cy - 16, 1, cx - 16, cy - 16, 18);
-            highlightGrad.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
-            highlightGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-            bctx.fillStyle = highlightGrad;
-            bctx.beginPath();
-            bctx.arc(cx - 16, cy - 16, 18, 0, Math.PI * 2);
+            bctx.arc(64, 64, 62, 0, Math.PI * 2);
             bctx.fill();
 
             return new THREE.CanvasTexture(c);
@@ -2487,14 +2879,14 @@
             container.innerHTML = '';
             container.appendChild(renderer.domElement);
 
-            const ambient = new THREE.AmbientLight(0xFAF7F0, 0.82);
+            const ambient = new THREE.AmbientLight(0xFAF7F0, 0.84);
             scene.add(ambient);
 
             const keyLight = new THREE.DirectionalLight(0xFFF6E8, 0.28);
             keyLight.position.set(2.8, 4.2, 6.5);
             scene.add(keyLight);
 
-            rimLight = new THREE.DirectionalLight(0x14B8A6, 0.18);
+            rimLight = new THREE.DirectionalLight(0x14B8A6, 0.22);
             rimLight.position.set(-4.0, -2.0, 3.0);
             scene.add(rimLight);
 
@@ -2502,7 +2894,7 @@
             const shadowPlaneMat = new THREE.MeshBasicMaterial({
                 map: createSoftDropShadowTexture(),
                 transparent: true,
-                opacity: 0.9,
+                opacity: 0.92,
                 depthWrite: false
             });
             deskShadowMesh = new THREE.Mesh(shadowPlaneGeo, shadowPlaneMat);
@@ -2513,19 +2905,18 @@
             bookGroup.position.set(-SHEET_W / 2, targetBookY, 0);
             scene.add(bookGroup);
 
-            // Deep signature teal spine matching the book covers
             const spineGeo = new THREE.CylinderGeometry(0.028, 0.028, SHEET_H, 16);
             const spineMat = new THREE.MeshStandardMaterial({
-                color: 0x0A4B45,
+                color: 0x0D5E57,
                 roughness: 0.88,
-                metalness: 0.02
+                metalness: 0.03
             });
             const spineMesh = new THREE.Mesh(spineGeo, spineMat);
             spineMesh.position.set(0, 0, -0.005);
             bookGroup.add(spineMesh);
 
             const edgeMat = new THREE.MeshStandardMaterial({
-                color: 0xDCE5E2,
+                color: 0xE2DDD2,
                 roughness: 0.95,
                 metalness: 0.0
             });
@@ -2570,12 +2961,11 @@
                 });
             }
 
-            // Dreamy floating bokeh light orbs anchored in teal + warm coral & gold accents
             const bokehLayers = [
-                { count: 18, rgb: '20, 184, 166',  size: 0.60, opacity: 0.54, speed: 0.026, zMin: -2.4, zMax: -5.4 },
-                { count: 15, rgb: '13, 148, 136',  size: 0.56, opacity: 0.50, speed: 0.022, zMin: -2.0, zMax: -4.8 },
-                { count: 14, rgb: '232, 93, 74',   size: 0.50, opacity: 0.42, speed: 0.019, zMin: -2.6, zMax: -5.6 },
-                { count: 14, rgb: '251, 191, 36',  size: 0.58, opacity: 0.46, speed: 0.018, zMin: -2.8, zMax: -6.0 }
+                { count: 16, rgb: '153, 246, 228', size: 1.05, opacity: 0.48, speed: 0.075, zMin: -2.2, zMax: -5.4 },
+                { count: 14, rgb: '254, 205, 211', size: 0.98, opacity: 0.45, speed: 0.068, zMin: -2.0, zMax: -5.0 },
+                { count: 14, rgb: '254, 240, 138', size: 1.12, opacity: 0.46, speed: 0.062, zMin: -1.8, zMax: -4.6 },
+                { count: 12, rgb: '191, 219, 254', size: 0.92, opacity: 0.44, speed: 0.082, zMin: -2.5, zMax: -5.8 }
             ];
 
             particleGroups = [];
@@ -2584,15 +2974,17 @@
                 const pPos = new Float32Array(layer.count * 3);
                 const pSpeeds = new Float32Array(layer.count);
                 const pPhases = new Float32Array(layer.count);
+                const pDriftSpeeds = new Float32Array(layer.count);
 
                 for (let i = 0; i < layer.count; i++) {
                     const zDepth = layer.zMin + Math.random() * (layer.zMax - layer.zMin);
-                    const spread = 10 + Math.abs(zDepth) * 1.15;
+                    const spread = 11 + Math.abs(zDepth) * 1.15;
                     pPos[i * 3] = (Math.random() - 0.5) * spread;
-                    pPos[i * 3 + 1] = (Math.random() - 0.5) * (spread * 0.72);
+                    pPos[i * 3 + 1] = (Math.random() - 0.5) * (spread * 0.75);
                     pPos[i * 3 + 2] = zDepth;
-                    pSpeeds[i] = layer.speed * (0.7 + Math.random() * 0.6);
+                    pSpeeds[i] = layer.speed * (0.75 + Math.random() * 0.65);
                     pPhases[i] = Math.random() * Math.PI * 2;
+                    pDriftSpeeds[i] = 0.6 + Math.random() * 0.9;
                 }
 
                 pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
@@ -2602,12 +2994,13 @@
                     sizeAttenuation: true,
                     transparent: true,
                     opacity: layer.opacity,
+                    blending: THREE.NormalBlending,
                     depthWrite: false
                 });
 
                 const points = new THREE.Points(pGeo, pMat);
                 scene.add(points);
-                particleGroups.push({ points, speeds: pSpeeds, phases: pPhases, baseOpacity: layer.opacity });
+                particleGroups.push({ points, speeds: pSpeeds, phases: pPhases, driftSpeeds: pDriftSpeeds, baseOpacity: layer.opacity });
             });
 
             loadAllImages();
@@ -2615,9 +3008,6 @@
             updateHUD();
         }
 
-        /* =========================================================================
-           VIEWPORT FRAMING & PAGE TURNING
-        ========================================================================= */
         function updateCameraDistance() {
             if (!camera) return;
             const aspect = window.innerWidth / window.innerHeight;
@@ -2648,16 +3038,7 @@
         }
 
         function updateHUD() {
-            const indicator = document.getElementById('page-indicator');
-            const prevBtn = document.getElementById('prev-btn');
-            const nextBtn = document.getElementById('next-btn');
-            const zoomLabel = document.getElementById('zoom-label');
-
-            const labels = ['Cover', '01 — 02', '03 — 04', '05 — 06', '07 — 08', 'Back'];
-            if (indicator) indicator.textContent = labels[currentState] || '';
-            if (prevBtn) prevBtn.disabled = currentState === 0;
-            if (nextBtn) nextBtn.disabled = currentState === TOTAL_STATES - 1;
-            if (zoomLabel) zoomLabel.textContent = zoomFactor > 1.05 ? 'Reset' : 'Zoom';
+            // Bottom navigation bar removed; swiping and pinching handle navigation & zoom
         }
 
         function setState(newState) {
@@ -2679,15 +3060,17 @@
                 sheet.targetAngle = idx < currentState ? -Math.PI : 0;
             });
 
+            // Unified timeline per spread: both left & right pages share the same master timeline
+            // so left-page photos stick first, left text writes next, and right-page photos stick sequentially after!
             if (currentState === 0) {
-                triggerPageAnimation(0);
+                triggerPageAnimation(0, COVER_ANIM_DURATION, 0);
             } else if (currentState === TOTAL_STATES - 1) {
-                triggerPageAnimation(CONFIG.pages.length - 1);
+                triggerPageAnimation(CONFIG.pages.length - 1, COVER_ANIM_DURATION, 0);
             } else {
                 const leftPageIdx = currentState * 2 - 1;
                 const rightPageIdx = currentState * 2;
-                triggerPageAnimation(leftPageIdx);
-                setTimeout(() => triggerPageAnimation(rightPageIdx), 220);
+                triggerPageAnimation(leftPageIdx, SPREAD_ANIM_DURATION, 0);
+                triggerPageAnimation(rightPageIdx, SPREAD_ANIM_DURATION, 0);
             }
 
             if (currentState === 1) {
@@ -2725,6 +3108,7 @@
             let lastY = 0;
             let pinchStartDist = 0;
             let pinchStartZoom = 1.0;
+            let touchMoved = false;
 
             function clampPan() {
                 const maxPanX = (zoomFactor - 1) * 1.9;
@@ -2775,8 +3159,10 @@
                     pinchStartDist = Math.hypot(dx, dy);
                     pinchStartZoom = zoomFactor;
                     isPointerDown = false;
+                    touchMoved = true;
                 } else if (e.touches.length === 1) {
                     isPointerDown = true;
+                    touchMoved = false;
                     startX = lastX = e.touches[0].clientX;
                     startY = lastY = e.touches[0].clientY;
                 }
@@ -2798,6 +3184,9 @@
                 } else if (e.touches.length === 1 && isPointerDown) {
                     const tx = e.touches[0].clientX;
                     const ty = e.touches[0].clientY;
+                    if (Math.hypot(tx - startX, ty - startY) > 12) {
+                        touchMoved = true;
+                    }
                     if (zoomFactor > 1.05) {
                         const dx = (tx - lastX) / window.innerWidth;
                         const dy = (ty - lastY) / window.innerHeight;
@@ -2816,12 +3205,14 @@
                 }
                 if (isPointerDown && e.changedTouches.length > 0) {
                     isPointerDown = false;
-                    if (zoomFactor <= 1.05) {
-                        const dx = e.changedTouches[0].clientX - startX;
-                        if (Math.abs(dx) > 40) {
-                            if (dx < 0) setState(currentState + 1);
-                            else setState(currentState - 1);
-                        }
+                    const endX = e.changedTouches[0].clientX;
+                    const endY = e.changedTouches[0].clientY;
+                    const dx = endX - startX;
+                    if (zoomFactor <= 1.05 && Math.abs(dx) > 40) {
+                        if (dx < 0) setState(currentState + 1);
+                        else setState(currentState - 1);
+                    } else if (!touchMoved && zoomFactor <= 1.05) {
+                        triggerTapFireworks(endX, endY);
                     }
                 }
             }, { passive: true });
@@ -2864,9 +3255,9 @@
 
                 if (anim.active && anim.startTime !== null) {
                     const elapsed = now - anim.startTime;
-                    const progress = Math.min(1, elapsed / PAGE_ANIM_DURATION);
+                    const progress = Math.min(1, elapsed / (anim.duration || SPREAD_ANIM_DURATION));
 
-                    if (progress >= 1 || now - anim.lastRenderTime >= 32) {
+                    if (progress >= 1 || now - anim.lastRenderTime >= 28) {
                         anim.lastRenderTime = now;
                         anim.progress = progress;
                         renderPageCanvas(idx, progress, t);
@@ -2932,14 +3323,14 @@
                 const arr = posAttr.array;
                 for (let i = 0; i < group.speeds.length; i++) {
                     const ix = i * 3;
-                    arr[ix + 1] += group.speeds[i] * 0.003;
-                    arr[ix] += Math.sin(stopMotionBeat * 0.8 + group.phases[i]) * 0.0014;
-                    if (arr[ix + 1] > 6.5) {
-                        arr[ix + 1] = -6.5;
+                    arr[ix + 1] += group.speeds[i] * dt * 1.45;
+                    arr[ix] += Math.cos(t * group.driftSpeeds[i] + group.phases[i]) * dt * 0.24;
+                    if (arr[ix + 1] > 6.8) {
+                        arr[ix + 1] = -6.8;
                     }
                 }
                 posAttr.needsUpdate = true;
-                group.points.material.opacity = group.baseOpacity * (0.76 + 0.24 * Math.sin(t * 0.4 + gIdx * 1.4));
+                group.points.material.opacity = group.baseOpacity * (0.78 + 0.22 * Math.sin(t * 0.85 + gIdx * 1.4));
             });
 
             if (renderer && scene && camera) {
@@ -2958,10 +3349,10 @@
                 if (document.fonts) {
                     try {
                         await Promise.all([
-                            document.fonts.load('italic 400 390px "Instrument Serif"'),
+                            document.fonts.load('400 370px "Boogaloo"'),
+                            document.fonts.load('400 104px "Boogaloo"'),
                             document.fonts.load('400 128px "Instrument Serif"'),
                             document.fonts.load('italic 400 128px "Instrument Serif"'),
-                            document.fonts.load('400 116px "Instrument Serif"'),
                             document.fonts.load('italic 400 50px "Instrument Serif"'),
                             document.fonts.load('700 52px "Caveat"'),
                             document.fonts.ready
@@ -2978,11 +3369,7 @@
                 const openBtn = document.getElementById('open-zine-btn');
                 const splash = document.getElementById('splash-screen');
                 const topHud = document.getElementById('top-hud');
-                const bottomHud = document.getElementById('bottom-hud');
                 const swipeHint = document.getElementById('swipe-hint');
-                const prevBtn = document.getElementById('prev-btn');
-                const nextBtn = document.getElementById('next-btn');
-                const zoomBtn = document.getElementById('zoom-btn');
                 const musicBtn = document.getElementById('music-toggle-btn');
 
                 if (openBtn) {
@@ -2995,20 +3382,16 @@
                         if (splash) splash.classList.add('fade-out');
 
                         setTimeout(() => {
-                            triggerPageAnimation(0);
+                            triggerPageAnimation(0, COVER_ANIM_DURATION, 0);
                         }, 450);
 
                         setTimeout(() => {
                             if (topHud) topHud.style.opacity = '1';
-                            if (bottomHud) bottomHud.style.opacity = '1';
                             if (swipeHint && !hasFlippedOnce) swipeHint.style.opacity = '1';
                         }, 1100);
                     });
                 }
 
-                if (prevBtn) prevBtn.addEventListener('click', () => setState(currentState - 1));
-                if (nextBtn) nextBtn.addEventListener('click', () => setState(currentState + 1));
-                if (zoomBtn) zoomBtn.addEventListener('click', toggleZoom);
                 if (musicBtn) musicBtn.addEventListener('click', toggleMusic);
             } catch (err) {
                 showToast("Could not initialize 3D view. Please refresh the page.", 5000);
