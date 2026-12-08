@@ -6,7 +6,7 @@
         <title>For Z</title>
 
         <!-- Preload local assets immediately so SVG, photos, and audio start fetching right away -->
-        <link rel="preload" href="opening_page.svg" as="image" fetchpriority="high" />
+        <link rel="preload" href="opening_page.png" as="image" fetchpriority="high" />
 
         <!-- Tailwind CSS -->
         <script src="https://cdn.tailwindcss.com"></script>
@@ -472,8 +472,7 @@
                     {
                         // Page 2 (Right of Spread 1): Opening Illustration on contrasting teal paper
                         type: "animated-svg-page",
-                        images: ["opening_page.svg"],
-                        fallbackImage: "opening_page.jpg",
+                        images: ["opening_page.png"],
                         pageNum: "02"
                     },
                     {
@@ -2538,7 +2537,7 @@
             }
 
             function loadAllImages() {
-                // Prioritize opening_page.svg and early spread images first
+                // Prioritize the opening page and early spread images first
                 CONFIG.pages.forEach((page, pIdx) => {
                     const prio = pIdx <= 2 ? 'high' : 'auto';
                     if (page.images && page.images.length > 0) {
@@ -3412,8 +3411,7 @@
             BOOT SEQUENCE ON DOM READY (NEVER BLOCKED BY SLOW EXTERNAL ASSETS)
             ========================================================================= */
             // Only preload cover/opening spread images immediately; defer remaining pages & audio so browser loading bar finishes fast
-            loadSingleImageFile("opening_page.svg", 2, "high");
-            loadSingleImageFile("opening_page.jpg", 2, "auto");
+            loadSingleImageFile("opening_page.png", 2, "high");
 
             let appBooted = false;
             let openRequested = false;
