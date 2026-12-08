@@ -2477,6 +2477,27 @@
             function bakeSvgToBitmap(img) {
                 try {
                     const targetW = 900;
+                    const natW = img.naturalWidth || 900;
+                    const natH = img.naturalHeight || 1200;
+                    const targetH = Math.round(targetW * (natH / natW));
+                    const c = document.createElement('canvas');
+                    c.width = targetW;
+                    c.height = targetH;
+                    const bctx = c.getContext('2d');
+                    bctx.drawImage(img, 0, 0, targetW, targetH);
+                    return c;
+                } catch (e) {
+                    return img;
+                }
+            }
+
+            function isPageCurrentlyVisible(pIdx) {
+                const lastIdx = CONFIG.pages.length - 1;
+                if (currentState === 0) return pIdx === 0;
+                if (currentState === TOTAL_STATES - 1) return pIdx === lastIdx;
+                return pIdx === currentState * 2 - 1 || pIdx === currentState * 2;
+            }
+
             function loadSingleImageFile(fname, pIdx, priority = 'auto') {
                 if (!fname) return;
                 const key = fname.toLowerCase();
