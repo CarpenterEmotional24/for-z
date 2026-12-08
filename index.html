@@ -7,7 +7,6 @@
 
         <!-- Preload local assets immediately so SVG, photos, and audio start fetching right away -->
         <link rel="preload" href="opening_page.svg" as="image" fetchpriority="high" />
-        <link rel="preload" href="music.mp3" as="audio" />
 
         <!-- Tailwind CSS -->
         <script src="https://cdn.tailwindcss.com"></script>
@@ -440,7 +439,7 @@
 
         <div id="toast-msg" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#0D5E57] text-[#F2EFE9] text-xs tracking-wide shadow-lg opacity-0 pointer-events-none transition-opacity duration-500"></div>
 
-        <audio id="bg-audio" loop preload="auto" playsinline></audio>
+        <audio id="bg-audio" loop preload="none" playsinline></audio>
 
         <script>
             /* =========================================================================
@@ -3412,15 +3411,9 @@
             /* =========================================================================
             BOOT SEQUENCE ON DOM READY (NEVER BLOCKED BY SLOW EXTERNAL ASSETS)
             ========================================================================= */
-            // Start pre-fetching images & audio immediately before waiting for fonts or window.onload
-            loadAllImages();
-            (function warmAudio() {
-                const audioEl = document.getElementById('bg-audio');
-                if (audioEl && CONFIG.musicUrl) {
-                    audioEl.src = CONFIG.musicUrl;
-                    audioEl.load();
-                }
-            })();
+            // Only preload cover/opening spread images immediately; defer remaining pages & audio so browser loading bar finishes fast
+            loadSingleImageFile("opening_page.svg", 2, "high");
+            loadSingleImageFile("opening_page.jpg", 2, "auto");
 
             let appBooted = false;
             let openRequested = false;
@@ -3432,89 +3425,55 @@
                 targetBookY = 0;
 
                 startMusic();
+                loadAllImages();
 
                 const splash = document.getElementById('splash-screen');
-                const topHud = document.getElementById('top-hud');
-                const swipeHint = document.getElementById('swipe-hint');
-
                 if (splash) splash.classList.add('fade-out');
 
                 setTimeout(() => {
-                    if (pageRenderers[0]) {
-                        triggerPageAnimation(0, COVER_ANIM_DURATION, 0);
-                    }
-                }, 450);
-
-                setTimeout(() => {
+                    const topHud = document.getElementById('top-hud');
                     if (topHud) topHud.style.opacity = '1';
+                    const swipeHint = document.getElementById('swipe-hint');
                     if (swipeHint && !hasFlippedOnce) swipeHint.style.opacity = '1';
-                }, 1100);
+                }, 420);
+
+                if (appBooted) {
+                    triggerPageAnimation(0, COVER_ANIM_DURATION, 0);
+                }
             }
 
-            // Bind "Tap to Open" & music toggle immediately so tapping always responds right away
-            (function bindImmediateControls() {
-                const openBtn = document.getElementById('open-zine-btn');
-                const musicBtn = document.getElementById('music-toggle-btn');
-                if (openBtn) {
-                    openBtn.addEventListener('click', handleOpenZine);
-                }
-                if (musicBtn) {
-                    musicBtn.addEventListener('click', toggleMusic);
-                }
-            })();
+            const openBtn = document.getElementById('open-zine-btn');
+            if (openBtn) openBtn.addEventListener('click', handleOpenZine);
 
-            async function bootZineApp() {
+            const musicBtn = document.getElementById('music-toggle-btn');
+            if (musicBtn) musicBtn.addEventListener('click', toggleMusic);
+
+            async function bootApp() {
                 if (appBooted) return;
-                appBooted = true;
-
                 try {
-                    const hudSong = document.getElementById('hud-song-label');
-                    if (hudSong) hudSong.textContent = CONFIG.songLabel;
-
-                    // Do not block scene initialization on slow external font downloads
-                    if (document.fonts) {
-                        const fontLoadPromise = Promise.all([
-                            document.fonts.load('400 370px "Boogaloo"'),
-                            document.fonts.load('400 104px "Boogaloo"'),
-                            document.fonts.load('400 128px "Instrument Serif"'),
-                            document.fonts.load('italic 400 128px "Instrument Serif"'),
-                            document.fonts.load('italic 400 50px "Instrument Serif"'),
-                            document.fonts.load('700 52px "Caveat"'),
-                            document.fonts.ready
-                        ]).catch(() => {});
-
-                        await Promise.race([
-                            fontLoadPromise,
-                            new Promise((r) => setTimeout(r, 250))
-                        ]);
-
-                        fontLoadPromise.then(() => {
-                            if (pageRenderers[0]) {
-                                renderPageCanvas(0, pageAnimState[0].progress, performance.now() * 0.001);
-                            }
-                        });
-                    }
-
                     await ensureThreeLoaded();
                     initThreeScene();
                     setupInteractions();
+                    appBooted = true;
 
-                    if (openRequested) {
-                        targetBookY = 0;
+                    if (openRequested || zineOpened) {
                         triggerPageAnimation(0, COVER_ANIM_DURATION, 0);
                     }
 
                     lastFrameTime = performance.now();
                     requestAnimationFrame(animate);
+
+                    // Load remaining page photos in the background after initial page load completes
+                    setTimeout(loadAllImages, 800);
                 } catch (err) {
                     showToast("Could not initialize 3D view. Please refresh the page.", 5000);
                 }
             }
 
             if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', bootZineApp);
+                document.addEventListener('DOMContentLoaded', bootApp);
             } else {
-                bootZineApp();
+                bootApp();
             }
         </script>
     </body>
