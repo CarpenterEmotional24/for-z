@@ -5,6 +5,10 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
         <title>For Z</title>
 
+        <!-- Preload local assets immediately so SVG, photos, and audio start fetching right away -->
+        <link rel="preload" href="opening_page.svg" as="image" fetchpriority="high" />
+        <link rel="preload" href="music.mp3" as="audio" />
+
         <!-- Tailwind CSS -->
         <script src="https://cdn.tailwindcss.com"></script>
 
@@ -696,21 +700,14 @@
                 updateAudioUI();
 
                 if (audioEl && CONFIG.musicUrl) {
-                    audioEl.src = CONFIG.musicUrl;
-                    audioEl.volume = 0;
+                    if (!audioEl.getAttribute('src')) {
+                        audioEl.src = CONFIG.musicUrl;
+                    }
+                    audioEl.volume = 0.85;
                     const playPromise = audioEl.play();
                     if (playPromise !== undefined) {
                         playPromise.then(() => {
                             audioState.usingFallback = false;
-                            let vol = 0;
-                            const fade = setInterval(() => {
-                                if (!audioState.playing || vol >= 0.85) {
-                                    clearInterval(fade);
-                                    return;
-                                }
-                                vol = Math.min(0.85, vol + 0.03);
-                                audioEl.volume = vol;
-                            }, 80);
                         }).catch(() => {
                             audioState.usingFallback = true;
                             startAmbientSynth();
@@ -2480,31 +2477,42 @@
             function bakeSvgToBitmap(img) {
                 try {
                     const targetW = 900;
-                    const ratio = (img.naturalHeight || 1200) / (img.naturalWidth || 900);
-                    const off = document.createElement('canvas');
-                    off.width = targetW;
-                    off.height = Math.round(targetW * ratio);
-                    const octx = off.getContext('2d');
-                    octx.drawImage(img, 0, 0, off.width, off.height);
-                    return off;
+                    const natW = img.naturalWidth || 900;
+                    const natH = img.naturalHeight || 1200;
+                    const targetH = Math.round(targetW * (natH / natW));
+                    const c = document.createElement('canvas');
+                    c.width = targetW;
+                    c.height = targetH;
+                    const bctx = c.getContext('2d');
+                    bctx.drawImage(img, 0, 0, targetW, targetH);
+                    return c;
                 } catch (e) {
                     return img;
                 }
             }
 
-            function isPageCurrentlyVisible(pIdx) {
-                if (currentState === 0) return pIdx === 0;
-                if (currentState === TOTAL_STATES - 1) return pIdx === CONFIG.pages.length - 1;
-                return pIdx === currentState * 2 - 1 || pIdx === currentState * 2;
+            function isPageCurrentlyVisible(pageIndex) {
+                const lastPageIdx = CONFIG.pages.length - 1;
+                if (currentState === 0) return pageIndex === 0;
+                if (currentState === TOTAL_STATES - 1) return pageIndex === lastPageIdx;
+                return pageIndex === currentState * 2 - 1 || pageIndex === currentState * 2;
             }
 
-            function loadSingleImageFile(fname, pIdx) {
+            function loadSingleImageFile(fname, pIdx, priority = 'auto') {
                 if (!fname) return;
                 const key = fname.toLowerCase();
                 if (loadedImages[key]) return;
                 const img = new Image();
-                img.crossOrigin = "anonymous";
-                img.onload = () => {
+                if (/^https?:\/\//i.test(fname)) {
+                    img.crossOrigin = "anonymous";
+                }
+                if (priority === 'high') {
+                    img.fetchPriority = 'high';
+                }
+                img.decoding = 'async';
+
+                const finalizeLoad = () => {
+                    if (loadedImages[key]) return;
                     const isSvg = key.endsWith('.svg');
                     const cachedSource = isSvg ? bakeSvgToBitmap(img) : img;
                     loadedImages[key] = cachedSource;
@@ -2518,17 +2526,27 @@
                         renderPageCanvas(pIdx, pageAnimState[pIdx].progress, performance.now() * 0.001);
                     }
                 };
+
+                img.onload = () => {
+                    if (typeof img.decode === 'function') {
+                        img.decode().then(finalizeLoad).catch(finalizeLoad);
+                    } else {
+                        finalizeLoad();
+                    }
+                };
                 img.onerror = () => {};
                 img.src = fname;
             }
 
             function loadAllImages() {
+                // Prioritize opening_page.svg and early spread images first
                 CONFIG.pages.forEach((page, pIdx) => {
+                    const prio = pIdx <= 2 ? 'high' : 'auto';
                     if (page.images && page.images.length > 0) {
-                        page.images.forEach((fname) => loadSingleImageFile(fname, pIdx));
+                        page.images.forEach((fname) => loadSingleImageFile(fname, pIdx, prio));
                     }
                     if (page.fallbackImage) {
-                        loadSingleImageFile(page.fallbackImage, pIdx);
+                        loadSingleImageFile(page.fallbackImage, pIdx, prio);
                     }
                 });
             }
@@ -3394,23 +3412,44 @@
             /* =========================================================================
             BOOT SEQUENCE ON WINDOW LOAD
             ========================================================================= */
+            // Start pre-fetching images & audio immediately before waiting for window.onload or web fonts
+            loadAllImages();
+            (function warmAudio() {
+                const audioEl = document.getElementById('bg-audio');
+                if (audioEl && CONFIG.musicUrl) {
+                    audioEl.src = CONFIG.musicUrl;
+                    audioEl.load();
+                }
+            })();
+
             window.onload = async function () {
                 try {
                     const hudSong = document.getElementById('hud-song-label');
                     if (hudSong) hudSong.textContent = CONFIG.songLabel;
 
+                    // Do not block scene initialization on slow external font downloads;
+                    // race font loading against a short 450ms timeout and re-render once fonts settle
                     if (document.fonts) {
-                        try {
-                            await Promise.all([
-                                document.fonts.load('400 370px "Boogaloo"'),
-                                document.fonts.load('400 104px "Boogaloo"'),
-                                document.fonts.load('400 128px "Instrument Serif"'),
-                                document.fonts.load('italic 400 128px "Instrument Serif"'),
-                                document.fonts.load('italic 400 50px "Instrument Serif"'),
-                                document.fonts.load('700 52px "Caveat"'),
-                                document.fonts.ready
-                            ]);
-                        } catch (fontErr) {}
+                        const fontLoadPromise = Promise.all([
+                            document.fonts.load('400 370px "Boogaloo"'),
+                            document.fonts.load('400 104px "Boogaloo"'),
+                            document.fonts.load('400 128px "Instrument Serif"'),
+                            document.fonts.load('italic 400 128px "Instrument Serif"'),
+                            document.fonts.load('italic 400 50px "Instrument Serif"'),
+                            document.fonts.load('700 52px "Caveat"'),
+                            document.fonts.ready
+                        ]).catch(() => {});
+
+                        await Promise.race([
+                            fontLoadPromise,
+                            new Promise((r) => setTimeout(r, 450))
+                        ]);
+
+                        fontLoadPromise.then(() => {
+                            if (pageRenderers[0]) {
+                                renderPageCanvas(0, pageAnimState[0].progress, performance.now() * 0.001);
+                            }
+                        });
                     }
 
                     await ensureThreeLoaded();
