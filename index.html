@@ -3410,9 +3410,9 @@
             }
 
             /* =========================================================================
-            BOOT SEQUENCE ON WINDOW LOAD
+            BOOT SEQUENCE ON DOM READY (NEVER BLOCKED BY SLOW EXTERNAL ASSETS)
             ========================================================================= */
-            // Start pre-fetching images & audio immediately before waiting for window.onload or web fonts
+            // Start pre-fetching images & audio immediately before waiting for fonts or window.onload
             loadAllImages();
             (function warmAudio() {
                 const audioEl = document.getElementById('bg-audio');
@@ -3422,13 +3422,56 @@
                 }
             })();
 
-            window.onload = async function () {
+            let appBooted = false;
+            let openRequested = false;
+
+            function handleOpenZine() {
+                if (zineOpened) return;
+                zineOpened = true;
+                openRequested = true;
+                targetBookY = 0;
+
+                startMusic();
+
+                const splash = document.getElementById('splash-screen');
+                const topHud = document.getElementById('top-hud');
+                const swipeHint = document.getElementById('swipe-hint');
+
+                if (splash) splash.classList.add('fade-out');
+
+                setTimeout(() => {
+                    if (pageRenderers[0]) {
+                        triggerPageAnimation(0, COVER_ANIM_DURATION, 0);
+                    }
+                }, 450);
+
+                setTimeout(() => {
+                    if (topHud) topHud.style.opacity = '1';
+                    if (swipeHint && !hasFlippedOnce) swipeHint.style.opacity = '1';
+                }, 1100);
+            }
+
+            // Bind "Tap to Open" & music toggle immediately so tapping always responds right away
+            (function bindImmediateControls() {
+                const openBtn = document.getElementById('open-zine-btn');
+                const musicBtn = document.getElementById('music-toggle-btn');
+                if (openBtn) {
+                    openBtn.addEventListener('click', handleOpenZine);
+                }
+                if (musicBtn) {
+                    musicBtn.addEventListener('click', toggleMusic);
+                }
+            })();
+
+            async function bootZineApp() {
+                if (appBooted) return;
+                appBooted = true;
+
                 try {
                     const hudSong = document.getElementById('hud-song-label');
                     if (hudSong) hudSong.textContent = CONFIG.songLabel;
 
-                    // Do not block scene initialization on slow external font downloads;
-                    // race font loading against a short 450ms timeout and re-render once fonts settle
+                    // Do not block scene initialization on slow external font downloads
                     if (document.fonts) {
                         const fontLoadPromise = Promise.all([
                             document.fonts.load('400 370px "Boogaloo"'),
@@ -3442,7 +3485,7 @@
 
                         await Promise.race([
                             fontLoadPromise,
-                            new Promise((r) => setTimeout(r, 450))
+                            new Promise((r) => setTimeout(r, 250))
                         ]);
 
                         fontLoadPromise.then(() => {
@@ -3455,40 +3498,24 @@
                     await ensureThreeLoaded();
                     initThreeScene();
                     setupInteractions();
-                    lastFrameTime = performance.now();
-                    requestAnimationFrame(animate);
 
-                    const openBtn = document.getElementById('open-zine-btn');
-                    const splash = document.getElementById('splash-screen');
-                    const topHud = document.getElementById('top-hud');
-                    const swipeHint = document.getElementById('swipe-hint');
-                    const musicBtn = document.getElementById('music-toggle-btn');
-
-                    if (openBtn) {
-                        openBtn.addEventListener('click', () => {
-                            zineOpened = true;
-                            targetBookY = 0;
-
-                            startMusic();
-
-                            if (splash) splash.classList.add('fade-out');
-
-                            setTimeout(() => {
-                                triggerPageAnimation(0, COVER_ANIM_DURATION, 0);
-                            }, 450);
-
-                            setTimeout(() => {
-                                if (topHud) topHud.style.opacity = '1';
-                                if (swipeHint && !hasFlippedOnce) swipeHint.style.opacity = '1';
-                            }, 1100);
-                        });
+                    if (openRequested) {
+                        targetBookY = 0;
+                        triggerPageAnimation(0, COVER_ANIM_DURATION, 0);
                     }
 
-                    if (musicBtn) musicBtn.addEventListener('click', toggleMusic);
+                    lastFrameTime = performance.now();
+                    requestAnimationFrame(animate);
                 } catch (err) {
                     showToast("Could not initialize 3D view. Please refresh the page.", 5000);
                 }
-            };
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bootZineApp);
+            } else {
+                bootZineApp();
+            }
         </script>
     </body>
     </html>
