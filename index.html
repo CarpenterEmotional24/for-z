@@ -631,7 +631,7 @@
                     const now = audioState.ctx.currentTime;
                     audioState.masterGain.gain.cancelScheduledValues(now);
                     audioState.masterGain.gain.setValueAtTime(Math.max(0.0001, audioState.masterGain.gain.value), now);
-                    audioState.masterGain.gain.exponentialRampToValueAtTime(0.11, now + 2.0);
+                    audioState.masterGain.gain.exponentialRampToValueAtTime(0.055, now + 2.0);
 
                     const chords = [
                         [174.61, 220.00, 261.63, 329.63],
@@ -702,7 +702,7 @@
                     if (!audioEl.getAttribute('src')) {
                         audioEl.src = CONFIG.musicUrl;
                     }
-                    audioEl.volume = 0.85;
+                    audioEl.volume = 0.38;
                     const playPromise = audioEl.play();
                     if (playPromise !== undefined) {
                         playPromise.then(() => {
